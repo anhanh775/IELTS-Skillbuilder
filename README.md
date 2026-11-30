@@ -4,7 +4,7 @@
 - `session-02/index.html` – IELTS Short Writing Practice.
 - `session-03/index.html` – IELTS Short Speaking Practice (Part 1).
 - `session-03/game/index.html` – warm-up game “Guess the IELTS Speaking band” (GAME button in tile 03).
-- `session-04/index.html` – Extra Practice (reading: Questions 1–7, three students abroad). Its GAME button in tile 04 opens a Wayground link (set in `index.html`).
+- `session-04/index.html` – Extra Practice (reading: Questions 1–7, three students abroad). Its GAME button in tile 04 opens a Wayground link (set in `index.html`). It has two tabs: Reading and Speaking. The Speaking tab (Part 2) shows one cue card (“Describe your daily routine.”, edit the `CARD` object to change it), a notes box and a 1 min prep + 2 min speaking timer. Notes are saved in `localStorage` key `s4-speaking-v7`.
 
 ## Adding a session
 1. Create `session-NN/index.html` (NN = 01 to 30).
