@@ -3,7 +3,8 @@
 - `index.html` – hub page with 30 session tiles.
 - `session-02/index.html` – IELTS Short Writing Practice.
 - `session-03/index.html` – IELTS Short Speaking Practice (Part 1).
-- `session-03/game/index.html` – warm-up game “Guess the IELTS Speaking band” (small GAME button inside tile 03).
+- `session-03/game/index.html` – warm-up game “Guess the IELTS Speaking band” (GAME button in tile 03).
+- `session-04/index.html` – Extra Practice (reading: Questions 1–7, three students abroad). Its GAME button in tile 04 opens a Wayground link (set in `index.html`).
 
 ## Adding a session
 1. Create `session-NN/index.html` (NN = 01 to 30).

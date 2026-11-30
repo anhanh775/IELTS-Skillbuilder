@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.11.0/dist/tabler-icons.min.css">
 <style>
-:root{--bg:#f8fafc;--ink:#0f172a;--mu:#64748b;--cd:#fff;--ln:#e2e8f0;--ln2:#cbd5e1;--br:#1d4ed8;--lr:#c2410c;--wr:#4338ca;--sp:#0e7490;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--ink:#f1f5f9;--mu:#94a3b8;--cd:#111a2e;--ln:#1f2a44;--ln2:#33415f;--br:#60a5fa;--lr:#fb923c;--wr:#a5b4fc;--sp:#22d3ee;color-scheme:dark}}
+:root{--bg:#f8fafc;--ink:#0f172a;--mu:#64748b;--cd:#fff;--ln:#e2e8f0;--ln2:#cbd5e1;--br:#1d4ed8;--lr:#c2410c;--wr:#4338ca;--sp:#0e7490;--ex:#7e22ce;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--ink:#f1f5f9;--mu:#94a3b8;--cd:#111a2e;--ln:#1f2a44;--ln2:#33415f;--br:#60a5fa;--lr:#fb923c;--wr:#a5b4fc;--sp:#22d3ee;--ex:#c4a1ff;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Inter,system-ui,sans-serif}
 .bar{background:var(--cd);border-bottom:1px solid var(--ln)}
@@ -21,7 +21,7 @@ main{max-width:1040px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
 h1{margin:0 0 1.8rem;font:700 clamp(1.9rem,6vw,2.6rem)/1.1 Inter,system-ui,sans-serif;letter-spacing:-.025em}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.8rem}
 .t{--c:var(--mu);position:relative;display:flex;flex-direction:column;gap:.4rem;min-height:9.6rem;padding:1rem;border:1px solid var(--ln);border-radius:12px;background:var(--cd)}
-.t.lr{--c:var(--lr)}.t.wr{--c:var(--wr)}.t.sp{--c:var(--sp)}
+.t.lr{--c:var(--lr)}.t.wr{--c:var(--wr)}.t.sp{--c:var(--sp)}.t.ex{--c:var(--ex)}
 .sk{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:1.5rem;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
 .lb{display:flex;align-items:center;gap:.45rem}
 .lb i{width:.5rem;height:.5rem;border-radius:50%;background:var(--c);display:inline-block}
@@ -56,15 +56,16 @@ h1{margin:0 0 1.8rem;font:700 clamp(1.9rem,6vw,2.6rem)/1.1 Inter,system-ui,sans-
 </main>
 <script>
 // To add a session: put its page in session-NN/index.html, then set href and title here.
-// skill: lr = listening/reading, wr = writing, sp = speaking (sets the colour and label).
-// extras: small buttons at the top-right corner of the tile, e.g. {label:"Game",href:"session-03/game/",icon:"device-gamepad-2"}.
+// skill: lr = listening/reading, wr = writing, sp = speaking (sets the colour and label); ex = extra practice.
+// extras: small buttons at the top-right corner of the tile, e.g. {label:"Game",href:"https://...",icon:"device-gamepad-2",external:true} (external opens a new tab).
 // An entry with no href is shown as “Coming soon”.
 (function(){
-var K={lr:"Listening & Reading",wr:"Writing",sp:"Speaking"};
+var K={lr:"Listening & Reading",wr:"Writing",sp:"Speaking",ex:"Practice"};
 var S=[
  {title:"IELTS Short Listening & Reading Practice",skill:"lr"},
  {title:"IELTS Short Writing Practice",skill:"wr",href:"session-02/"},
- {title:"IELTS Short Speaking Practice",skill:"sp",href:"session-03/",extras:[{label:"Game",href:"session-03/game/",icon:"device-gamepad-2"}]}
+ {title:"IELTS Short Speaking Practice",skill:"sp",href:"session-03/",extras:[{label:"Game",href:"session-03/game/",icon:"device-gamepad-2"}]},
+ {title:"Extra Practice",skill:"ex",href:"session-04/",extras:[{label:"Game",href:"https://wayground.com/admin/assessment/6b0d42b3b53dd2c0ceeb91b5?source=lesson_share",icon:"device-gamepad-2",external:true}]}
 ];
 function icon(name){var i=document.createElement("i");i.className="ti ti-"+name;i.setAttribute("aria-hidden","true");return i}
 var g=document.getElementById("grid");
@@ -75,7 +76,7 @@ for(var i=0;i<30;i++){
  var lb0=document.createElement("span");lb0.className="lb";
  if(s.skill){lb0.appendChild(document.createElement("i"));lb0.appendChild(document.createTextNode(K[s.skill]))}else{lb0.textContent="Session"}
  sk.appendChild(lb0);
- (s.extras||[]).forEach(function(e){var c=document.createElement("a");c.className="chip";c.href=e.href;if(e.icon)c.appendChild(icon(e.icon));c.appendChild(document.createTextNode(e.label));sk.appendChild(c)});
+ (s.extras||[]).forEach(function(e){var c=document.createElement("a");c.className="chip";c.href=e.href;if(e.external){c.target="_blank";c.rel="noopener noreferrer"}if(e.icon)c.appendChild(icon(e.icon));c.appendChild(document.createTextNode(e.label));sk.appendChild(c)});
  var n=document.createElement("div");n.className="n";n.textContent=String(i+1).padStart(2,"0");
  var nm=document.createElement("div");nm.className="nm";
  var title=s.title||"To be announced";

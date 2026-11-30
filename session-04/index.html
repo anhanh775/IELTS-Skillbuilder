@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Extra Practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Lexend:wght@400;500&display=swap">
+<style>
+:root{--bg:#f1f3f9;--ink:#1d2236;--mut:#586079;--card:#fff;--line:#d8dcee;--acc:#7e22ce;--on:#fff;--ok:#0b7d68;--okbg:#dff5ee;--bad:#b8344a;--badbg:#fde5e9;--yl:#f3e8ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#12141f;--ink:#e8eaf6;--mut:#9aa1bd;--card:#1b1e2e;--line:#2d3150;--acc:#c4a1ff;--on:#12141f;--ok:#5fd9bd;--okbg:#14352e;--bad:#ff8a9b;--badbg:#3b1b23;--yl:#2c2146;color-scheme:dark}}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 Lexend,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Lexend,system-ui,sans-serif;line-height:1.15;margin:0 0 .6rem}
+h1{font-size:clamp(2rem,7vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.4rem;font-weight:800;margin-top:2rem}
+p{margin:.5rem 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{display:flex;gap:.25rem;max-width:760px;margin:0 auto;padding:.5rem 1rem;overflow-x:auto}
+nav a{color:var(--mut);text-decoration:none;padding:.4rem .9rem;border-radius:99px;font-weight:500;white-space:nowrap;border:1px solid var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.tag{display:inline-block;margin:0 0 .6rem;padding:.15rem .8rem;border-radius:99px;background:var(--yl);color:var(--acc);font-weight:500;font-size:.85rem}
+.lead{color:var(--mut);font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}
+.card h3{display:flex;align-items:center;gap:.6rem;font-size:1.1rem;font-weight:600;margin:0 0 .4rem}
+.card h3 b{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:8px;background:var(--acc);color:var(--on);font-weight:600}
+.card p{margin:0}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:500;color:var(--mut)}
+th.c,td.c{text-align:center;width:3.4rem}
+td.num{width:2.2rem;color:var(--mut)}
+input[type=radio]{width:1.3rem;height:1.3rem;accent-color:var(--acc);margin:0;cursor:pointer}
+tr.ok{background:var(--okbg)}
+tr.bad{background:var(--badbg)}
+td.r{width:3.2rem;font-weight:600;text-align:center}
+tr.ok td.r{color:var(--ok)}tr.bad td.r{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 0}
+button{font:500 .95rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.55rem 1rem;cursor:pointer}
+button.pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#msg{margin:.8rem 0 0;font-weight:500;min-height:1.6rem}
+#msg.good{color:var(--ok)}#msg.bad{color:var(--bad)}
+#key[hidden]{display:none}
+#key ol{margin:.4rem 0 0;padding-left:1.4rem}
+#key li{margin:.35rem 0}
+#key q{color:var(--mut);quotes:"“" "”"}
+</style>
+</head>
+<body>
+<header><nav aria-label="Sections"><a href="../">← All sessions</a></nav></header>
+<main>
+<span class="tag">Reading</span>
+<h1>Extra Practice</h1>
+<h2 style="margin-top:.4rem">Questions 1–7</h2>
+<p class="lead">Read about three students who are studying English abroad. For each question, choose the correct answer A, B or C.</p>
+
+<div class="card"><h3><b>A</b>Ping (17, from China)</h3>
+<p>I live with a host family in Bristol. I get up at 7:30 and have breakfast with them. At 8:30 I catch the bus to my language school. My classmates come from many different countries, so we use English all day. After lessons I often go sightseeing with my friends. In the evening I relax in front of the TV with my host family, or I go online and chat to my friends back home.</p></div>
+
+<div class="card"><h3><b>B</b>Carlos (19, from Brazil)</h3>
+<p>I share a flat with three other students. My lessons start at 10:00, so I don’t get up until nine and I walk to school. My teacher tells funny stories, and the whole class laughs. Every Friday, one student has to stand up and give a short talk, which I find a bit scary! At weekends I travel to nearby towns by train. I usually stay up until one o’clock watching football.</p></div>
+
+<div class="card"><h3><b>C</b>Hana (15, from Japan)</h3>
+<p>I live with my aunt. I get up at 6:00 and do some yoga for twenty minutes before I catch the 7:10 bus. I arrive at school at about eight. At lunchtime I chat with my classmates in the canteen. In the evening I make dinner with my aunt, and then I look at photos of my family on my laptop. I’m usually asleep by half past nine.</p></div>
+
+<h2>Who…?</h2>
+<div class="card wrap"><table id="tb">
+<thead><tr><th></th><th>Question</th><th class="c">A</th><th class="c">B</th><th class="c">C</th><th></th></tr></thead>
+<tbody></tbody></table></div>
+
+<div class="row"><button class="pri" id="chk" type="button">Check answers</button><button id="rst" type="button">Try again</button></div>
+<p id="msg" role="status" aria-live="polite"></p>
+
+<section id="key" class="card" hidden aria-labelledby="kh">
+<h3 id="kh" style="margin-top:0">Answer key</h3>
+<ol id="kl"></ol>
+</section>
+</main>
+<script>
+(function(){
+var Q=[
+ {q:"goes to bed much later than the others?",a:"B",e:"stay up until one o’clock"},
+ {q:"has to speak in front of the class once a week?",a:"B",e:"stand up and give a short talk"},
+ {q:"does some exercise before school?",a:"C",e:"do some yoga"},
+ {q:"uses English with students from other countries?",a:"A",e:"classmates come from many different countries"},
+ {q:"visits interesting places in the city after school?",a:"A",e:"go sightseeing"},
+ {q:"leaves home earliest in the morning?",a:"C",e:"get up at 6:00, catch the 7:10 bus"},
+ {q:"looks at pictures of relatives in the evening?",a:"C",e:"look at photos of my family"}
+];
+var tb=document.querySelector("#tb tbody"),msg=document.getElementById("msg"),key=document.getElementById("key"),kl=document.getElementById("kl");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+Q.forEach(function(it,i){
+ var tr=el("tr"),n=i+1;
+ tr.appendChild(el("td","num",n));
+ tr.appendChild(el("td",null,"Who "+it.q.replace(/\?$/,"")+"?"));
+ ["A","B","C"].forEach(function(L){
+  var td=el("td","c"),r=document.createElement("input");
+  r.type="radio";r.name="q"+n;r.value=L;r.setAttribute("aria-label","Question "+n+", answer "+L);
+  td.appendChild(r);tr.appendChild(td)});
+ tr.appendChild(el("td","r",""));
+ tb.appendChild(tr);
+});
+function pick(n){var r=document.querySelector('input[name="q'+n+'"]:checked');return r?r.value:null}
+function clearMarks(){Array.prototype.forEach.call(tb.rows,function(tr){tr.className="";tr.cells[5].textContent=""})}
+document.getElementById("chk").addEventListener("click",function(){
+ var first=null;
+ for(var i=1;i<=Q.length;i++){if(!pick(i)){first=i;break}}
+ if(first){msg.className="bad";msg.textContent="Please answer all 7 questions first (question "+first+" is still empty).";
+  document.querySelector('input[name="q'+first+'"]').focus();return}
+ var score=0;
+ Q.forEach(function(it,i){
+  var ok=pick(i+1)===it.a,tr=tb.rows[i];
+  if(ok)score++;
+  tr.className=ok?"ok":"bad";tr.cells[5].textContent=ok?"✓":"✗";
+ });
+ msg.className=score===Q.length?"good":"";
+ msg.textContent="Your score: "+score+" / "+Q.length+(score===Q.length?" – excellent!":". Look at the answer key below and try again.");
+ kl.textContent="";
+ Q.forEach(function(it){
+  var li=el("li");li.appendChild(el("b",null,it.a));
+  li.appendChild(document.createTextNode(" – "));
+  li.appendChild(el("q",null,it.e));kl.appendChild(li)});
+ key.hidden=false;
+});
+document.getElementById("rst").addEventListener("click",function(){
+ Array.prototype.forEach.call(document.querySelectorAll("input[type=radio]"),function(r){r.checked=false});
+ clearMarks();msg.className="";msg.textContent="";key.hidden=true;scrollTo(0,0);
+});
+})();
+</script>
+</body>
+</html>
