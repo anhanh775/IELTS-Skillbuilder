@@ -23,6 +23,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .tabs button{flex:1;min-height:40px;font:500 .85rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:4px 10px;cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pl{display:flex;align-items:center;gap:8px;padding:0 12px 9px}
+.pl[hidden]{display:none}
+.emb{margin:0 0 14px}
+.emb iframe{display:block;width:100%;height:130px;border:0;border-radius:12px;background:var(--card)}
+.emb p{margin:6px 0 0;font-size:.78rem;color:var(--mut)}
+.emb a{color:var(--acc)}
 .pl button{min-height:44px;font:500 .85rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:4px 12px;cursor:pointer;white-space:nowrap}
 .pl #pp{min-width:5.6rem;background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:500}
 .sk{flex:1;min-width:0;display:flex;flex-direction:column;gap:0}
@@ -38,6 +43,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .rings{height:24px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 50% 50%,var(--bg) 0 4.5px,var(--ln2) 4.5px 6.5px,transparent 6.5px) 0 0/20px 24px repeat-x}
 .sheet h2{margin:0;padding:12px 16px 6px;text-align:center;font:600 1.35rem "Bricolage Grotesque",Lexend,sans-serif}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px 8px;margin:0 0 14px}
+.box h3{margin:0 0 6px;text-align:center;font:600 1.05rem "Bricolage Grotesque",Lexend,sans-serif}
+.box ul{list-style:none;margin:0;padding:0}
+.box li{display:flex;gap:12px;align-items:baseline;padding:5px 0;font-size:.95rem}
+.box li b{flex:none;width:1.3rem;font-weight:600;color:var(--acc)}
 .rows{padding:4px 16px 14px}
 .r{display:grid;grid-template-columns:minmax(0,8.6rem) 1fr;align-items:start;gap:4px 10px;padding:9px 0;border-bottom:1px dotted var(--ln2)}
 .r:last-child{border-bottom:0}
@@ -46,14 +56,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .cc{min-width:0}
 .ln{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:44px;font-size:.95rem}
 .ln.m input{flex:1 1 4.5rem}
+.ln select{cursor:pointer;flex:0 1 9rem}
 .bl{flex:none;width:.9rem;text-align:center;color:var(--mut)}
 .it .ln{font-style:italic;color:var(--mut)}
 .nb{flex:none;display:grid;place-items:center;min-width:1.7rem;height:1.7rem;padding:0 4px;border-radius:7px;background:var(--yl);color:var(--acc);font-size:.78rem;font-weight:600;font-style:normal}
-.ln input{flex:1 1 7rem;min-width:0;height:44px;font:400 1rem Lexend,sans-serif;font-style:normal;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px}
+.ln input,.ln select{flex:1 1 7rem;min-width:0;height:44px;font:400 1rem Lexend,sans-serif;font-style:normal;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px}
 .ev{margin:0 0 4px;font-size:.78rem;font-weight:500;white-space:pre-line}
 .ev:empty{display:none}
-.gl.ok input{border-color:var(--ok);background:var(--okbg)}.gl.ok .ev{color:var(--ok)}
-.gl.bad input{border-color:var(--bad);background:var(--badbg)}.gl.bad .ev{color:var(--bad)}
+.gl.ok input,.gl.ok select{border-color:var(--ok);background:var(--okbg)}.gl.ok .ev{color:var(--ok)}
+.gl.bad input,.gl.bad select{border-color:var(--bad);background:var(--badbg)}.gl.bad .ev{color:var(--bad)}
 .ab{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
 .ab[hidden]{display:none}
 #st{flex:1;min-width:0;font-size:.8rem;font-weight:500;line-height:1.3}
@@ -62,6 +73,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .ab button.pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
 mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 mark::after{content:attr(data-q);font-size:9px;font-weight:600;background:var(--acc);color:var(--on);border-radius:3px;padding:0 3px;margin-left:2px;vertical-align:super}
+.voc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 14px}
+.voc summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;gap:8px;padding:8px 16px;font:600 1rem "Bricolage Grotesque",Lexend,sans-serif;color:var(--acc)}
+.voc summary::-webkit-details-marker{display:none}
+.voc summary::before{content:"▸";display:inline-block;transition:transform .15s}
+.voc[open] summary::before{transform:rotate(90deg)}
+.voc summary:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:12px}
+.voc ul{margin:0;padding:0 16px 12px 34px;font-size:.92rem;line-height:1.55;columns:1}
+.voc li{padding:3px 0;break-inside:avoid}
+.voc li b{font-weight:600}
+@media (min-width:760px){.voc ul{columns:2;column-gap:28px}}
 .scr{margin:14px 0 0}
 .scr[hidden]{display:none}
 .scr details{background:var(--card);border:1px solid var(--line);border-radius:14px}
@@ -117,6 +138,38 @@ var PR=[
  q:"Questions 14–19",
  ins:["You will hear a radio programme in which young people from different parts of the country are interviewed.","For each question, fill in the missing information in the numbered space."],
  h:"Information sheet",
+ vocab:[
+  ["interview","ˈɪntəvjuː","phỏng vấn"],
+  ["series","ˈsɪəriːz","loạt chương trình"],
+  ["subject","ˈsʌbdʒɪkt","môn học"],
+  ["favourite","ˈfeɪvərɪt","yêu thích"],
+  ["be interested in","bi ˈɪntrəstɪd ɪn","quan tâm, thích"],
+  ["science","ˈsaɪəns","khoa học"],
+  ["form","fɔːm","lớp (ở trường Anh)"],
+  ["hard","hɑːd","khó; vất vả"],
+  ["team","tiːm","đội"],
+  ["running","ˈrʌnɪŋ","môn chạy bộ"],
+  ["metre","ˈmiːtə","mét"],
+  ["transport","ˈtrænspɔːt","phương tiện đi lại"],
+  ["usual","ˈjuːʒuəl","thường lệ, quen thuộc"],
+  ["bicycle","ˈbaɪsɪkl","xe đạp"],
+  ["farm","fɑːm","nông trại"],
+  ["machinery","məˈʃiːnəri","máy móc"],
+  ["uncle","ˈʌŋkl","chú / bác / cậu"],
+  ["cow","kaʊ","con bò cái"],
+  ["milking","ˈmɪlkɪŋ","việc vắt sữa"],
+  ["cowshed","ˈkaʊʃed","chuồng bò"],
+  ["tractor","ˈtræktə","máy kéo"],
+  ["look after","lʊk ˈɑːftə","chăm sóc"],
+  ["belong to","bɪˈlɒŋ tuː","là thành viên của"],
+  ["Saturday","ˈsætədeɪ","thứ Bảy"],
+  ["Monday","ˈmʌndeɪ","thứ Hai"],
+  ["countryside","ˈkʌntrisaɪd","vùng nông thôn"],
+  ["office","ˈɒfɪs","văn phòng"],
+  ["future","ˈfjuːtʃə","tương lai"],
+  ["agricultural college","ˌæɡrɪˈkʌltʃərəl ˈkɒlɪdʒ","trường cao đẳng nông nghiệp"],
+  ["exam","ɪɡˈzæm","kỳ thi"]
+ ],
  rows:[
   {l:"Name:",it:1,c:[["Mike Davis"]]},
   {l:"Age:",it:1,c:[["13 years"]]},
@@ -161,6 +214,37 @@ var PR=[
  q:"Questions 14–19",
  ins:["You will hear someone talking on the radio about a Language Study Fair.","For each question, fill in the missing information in the numbered space."],
  h:"The Language Study Fair",
+ vocab:[
+  ["fair","feə","hội chợ"],
+  ["national","ˈnæʃnəl","thuộc quốc gia"],
+  ["education","ˌedʒuˈkeɪʃn","giáo dục"],
+  ["centre","ˈsentə","trung tâm"],
+  ["self-study","ˌself ˈstʌdi","tự học"],
+  ["opportunity","ˌɒpəˈtjuːnəti","cơ hội"],
+  ["compare","kəmˈpeə","so sánh"],
+  ["advice","ədˈvaɪs","lời khuyên"],
+  ["out-of-date","ˌaʊt əv ˈdeɪt","lỗi thời, cũ"],
+  ["textbook","ˈtekstbʊk","sách giáo khoa"],
+  ["stand","stænd","gian hàng"],
+  ["talk","tɔːk","buổi nói chuyện"],
+  ["educational","ˌedʒuˈkeɪʃənl","thuộc giáo dục"],
+  ["speaker","ˈspiːkə","diễn giả"],
+  ["exhibition","ˌeksɪˈbɪʃn","buổi triển lãm"],
+  ["furniture","ˈfɜːnɪtʃə","đồ nội thất"],
+  ["demonstration","ˌdemənˈstreɪʃn","buổi trình diễn, minh họa"],
+  ["latest","ˈleɪtɪst","mới nhất"],
+  ["computer program","kəmˈpjuːtə ˈprəʊɡræm","chương trình máy tính"],
+  ["opening hours","ˈəʊpnɪŋ ˈaʊəz","giờ mở cửa"],
+  ["ticket","ˈtɪkɪt","vé"],
+  ["full-time student","ˌfʊl taɪm ˈstjuːdnt","sinh viên học toàn thời gian"],
+  ["book","bʊk","đặt trước (động từ)"],
+  ["hotline","ˈhɒtlaɪn","đường dây nóng"],
+  ["parking","ˈpɑːkɪŋ","chỗ đỗ xe"],
+  ["vehicle","ˈviːəkl","phương tiện (xe cộ)"],
+  ["March","mɑːtʃ","tháng Ba"],
+  ["Thursday","ˈθɜːzdeɪ","thứ Năm"],
+  ["Friday","ˈfraɪdeɪ","thứ Sáu"]
+ ],
  rows:[
   {l:"Dates:",c:[["17th to 19th",{n:14,a:"month"}]]},
   {l:"Place:",c:[["National Education Centre"]]},
@@ -202,6 +286,89 @@ var PR=[
   {r:"[pause]"}
  ],
  MK:[{t:"March",n:14},{t:"talks",n:15},{t:"computer programs",n:16},{t:"Saturday",n:17},{t:"full-time student",n:18},{t:"984 7711",n:19}]
+},
+{
+ src:"",dur:300,embed:"https://soundcloud.com/h-i-y-n-tr-nh-894031666/test4-part3-1",sk:"s5-listening3-v1",
+ q:"Questions 26–30",
+ ins:["Where does Jane’s grandfather keep each of the following types of books in his shop?","Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 26–30."],
+ box:{t:"Location of books",items:[["A","near the entrance"],["B","in the attic"],["C","at the back of the shop"],["D","on a high shelf"],["E","near the stairs"],["F","in a specially designed space"],["G","within the café"]]},
+ h:"Types of books",
+ vocab:[
+  ["bookshop","ˈbʊkʃɒp","hiệu sách"],
+  ["stock","stɒk","bày bán, có hàng để bán"],
+  ["rare","reə","hiếm"],
+  ["first edition","ˌfɜːst ɪˈdɪʃn","ấn bản đầu tiên"],
+  ["treasure","ˈtreʒə","trân trọng, quý"],
+  ["attic","ˈætɪk","gác mái"],
+  ["hidden","ˈhɪdn","bị giấu, bị ẩn"],
+  ["ladder","ˈlædə","cái thang"],
+  ["theft","θeft","vụ trộm"],
+  ["shelf","ʃelf","kệ, giá sách"],
+  ["encourage","ɪnˈkʌrɪdʒ","khuyến khích"],
+  ["stairs","steəz","cầu thang"],
+  ["specially designed","ˈspeʃəli dɪˈzaɪnd","được thiết kế riêng"],
+  ["cushion","ˈkʊʃn","cái đệm"],
+  ["toddler","ˈtɒdlə","trẻ mới biết đi"],
+  ["ground floor","ˈɡraʊnd flɔː","tầng trệt"],
+  ["first floor","ˌfɜːst ˈflɔː","tầng một (tiếng Anh-Anh)"],
+  ["entrance","ˈentrəns","lối vào"],
+  ["pushchair","ˈpʊʃtʃeə","xe đẩy em bé"],
+  ["café","ˈkæfeɪ","quán cà phê"],
+  ["refreshments","rɪˈfreʃmənts","đồ ăn nhẹ, nước uống"],
+  ["storage","ˈstɔːrɪdʒ","chỗ chứa đồ, kho"],
+  ["throw away","ˈθrəʊ əweɪ","vứt đi"],
+  ["unwanted","ʌnˈwɒntɪd","không còn cần đến"],
+  ["customer","ˈkʌstəmə","khách hàng"],
+  ["request","rɪˈkwest","yêu cầu"],
+  ["institution","ˌɪnstɪˈtjuːʃn","tổ chức, cơ quan"],
+  ["far end","ˌfɑːr ˈend","đầu xa nhất"],
+  ["coursebook","ˈkɔːsbʊk","sách giáo trình"],
+  ["college","ˈkɒlɪdʒ","trường cao đẳng"],
+  ["attract","əˈtrækt","thu hút"],
+  ["central","ˈsentrəl","ở trung tâm"]
+ ],
+ rows:[
+  {l:"rare books",c:[[{n:26,sel:1,a:"rare books"}]]},
+  {l:"children’s books",c:[[{n:27,sel:1,a:"children’s books"}]]},
+  {l:"unwanted books",c:[[{n:28,sel:1,a:"unwanted books"}]]},
+  {l:"requested books",c:[[{n:29,sel:1,a:"requested books"}]]},
+  {l:"coursebooks",c:[[{n:30,sel:1,a:"coursebooks"}]]}
+ ],
+ KEY:[
+  {a:["D"],exact:true,show:"D – on a high shelf"},
+  {a:["F"],exact:true,show:"F – in a specially designed space"},
+  {a:["A"],exact:true,show:"A – near the entrance"},
+  {a:["C"],exact:true,show:"C – at the back of the shop"},
+  {a:["G"],exact:true,show:"G – within the café"}
+ ],
+ TX:[
+  {w:"Kieran:",t:"I’d love to have a bookshop like your grandfather. What’s it like?"},
+  {w:"Jane:",t:"Well, it’s quite big – it’s got two floors and an attic, and he stocks all kinds of books really."},
+  {w:"Kieran:",t:"I guess he treasures things like first editions and other rare books."},
+  {w:"Jane:",t:"Yeah – you might think he’d keep those in the attic or somewhere."},
+  {w:"Kieran:",t:"… so they’d be hidden?"},
+  {w:"Jane:",t:"Yeah. But he likes people to know that he has them. So, he puts them out in the shop but makes sure you need a ladder to get them."},
+  {w:"Kieran:",t:"Right. That would prevent any thefts!"},
+  {w:"Jane:",t:"Uhuh."},
+  {w:"Kieran:",t:"Does he stock books for children?"},
+  {w:"Jane:",t:"He does. He particularly likes to encourage kids to read; he always says that he used to sit under the stairs as a child with a pile of books and read them all."},
+  {w:"Kieran:",t:"Is that where he keeps them, then?"},
+  {w:"Jane:",t:"Not exactly – he’s got a dedicated area on the ground floor with cushions so that parents can enter with their toddlers, go there and spend some time reading to them."},
+  {w:"Kieran:",t:"Oh cool."},
+  {w:"Jane:",t:"And then there’s a place for pushchairs by the front door. And a café if anyone needs refreshments."},
+  {w:"Kieran:",t:"That’s good to know."},
+  {w:"Jane:",t:"As I said, it’s a big shop and there’s a storage area out the back as well."},
+  {w:"Kieran:",t:"Oh, what does he keep there? Books he wants to throw away?"},
+  {w:"Jane:",t:"He hardly ever throws anything away – he just leaves unwanted books by the front door for customers to take."},
+  {w:"Kieran:",t:"Well, that’s very nice."},
+  {w:"Jane:",t:"Yeah – and books people or institutions have requested, they all go at the far end."},
+  {w:"Kieran:",t:"Oh."},
+  {w:"Jane:",t:"He thinks it’s best to keep these out of the main shopping area as they’re boxed and new."},
+  {w:"Kieran:",t:"Did you get your coursebooks from him?"},
+  {w:"Jane:",t:"Naturally. He stocks books for a lot of the colleges. He used to keep these books on the first floor, but now there’s a new university in my hometown, he’s moved them downstairs to attract the students. They’re actually part of the coffee shop, on low shelves all around it."},
+  {w:"Kieran:",t:"Pretty central then. You’ll have to take me there some time!"}
+ ],
+ MK:[{t:"need a ladder",n:26},{t:"dedicated area on the ground floor",n:27},{t:"leaves unwanted books by the front door",n:28},{t:"they all go at the far end",n:29},{t:"part of the coffee shop",n:30}]
 }
 ];
 
@@ -224,7 +391,14 @@ function build(p,idx){
  p.i=idx;p.saved={};p.f=[];p.checked=false;p.msg="Listen, then fill in the gaps.";p.cls="";
  try{p.saved=JSON.parse(localStorage.getItem(p.sk)||"{}")||{}}catch(e){}
  var pn=el("div","panel");pn.id="pn"+(idx+1);pn.setAttribute("role","tabpanel");pn.setAttribute("aria-labelledby","tab"+(idx+1));
+ if(p.embed){var em=el("div","emb"),fr=document.createElement("iframe");fr.title="Audio player (SoundCloud)";fr.allow="autoplay";fr.setAttribute("scrolling","no");
+  var fp=el("p",null,"Audio not loading? ");var fa=el("a",null,"Open on SoundCloud");fa.href=p.embed;fa.target="_blank";fa.rel="noopener noreferrer";fp.appendChild(fa);
+  em.appendChild(fr);em.appendChild(fp);pn.appendChild(em);p.ifr=fr}
  var ins=el("div","ins");ins.appendChild(el("b",null,p.q));var ul=el("ul");p.ins.forEach(function(t){ul.appendChild(el("li",null,t))});ins.appendChild(ul);pn.appendChild(ins);
+ if(p.box){var bx=el("div","box");bx.appendChild(el("h3",null,p.box.t));var bl=el("ul");p.box.items.forEach(function(it){var li=el("li");li.appendChild(el("b",null,it[0]));li.appendChild(el("span",null,it[1]));bl.appendChild(li)});bx.appendChild(bl);pn.appendChild(bx)}
+ if(p.vocab){var vd=el("details","voc"),vs=el("summary",null,"Từ vựng bổ trợ (Vocabulary)"),vl=el("ul");
+  p.vocab.forEach(function(w){var li=el("li");li.appendChild(el("b",null,w[0]));li.appendChild(document.createTextNode(" (/"+w[1]+"/): "+w[2]));vl.appendChild(li)});
+  vd.appendChild(vs);vd.appendChild(vl);pn.appendChild(vd)}
  var sh=el("section","sheet"),rg=el("div","rings");rg.setAttribute("aria-hidden","true");sh.appendChild(rg);
  var h=el("h2",null,p.h);h.id="sh"+(idx+1);sh.setAttribute("aria-labelledby",h.id);sh.appendChild(h);
  var rows=el("div","rows");
@@ -238,10 +412,11 @@ function build(p,idx){
    parts.forEach(function(x){
     if(typeof x==="string"){line.appendChild(el("span",null,x));return}
     gap=x;line.appendChild(el("span","nb","("+x.n+")"));
-    var i=document.createElement("input");i.type="text";i.id="a"+(idx+1)+"-"+x.n;i.autocomplete="off";i.autocapitalize="off";i.spellcheck=false;i.enterKeyHint="next";
+    var i=document.createElement(x.sel?"select":"input");i.id="a"+(idx+1)+"-"+x.n;
+    if(x.sel){["","A","B","C","D","E","F","G"].forEach(function(o){var op=el("option",null,o||"Choose");op.value=o;i.appendChild(op)})}else{i.type="text";i.autocomplete="off";i.autocapitalize="off";i.spellcheck=false;i.enterKeyHint="next"}
     i.setAttribute("aria-label","Question "+x.n+(x.a?", "+x.a:""));
     i.value=p.saved[x.n]||"";
-    i.addEventListener("input",function(){p.saved[x.n]=i.value;try{localStorage.setItem(p.sk,JSON.stringify(p.saved))}catch(e){}prog();clearMarks(p)});
+    i.addEventListener(x.sel?"change":"input",function(){p.saved[x.n]=i.value;try{localStorage.setItem(p.sk,JSON.stringify(p.saved))}catch(e){}prog();clearMarks(p)});
     line.appendChild(i);single=i;x.el=i});
    if(gap&&parts.some(function(x){return typeof x==="string"}))line.className+=" m";
    if(gap){var gl=el("div","gl"),ev=el("p","ev");gl.appendChild(line);gl.appendChild(ev);cc.appendChild(gl);p.f.push({n:gap.n,input:gap.el,gl:gl,ev:ev})}
@@ -298,9 +473,12 @@ au.addEventListener("error",function(){if(au.getAttribute("src"))am.textContent=
 /* ============ Tabs ============ */
 function select(i,user){var p=PR[i];
  if(cur&&cur!==p){au.pause()}
+ PR.forEach(function(q){if(q.ifr&&q!==p&&q.ifr.getAttribute("src")!=="about:blank")q.ifr.src="about:blank"});
  cur=p;
+ document.querySelector(".pl").hidden=!!p.embed;
+ if(p.embed){am.textContent="";var eu="https://w.soundcloud.com/player/?url="+encodeURIComponent(p.embed)+"&color=%23c2410c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false";if(p.ifr.getAttribute("src")!==eu)p.ifr.src=eu}
  PR.forEach(function(q){var on=q===p;q.pn.hidden=!on;q.tb.setAttribute("aria-selected",on?"true":"false");q.tb.tabIndex=on?0:-1});
- if(au.getAttribute("src")!==p.src){am.textContent="";au.src=p.src;au.load()}
+ if(!p.embed&&au.getAttribute("src")!==p.src){am.textContent="";au.src=p.src;au.load()}
  paint();lab();prog();paintStatus();
  if(user){try{history.replaceState(null,"","#"+(i+1))}catch(e){}window.scrollTo(0,0)}}
 tabs.addEventListener("keydown",function(e){var k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!k)return;var i=(cur.i+k+PR.length)%PR.length;select(i,true);PR[i].tb.focus();e.preventDefault()});
