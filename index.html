@@ -3,203 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Listening Practice 1</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Lexend:wght@400;500&display=swap">
+<title>IELTS Skill Builder (4.0+)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.11.0/dist/tabler-icons.min.css">
 <style>
-:root{--bg:#f1f3f9;--ink:#1d2236;--mut:#586079;--card:#fff;--line:#d8dcee;--ln2:#a9b0cc;--acc:#c2410c;--on:#fff;--ok:#0b7d68;--okbg:#e4f6f0;--bad:#b8344a;--badbg:#fdeaee;--yl:#ffedd5;--hl:#ffe9b0;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#12141f;--ink:#e8eaf6;--mut:#9aa1bd;--card:#1b1e2e;--line:#2d3150;--ln2:#5b6390;--acc:#fb923c;--on:#12141f;--ok:#5fd9bd;--okbg:#14352e;--bad:#ff8a9b;--badbg:#3b1b23;--yl:#3a2616;--hl:#4a3a17;color-scheme:dark}}
+:root{--bg:#f8fafc;--ink:#0f172a;--mu:#64748b;--cd:#fff;--ln:#e2e8f0;--ln2:#cbd5e1;--br:#1d4ed8;--lr:#c2410c;--wr:#4338ca;--sp:#0e7490;--ex:#7e22ce;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--ink:#f1f5f9;--mu:#94a3b8;--cd:#111a2e;--ln:#1f2a44;--ln2:#33415f;--br:#60a5fa;--lr:#fb923c;--wr:#a5b4fc;--sp:#22d3ee;--ex:#c4a1ff;color-scheme:dark}}
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 Lexend,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-button,input{font-family:inherit;touch-action:manipulation}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.app{max-width:760px;min-height:100vh;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px}
-.bk{flex:none;color:var(--mut);text-decoration:none;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-weight:500;font-size:.78rem;white-space:nowrap}
-.tt{margin:0;font:800 .95rem "Bricolage Grotesque",Lexend,sans-serif;letter-spacing:-.01em;white-space:nowrap}
-.pg{margin-left:auto;font-size:.78rem;color:var(--mut);white-space:nowrap}
-.pl{display:flex;align-items:center;gap:8px;padding:0 12px 9px}
-.pl button{min-height:44px;font:500 .85rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:4px 12px;cursor:pointer;white-space:nowrap}
-.pl #pp{min-width:5.6rem;background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:500}
-.sk{flex:1;min-width:0;display:flex;flex-direction:column;gap:0}
-.sk input{width:100%;height:26px;margin:0;accent-color:var(--acc)}
-.sk span{font-size:.7rem;color:var(--mut);text-align:center;font-variant-numeric:tabular-nums;line-height:1}
-#am{margin:0;padding:0 12px 8px;font-size:.78rem;color:var(--bad)}
-#am:empty{display:none}
-.mn{flex:1;padding:14px 12px 20px}
-.ins{margin:0 0 12px;font-size:.82rem;color:var(--mut);line-height:1.55}
-.ins b{display:block;color:var(--ink);font:600 1rem "Bricolage Grotesque",Lexend,sans-serif;margin-bottom:4px}
-.ins ul{margin:0;padding-left:1.1rem}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.rings{height:24px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 50% 50%,var(--bg) 0 4.5px,var(--ln2) 4.5px 6.5px,transparent 6.5px) 0 0/20px 24px repeat-x}
-.sheet h2{margin:0;padding:12px 16px 6px;text-align:center;font:600 1.35rem "Bricolage Grotesque",Lexend,sans-serif}
-.rows{padding:4px 16px 14px}
-.r{display:grid;grid-template-columns:minmax(0,8.6rem) 1fr;align-items:start;gap:4px 10px;padding:9px 0;border-bottom:1px dotted var(--ln2)}
-.r:last-child{border-bottom:0}
-.lab{padding-top:9px;font-size:.9rem;line-height:1.3}
-.val{padding-top:9px;font-size:.95rem;font-style:italic;color:var(--mut)}
-.fw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-.nb{flex:none;display:grid;place-items:center;min-width:1.7rem;height:1.7rem;padding:0 4px;border-radius:7px;background:var(--yl);color:var(--acc);font-size:.78rem;font-weight:600}
-.fw input{flex:1 1 7rem;min-width:0;height:44px;font:400 1rem Lexend,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px}
-.suf{flex:0 0 auto;font-size:.9rem;font-style:italic;color:var(--mut)}
-.ev{grid-column:2;margin:0;font-size:.78rem;font-weight:500}
-.ev:empty{display:none}
-.r.ok input{border-color:var(--ok);background:var(--okbg)}.r.ok .ev{color:var(--ok)}
-.r.bad input{border-color:var(--bad);background:var(--badbg)}.r.bad .ev{color:var(--bad)}
-.ab{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
-.ab[hidden]{display:none}
-#st{flex:1;min-width:0;font-size:.8rem;font-weight:500;line-height:1.3}
-#st.g{color:var(--ok)}#st.b{color:var(--bad)}
-.ab button{min-height:44px;font:500 .9rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:6px 14px;cursor:pointer;white-space:nowrap}
-.ab button.pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
-.ev{white-space:pre-line}
-mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
-mark::after{content:attr(data-q);font-size:9px;font-weight:600;background:var(--acc);color:var(--on);border-radius:3px;padding:0 3px;margin-left:2px;vertical-align:super}
-.scr{margin:14px 0 0}
-.scr[hidden]{display:none}
-.scr details{background:var(--card);border:1px solid var(--line);border-radius:14px}
-.scr summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;gap:8px;padding:8px 16px;font:600 1rem "Bricolage Grotesque",Lexend,sans-serif;color:var(--acc)}
-.scr summary::-webkit-details-marker{display:none}
-.scr summary::before{content:"▸";display:inline-block;transition:transform .15s}
-.scr details[open] summary::before{transform:rotate(90deg)}
-.scr summary:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:12px}
-.scr .tx{padding:0 16px 14px;font-size:.9rem;line-height:1.7}
-.scr .tx p{margin:0 0 .7rem}
-.scr .tx .rb{font-style:italic;color:var(--mut)}
-.scr .tx b{font-weight:600}
-@media (min-width:760px){
- .app{border-left:1px solid var(--line);border-right:1px solid var(--line)}
- .hd{padding-left:20px;padding-right:20px}.pl{padding:0 20px 10px}#am{padding-left:20px}
- .tt{font-size:1.2rem}.bk{font-size:.85rem}.pg{font-size:.88rem}
- .mn{padding:22px 24px 28px}
- .ins{font-size:.92rem}
- .r{grid-template-columns:11rem 1fr}.lab{font-size:1rem}
-}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Inter,system-ui,sans-serif}
+.bar{background:var(--cd);border-bottom:1px solid var(--ln)}
+.bar div{display:flex;align-items:center;gap:.65rem;max-width:1040px;margin:0 auto;padding:.9rem 1.2rem}
+.lg{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:8px;background:var(--br);color:#fff;font-size:1.1rem}
+.bn{font-size:.95rem;font-weight:700;letter-spacing:-.01em}
+.bd{margin-left:auto;font-size:.78rem;font-weight:600;color:var(--br);border:1px solid var(--br);border-radius:99px;padding:.1rem .7rem}
+main{max-width:1040px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+.ey{margin:0 0 .6rem;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--br)}
+h1{margin:0 0 1.8rem;font:700 clamp(1.9rem,6vw,2.6rem)/1.1 Inter,system-ui,sans-serif;letter-spacing:-.025em}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.8rem}
+.t{--c:var(--mu);position:relative;display:flex;flex-direction:column;gap:.4rem;min-height:9.6rem;padding:1rem;border:1px solid var(--ln);border-radius:12px;background:var(--cd)}
+.t.lr{--c:var(--lr)}.t.wr{--c:var(--wr)}.t.sp{--c:var(--sp)}.t.ex{--c:var(--ex)}
+.sk{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:1.5rem;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.lb{display:flex;align-items:center;gap:.45rem}
+.lb i{width:.5rem;height:.5rem;border-radius:50%;background:var(--c);display:inline-block}
+.n{margin-top:.1rem;font-size:1.9rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.nm{font-size:.85rem;font-weight:500;line-height:1.4}
+.nm a{color:inherit;text-decoration:none}
+.nm a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.chip{position:relative;z-index:2;display:inline-flex;align-items:center;gap:.25rem;padding:.12rem .55rem;border:1px solid var(--c);border-radius:99px;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c);text-decoration:none;background:var(--cd)}
+.chip:hover{background:var(--c);color:var(--cd)}
+.chip:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.chip .ti{font-size:.9rem}
+.ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:.78rem;font-weight:600;color:var(--mu);}
+.ft .ti{font-size:1rem}
+.t.ok{border-color:var(--ln2)}
+.t.ok .ft{color:var(--c)}
+.t.ok:hover,.t.ok:focus-within{border-color:var(--c)}
+.nm a:focus-visible{outline:none}
+.t.ok:has(.nm a:focus-visible){outline:3px solid var(--c);outline-offset:2px}
+.t.soon .n{color:var(--ln2)}
+.t.soon.named .n{opacity:.4;color:var(--ink)}
+.t.soon:not(.named){background:transparent;border-style:dashed}
+.t.soon:not(.named) .nm{color:var(--mu);font-weight:400}
 </style>
 </head>
 <body>
-<div class="app" id="app">
-<div class="top">
-<header class="hd"><a class="bk" href="../">← All sessions</a><h1 class="tt">Listening Practice 1</h1><span class="pg" id="pt">0 / 6</span></header>
-<div class="pl">
-<audio id="au" src="audio.mp3" preload="metadata"></audio>
-<button type="button" id="pp" aria-label="Play audio">▶ Play</button>
-<button type="button" id="bk" aria-label="Back 10 seconds">↺ 10s</button>
-<div class="sk"><input type="range" id="sk" min="0" max="293" step="1" value="0" aria-label="Audio position"><span id="tc">0:00 / 4:53</span></div>
-</div>
-<p id="am" role="alert"></p>
-</div>
-<main class="mn">
-<div class="ins"><b>Questions 14–19</b>
-<ul><li>You will hear a radio programme in which young people from different parts of the country are interviewed.</li>
-<li>For each question, fill in the missing information in the numbered space.</li></ul></div>
-<section class="sheet" aria-labelledby="sh">
-<div class="rings" aria-hidden="true"></div>
-<h2 id="sh">Information sheet</h2>
-<div class="rows" id="rows">
-<div class="r"><span class="lab">Name:</span><span class="val">Mike Davis</span></div>
-<div class="r"><span class="lab">Age:</span><span class="val">13 years</span></div>
-</div>
-</section>
-<div class="scr" id="scr" hidden><details><summary>Audio script</summary><div class="tx" id="tx"></div></details></div>
+<header class="bar"><div><span class="lg"><i class="ti ti-school" aria-hidden="true"></i></span><span class="bn">IELTS Skill Builder</span><span class="bd">4.0+</span></div></header>
+<main>
+<p class="ey">30-session programme</p>
+<h1>IELTS Skill Builder (4.0+)</h1>
+<ol class="grid" id="grid"></ol>
+<noscript><p>Please turn on JavaScript to see the sessions.</p></noscript>
 </main>
-<div class="ab" id="ab" hidden><span id="st" role="status" aria-live="polite">Listen, then fill in the gaps.</span><button type="button" id="rst">Try again</button><button type="button" class="pri" id="chk">Check</button></div>
-</div>
 <script>
+// To add a session: put its page in session-NN/index.html, then set href and title here.
+// skill: lr = listening/reading, wr = writing, sp = speaking (sets the colour and label); ex = extra practice.
+// extras: small buttons at the top-right corner of the tile, e.g. {label:"Game",href:"https://...",icon:"device-gamepad-2",external:true} (external opens a new tab).
+// An entry with no href is shown as “Coming soon”.
 (function(){
-var P17=["(he) helps (his uncle) to milk (fifty) cows","(he) helps (to) do the milking","(he) sometimes cleans (the) cowsheds","(he) milks (his uncle’s) cows","helps his uncle (on his farm)","works at (his) uncle’s farm","works on (his) uncle’s farm","(he) helps to look after (his) uncle’s cows","(he) looks after (his) uncle’s cows"];
-var P19=["farmer","have (his) own farm","work in (the) countryside"];
-/* Answer key (Part 3, Questions 14–19). Words in (brackets) are optional. "Recognisable spelling" is accepted except for question 18. */
-var KEY=[
- {a:["science"],show:"science"},
- {a:["running"],show:"running"},
- {a:["bicycle","bike"],show:"bicycle / bike"},
- {a:P17,show:"Accepted answers (words in brackets are optional):\n"+P17.join("\n")},
- {a:["Monday(s)"],exact:true,show:"Monday(s) – the spelling must be correct"},
- {a:P19,show:"Accepted answers (words in brackets are optional):\n"+P19.join("\n")}
+var K={lr:"Listening & Reading",wr:"Writing",sp:"Speaking",ex:"Practice"};
+var S=[
+ {title:"IELTS Short Listening & Reading Practice",skill:"lr"},
+ {title:"IELTS Short Writing Practice",skill:"wr",href:"session-02/"},
+ {title:"IELTS Short Speaking Practice",skill:"sp",href:"session-03/",extras:[{label:"Game",href:"session-03/game/",icon:"device-gamepad-2"}]},
+ {title:"Extra Practice",skill:"ex",href:"session-04/",extras:[{label:"Game",href:"https://wayground.com/admin/assessment/6b0d42b3b53dd2c0ceeb91b5?source=lesson_share",icon:"device-gamepad-2",external:true}]},
+ {title:"Listening Practice 1",skill:"lr",href:"session-05/"}
 ];
-var F=[{n:14,l:"Favourite subject:"},{n:15,l:"Favourite sport:"},{n:16,l:"Usual transport:"},{n:17,l:"On Saturday:"},{n:18,l:"On",suf:": Young Farmers’ Group",aria:"day"},{n:19,l:"Future job:"}];
-var SK="s5-listening1-v1",saved={};
-try{saved=JSON.parse(localStorage.getItem(SK)||"{}")||{}}catch(e){}
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-var rows=document.getElementById("rows"),st=document.getElementById("st"),ab=document.getElementById("ab"),scr=document.getElementById("scr");
-var checked=false;
-F.forEach(function(f){var r=el("div","r");r.id="r"+f.n;r.appendChild(el("label","lab",f.l));
- var fw=el("div","fw"),nb=el("span","nb","("+f.n+")"),i=document.createElement("input");
- i.type="text";i.id="a"+f.n;i.autocomplete="off";i.autocapitalize="off";i.spellcheck=false;i.enterKeyHint="next";
- i.setAttribute("aria-label","Question "+f.n+(f.aria?", "+f.aria:", "+f.l.replace(/:$/,"").toLowerCase()));
- r.firstChild.setAttribute("for",i.id);
- i.value=saved[f.n]||"";
- i.addEventListener("input",function(){saved[f.n]=i.value;try{localStorage.setItem(SK,JSON.stringify(saved))}catch(e){}prog();clearMarks()});
- fw.appendChild(nb);fw.appendChild(i);if(f.suf)fw.appendChild(el("span","suf",f.suf));
- r.appendChild(fw);r.appendChild(el("p","ev"));rows.appendChild(r)});
-function val(n){return document.getElementById("a"+n).value}
-function prog(){var c=0;F.forEach(function(f){if(val(f.n).trim())c++});document.getElementById("pt").textContent=c+" / 6";return c}
-function norm(s){return String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim()}
-function expand(p){var m=/\(([^)]*)\)/.exec(p);if(!m)return [p];var pre=p.slice(0,m.index),post=p.slice(m.index+m[0].length);return expand(pre+m[1]+post).concat(expand(pre+post))}
-function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=1;j<=n;j++)d[0][j]=j;
- for(i=1;i<=m;i++)for(j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));if(i>1&&j>1&&a.charAt(i-1)===b.charAt(j-2)&&a.charAt(i-2)===b.charAt(j-1))d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
-function tol(len){return len<=4?0:len<=9?1:len<=19?2:3}
-function accepts(k,ans){var g=norm(ans);if(!g)return false;var cands=[g],m=/^(a|an|the) (.+)$/.exec(g);if(m)cands.push(m[2]);
- var pool=[];k.a.forEach(function(p){expand(p).forEach(function(x){var n=norm(x);if(n&&pool.indexOf(n)<0)pool.push(n)})});
- return cands.some(function(c){return pool.some(function(n){return k.exact?c===n:lev(c,n)<=tol(n.length)})})}
-function clearMarks(){if(!checked)return;checked=false;F.forEach(function(f){var r=document.getElementById("r"+f.n);r.className="r";r.querySelector(".ev").textContent=""});st.className="";st.textContent="Listen, then fill in the gaps."}
-document.getElementById("chk").onclick=function(){
- if(!prog()){st.className="b";st.textContent="Fill in at least one gap first.";document.getElementById("a14").focus();return}
- var sc=0;F.forEach(function(f,k){var v=val(f.n),ok=accepts(KEY[k],v),r=document.getElementById("r"+f.n);if(ok)sc++;
-  r.className="r "+(ok?"ok":"bad");r.querySelector(".ev").textContent=ok?"✓ Correct":(v.trim()?"✗ ":"✗ No answer. ")+KEY[k].show});
- checked=true;st.className=sc===6?"g":"";st.textContent="Score: "+sc+" / 6. The audio script is below.";
- showScript();scr.hidden=false;
-};
-document.getElementById("rst").onclick=function(){F.forEach(function(f){document.getElementById("a"+f.n).value=""});saved={};try{localStorage.removeItem(SK)}catch(e){}
- checked=true;prog();clearMarks();scr.hidden=true;scr.querySelector("details").open=false;window.scrollTo(0,0)};
-ab.hidden=false;prog();
-
-/* ---- audio script (opens after Check) ---- */
-var TX=[
- {r:"Now turn to Part 3, questions 14–19."},
- {r:"You will hear a radio programme in which young people from different parts of the country are interviewed."},
- {r:"For each question, fill in the missing information in the numbered space."},
- {r:"You now have 20 seconds to look at Part 3."},
- {r:"[pause]"},
- {r:"Now we are ready to start. Listen carefully. You will hear the recording twice."},
- {w:"Man:",t:"Hello and welcome to our series about young people living in different parts of the country. Today you’ll hear Mike Davis, who lives in Hereford, telling you something about his life."},
- {w:"Boy:",t:"Hello. I’m 13 years old and I go to Stanley School. I’m in Form 3, and I’m really interested in science but I find maths and especially English a bit hard. I’m good at running and I’ve run for the school team in the 800 metres."},
- {t:"My dad sells farm machinery. We live in the country about four miles from school, so I get to school by bicycle. My uncle has a farm and I spend most of my free time helping out there. He’s got 50 cows and I like to help him with them. I help to do the milking every Saturday and sometimes I have to clean the cowshed. It’s hard work, but it’s good to see everything looking clean. I painted it white last summer – I’m good at painting. My uncle’s got a tractor and he says I can drive it when I’m 15. I’m looking forward to that."},
- {t:"On Mondays I go to the Young Farmers’ Group which I’ve belonged to since I was 10. It’s mostly fun but we also learn things, like how to look after animals properly."},
- {t:"I definitely want to work in the countryside when I leave school. I wouldn’t like to live in a town or sit in an office all day. My father thinks I should work in his business, but I want to be like my uncle and have my own farm one day. My mother says I’ll have to go to agricultural college first, so I’m going to work hard to pass all my exams."},
- {w:"Man:",t:"Thank you, Mike, …"},
- {r:"[pause]"},
- {r:"Now listen again."},
- {r:"[The recording is repeated.]"},
- {r:"That is the end of Part 3."},
- {r:"[pause]"}
-];
-var MK=[{t:"science",n:14},{t:"running",n:15},{t:"bicycle",n:16},{t:"helping out there",n:17},{t:"do the milking",n:17},{t:"clean the cowshed",n:17},{t:"Mondays",n:18},{t:"work in the countryside",n:19},{t:"have my own farm",n:19}];
-function showScript(){var tx=document.getElementById("tx");tx.textContent="";
- TX.forEach(function(it){var p=el("p",it.r?"rb":null);
-  if(it.r){p.textContent=it.r}else{
-   if(it.w)p.appendChild(el("b",null,it.w+" "));
-   var txt=it.t,r=[];MK.forEach(function(m){var i=txt.indexOf(m.t);if(i>=0)r.push([i,i+m.t.length,m.n])});
-   r.sort(function(x,y){return x[0]-y[0]});var pos=0;
-   r.forEach(function(x){if(x[0]<pos)return;p.appendChild(document.createTextNode(txt.slice(pos,x[0])));var mk=el("mark",null,txt.slice(x[0],x[1]));mk.setAttribute("data-q",x[2]);p.appendChild(mk);pos=x[1]});
-   p.appendChild(document.createTextNode(txt.slice(pos)))}
-  tx.appendChild(p)})}
-
-/* ---- audio player ---- */
-var au=document.getElementById("au"),pp=document.getElementById("pp"),bk=document.getElementById("bk"),sk=document.getElementById("sk"),tc=document.getElementById("tc"),am=document.getElementById("am");
-function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
-function dur(){return isFinite(au.duration)&&au.duration>0?au.duration:293}
-function paint(){sk.max=Math.ceil(dur());if(document.activeElement!==sk)sk.value=au.currentTime;tc.textContent=fmt(au.currentTime)+" / "+fmt(dur())}
-function lab(){var p=au.paused;pp.textContent=p?(au.currentTime>1&&!au.ended?"▶ Resume":"▶ Play"):"❚❚ Pause";pp.setAttribute("aria-label",p?"Play audio":"Pause audio")}
-pp.onclick=function(){am.textContent="";if(au.paused){var pr=au.play();if(pr&&pr.catch)pr.catch(function(){am.textContent="The audio could not be played. Please check your connection and try again."})}else au.pause()};
-bk.onclick=function(){au.currentTime=Math.max(0,au.currentTime-10);paint()};
-sk.addEventListener("input",function(){au.currentTime=+sk.value;paint()});
-["loadedmetadata","durationchange","timeupdate","seeked"].forEach(function(e){au.addEventListener(e,paint)});
-["play","pause","ended"].forEach(function(e){au.addEventListener(e,lab)});
-au.addEventListener("error",function(){am.textContent="The audio file could not be loaded."});
-paint();lab();
+function icon(name){var i=document.createElement("i");i.className="ti ti-"+name;i.setAttribute("aria-hidden","true");return i}
+var g=document.getElementById("grid");
+for(var i=0;i<30;i++){
+ var s=S[i]||{},li=document.createElement("li"),a=document.createElement("div");
+ a.className="t"+(s.skill?" "+s.skill:"")+(s.href?" ok":" soon")+(s.title?" named":"");
+ var sk=document.createElement("div");sk.className="sk";
+ var lb0=document.createElement("span");lb0.className="lb";
+ if(s.skill){lb0.appendChild(document.createElement("i"));lb0.appendChild(document.createTextNode(K[s.skill]))}else{lb0.textContent="Session"}
+ sk.appendChild(lb0);
+ (s.extras||[]).forEach(function(e){var c=document.createElement("a");c.className="chip";c.href=e.href;if(e.external){c.target="_blank";c.rel="noopener noreferrer"}if(e.icon)c.appendChild(icon(e.icon));c.appendChild(document.createTextNode(e.label));sk.appendChild(c)});
+ var n=document.createElement("div");n.className="n";n.textContent=String(i+1).padStart(2,"0");
+ var nm=document.createElement("div");nm.className="nm";
+ var title=s.title||"To be announced";
+ if(s.href){var l=document.createElement("a");l.href=s.href;l.textContent=title;nm.appendChild(l)}else{nm.textContent=title}
+ a.append(sk,n,nm);
+ var ft=document.createElement("div");ft.className="ft";
+ var lb=document.createElement("span");lb.textContent=s.href?"Open session":"Coming soon";ft.appendChild(lb);
+ if(s.href)ft.appendChild(icon("arrow-right"));
+ a.appendChild(ft);li.appendChild(a);g.appendChild(li);
+}
 })();
 </script>
 </body>
