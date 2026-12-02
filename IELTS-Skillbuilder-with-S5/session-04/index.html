@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Extra Practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Lexend:wght@400;500&display=swap">
+<style>
+:root{--bg:#f1f3f9;--ink:#1d2236;--mut:#586079;--card:#fff;--line:#d8dcee;--ln2:#a9b0cc;--acc:#7e22ce;--on:#fff;--ok:#0b7d68;--okbg:#e4f6f0;--bad:#b8344a;--badbg:#fdeaee;--yl:#f3e8ff;--hl:#fff1b8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12141f;--ink:#e8eaf6;--mut:#9aa1bd;--card:#1b1e2e;--line:#2d3150;--ln2:#5b6390;--acc:#c4a1ff;--on:#12141f;--ok:#5fd9bd;--okbg:#14352e;--bad:#ff8a9b;--badbg:#3b1b23;--yl:#2c2146;--hl:#4a4217;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 Lexend,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;touch-action:manipulation}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:1180px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+.hd{flex:none;display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px;border-bottom:1px solid var(--line)}
+.bk{flex:none;color:var(--mut);text-decoration:none;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-weight:500;font-size:.78rem;white-space:nowrap}
+.tt{margin:0;font:800 1rem "Bricolage Grotesque",Lexend,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.pg{margin-left:auto;font-size:.78rem;color:var(--mut);white-space:nowrap}
+.ly{flex:1;min-height:0;display:flex;flex-direction:column}
+.pane{overflow:auto;-webkit-overflow-scrolling:touch}
+#pr{flex:0 0 41%;padding:8px 10px 2px;border-bottom:2px solid var(--line)}
+#pa{flex:1;padding:0 10px 6px}
+.ins{margin:0 0 6px;font-size:.72rem;line-height:1.45;color:var(--mut)}
+.ins b{color:var(--ink);font-weight:500}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:0 0 7px}
+.cd h3{display:flex;align-items:center;gap:6px;margin:0 0 2px;font:600 .78rem "Bricolage Grotesque",Lexend,sans-serif}
+.cd h3 b{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--acc);color:var(--on);font-size:.72rem}
+.cd p{margin:0;font-size:.78rem;line-height:1.55}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+mark::after{content:attr(data-q);font-size:9px;font-weight:600;background:var(--acc);color:var(--on);border-radius:3px;padding:0 3px;margin-left:2px;vertical-align:super}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0 4px;border-bottom:2px solid var(--line);font-size:.75rem;font-weight:600;text-align:center;line-height:1.15}
+th small{display:block;font-size:9.5px;font-weight:400;color:var(--mut)}
+th.w{text-align:left;padding-left:4px;font-size:.82rem}
+td{border-bottom:1px solid var(--line);padding:0;vertical-align:middle}
+td.n{font-size:.75rem;color:var(--mut);text-align:center}
+td.q{padding:5px 4px;font-size:.78rem;line-height:1.35}
+.ev{margin-top:3px;font-size:.69rem;font-weight:500}
+.ev:empty{display:none}
+tr.ok{background:var(--okbg)}tr.ok .ev{color:var(--ok)}
+tr.bad{background:var(--badbg)}tr.bad .ev{color:var(--bad)}
+.app[data-ph=review] tbody tr{cursor:pointer}
+label.cell{position:relative;display:grid;place-items:center;height:42px;cursor:pointer}
+label.cell input{position:absolute;opacity:0;width:1px;height:1px}
+.rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln2);background:var(--card);display:grid;place-items:center;color:var(--on);font-size:13px;font-weight:700;line-height:1}
+input:checked+.rd{background:var(--acc);border-color:var(--acc)}
+input:checked+.rd::after{content:"✓"}
+input:focus-visible+.rd{outline:3px solid var(--acc);outline-offset:2px}
+td.k .rd{box-shadow:0 0 0 3px var(--ok);border-color:var(--ok)}
+td.k input:checked+.rd{background:var(--ok)}
+td.x input:checked+.rd{background:var(--bad);border-color:var(--bad)}
+td.x input:checked+.rd::after{content:"✗"}
+.ab{flex:none;display:flex;align-items:center;gap:8px;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+#st{flex:1;min-width:0;font-size:.78rem;font-weight:500;line-height:1.3}
+#st.g{color:var(--ok)}#st.b{color:var(--bad)}
+.ab button{min-height:42px;font-size:.88rem;font-weight:500;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.ab button.pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
+@media (min-width:760px){
+ .app{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+ .hd{padding-left:20px;padding-right:20px}
+ .tt{font-size:1.2rem}.bk{font-size:.85rem}.pg{font-size:.88rem}
+ .ly{flex-direction:row}
+ #pr{flex:1;padding:16px 20px;border-bottom:0;border-right:1px solid var(--line)}
+ #pa{flex:1.1;padding:0 20px 12px}
+ .ins{font-size:.85rem}
+ .cd{padding:12px 16px;margin-bottom:12px;border-radius:12px}
+ .cd h3{font-size:1rem}.cd h3 b{width:24px;height:24px;font-size:.85rem}
+ .cd p{font-size:.95rem;line-height:1.7}
+ td.q{font-size:.95rem;padding:8px 6px}.ev{font-size:.8rem}
+ th{font-size:.9rem}th small{font-size:.7rem}th.w{font-size:1rem}
+ #pa col:nth-child(n+3){width:64px}
+ #st{font-size:.9rem}
+}
+
+.sp{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 12px calc(28px + env(safe-area-inset-bottom,0px))}
+.sp[hidden]{display:none}
+.app[data-tab=speak] .ly,.app[data-tab=speak] .ab,.app[data-tab=speak] .pg{display:none}
+.tabs{flex:none;display:flex;gap:4px;padding:6px 12px 0;border-bottom:1px solid var(--line)}
+.tabs button{font:500 .85rem Lexend,system-ui,sans-serif;color:var(--mut);background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;margin-bottom:-1px;cursor:pointer;min-height:40px}
+.tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
+.tabs button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:6px}
+.sp h2{margin:0 auto 4px;font:800 1.3rem "Bricolage Grotesque",Lexend,sans-serif;letter-spacing:-.01em}
+.sp .sub{margin:0 auto 14px;color:var(--mut);font-size:.85rem}
+.sp>*{max-width:760px;margin-left:auto;margin-right:auto}
+.cards{display:grid;gap:12px;grid-template-columns:1fr;margin-bottom:16px}
+.cue{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.cue h3{display:flex;gap:8px;align-items:flex-start;margin:0;font:600 1.05rem/1.4 "Bricolage Grotesque",Lexend,sans-serif}
+.cue h3 b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--acc);color:var(--on);font-size:.85rem}
+.cue p{margin:0;font-size:.9rem;line-height:1.5}
+.cue ul{margin:0;padding-left:1.2rem;font-size:.9rem;line-height:1.6}
+.cue label{margin-top:auto;padding-top:6px;font-size:.75rem;font-weight:500;color:var(--mut)}
+.cue textarea{width:100%;min-height:150px;resize:vertical;font:inherit;font-size:.85rem;line-height:1.5;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
+.cue textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.btn{min-height:44px;font:500 .9rem Lexend,system-ui,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:6px 16px;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:default}
+.tm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;text-align:center}
+.tm .ph{font-size:.9rem;font-weight:600;color:var(--mut)}
+.tm .clk{margin:4px 0 10px;font:800 3.6rem/1.1 "Bricolage Grotesque",Lexend,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tm .bar{height:8px;max-width:420px;margin:0 auto 14px;background:var(--line);border-radius:99px;overflow:hidden}
+.tm .bar i{display:block;height:100%;width:0;background:var(--acc)}
+.tm .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tm[data-s=prep] .ph,.tm[data-s=prep] .clk{color:var(--acc)}
+.tm[data-s=speak] .ph,.tm[data-s=speak] .clk{color:var(--ok)}
+.tm[data-s=speak] .bar i{background:var(--ok)}
+.tm[data-s=done] .ph,.tm[data-s=done] .clk{color:var(--bad)}
+.tm[data-s=done] .bar i{background:var(--bad)}
+@media (min-width:760px){
+ .sp{padding:28px 20px 40px}
+ .sp h2{font-size:1.5rem}.sp .sub{font-size:.95rem}
+ .cue{padding:16px 18px}.cue h3{font-size:1.15rem}.cue p,.cue ul{font-size:.95rem}.cue textarea{font-size:.92rem;min-height:170px}
+ .tabs{padding-left:20px;padding-right:20px}.tabs button{font-size:.95rem}
+ .tm .clk{font-size:5rem}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-ph="doing">
+<header class="hd"><a class="bk" href="../">← All sessions</a><h1 class="tt">Extra Practice</h1><span class="pg" id="pt">0 / 7 done</span></header>
+<nav class="tabs" role="tablist" aria-label="Practice type"><button type="button" role="tab" id="tb-read" aria-selected="true" aria-controls="tp-read">Reading</button><button type="button" role="tab" id="tb-speak" aria-selected="false" aria-controls="speaking" tabindex="-1">Speaking</button></nav>
+<main class="ly" id="tp-read" role="tabpanel" aria-labelledby="tb-read">
+<section class="pane" id="pr" aria-label="Texts" tabindex="0"><p class="ins"><b>Questions 1–7.</b> Read about three students who are studying English abroad. For each question, choose the correct answer A, B or C.</p><div id="pl"></div></section>
+<section class="pane" id="pa" aria-label="Questions"><table id="tbl"><colgroup><col style="width:22px"><col><col style="width:46px"><col style="width:46px"><col style="width:46px"></colgroup><thead><tr><th></th><th class="w">Who…?</th></tr></thead><tbody id="tbd"></tbody></table></section>
+</main>
+<div class="ab"><span id="st" role="status" aria-live="polite">Answer all 7 questions, then check.</span><button type="button" id="rst">Try again</button><button type="button" class="pri" id="chk">Check</button></div>
+
+<section class="sp" id="speaking" role="tabpanel" aria-labelledby="tb-speak" hidden>
+<h2 id="sph">Speaking Part 2 · Daily activities</h2>
+<p class="sub">Read the task card and write your ideas. You have 1 minute to prepare, then speak for up to 2 minutes.</p>
+<div class="cards" id="cards"></div>
+<div class="tm" id="tm" data-s="idle">
+<div class="ph" id="tph" role="status" aria-live="polite">1 min preparation + 2 min speaking</div>
+<div class="clk" id="tclk" aria-hidden="true">1:00</div>
+<div class="bar"><i id="tbar"></i></div>
+<div class="row"><button type="button" class="btn pri" id="tgo">Start</button><button type="button" class="btn" id="tskip" disabled>Skip to speaking</button><button type="button" class="btn" id="trst">Reset</button></div>
+</div>
+</section>
+</div>
+<script>
+(function(){
+var app=document.getElementById("app");
+var P=[["A","Ping","Ping (17, from China)","I live with a host family in Bristol. I get up at 7:30 and have breakfast with them. At 8:30 I catch the bus to my language school. My classmates come from many different countries, so we use English all day. After lessons I often go sightseeing with my friends. In the evening I relax in front of the TV with my host family, or I go online and chat to my friends back home."],["B","Carlos","Carlos (19, from Brazil)","I share a flat with three other students. My lessons start at 10:00, so I don’t get up until nine and I walk to school. My teacher tells funny stories, and the whole class laughs. Every Friday, one student has to stand up and give a short talk, which I find a bit scary! At weekends I travel to nearby towns by train. I usually stay up until one o’clock watching football."],["C","Hana","Hana (15, from Japan)","I live with my aunt. I get up at 6:00 and do some yoga for twenty minutes before I catch the 7:10 bus. I arrive at school at about eight. At lunchtime I chat with my classmates in the canteen. In the evening I make dinner with my aunt, and then I look at photos of my family on my laptop. I’m usually asleep by half past nine."]];
+var Q=[{q:"goes to bed much later than the others?",a:"B",e:["stay up until one o’clock"]},{q:"has to speak in front of the class once a week?",a:"B",e:["stand up and give a short talk"]},{q:"does some exercise before school?",a:"C",e:["do some yoga"]},{q:"uses English with students from other countries?",a:"A",e:["classmates come from many different countries"]},{q:"visits interesting places in the city after school?",a:"A",e:["go sightseeing"]},{q:"leaves home earliest in the morning?",a:"C",e:["get up at 6:00","catch the 7:10 bus"]},{q:"looks at pictures of relatives in the evening?",a:"C",e:["look at photos of my family"]}];
+var marks=[];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var pl=document.getElementById("pl"),tbd=document.getElementById("tbd"),st=document.getElementById("st");
+var hr=document.querySelector("#tbl thead tr");
+P.forEach(function(p){var th=el("th");th.appendChild(document.createTextNode(p[0]));th.appendChild(el("small",null,p[1]));hr.appendChild(th)});
+function renderP(){pl.textContent="";P.forEach(function(p){
+ var d=el("div","cd"),h=el("h3"),b=el("b",null,p[0]);h.appendChild(b);h.appendChild(document.createTextNode(p[2]));d.appendChild(h);
+ var t=el("p"),txt=p[3],r=[];
+ marks.forEach(function(m){var i=txt.indexOf(m.t);if(i>=0)r.push([i,i+m.t.length,m.n])});
+ r.sort(function(x,y){return x[0]-y[0]});var pos=0;
+ r.forEach(function(x){if(x[0]<pos)return;t.appendChild(document.createTextNode(txt.slice(pos,x[0])));var mk=el("mark",null,txt.slice(x[0],x[1]));mk.setAttribute("data-q",x[2]);t.appendChild(mk);pos=x[1]});
+ t.appendChild(document.createTextNode(txt.slice(pos)));d.appendChild(t);pl.appendChild(d)})}
+Q.forEach(function(it,i){var n=i+1,tr=el("tr");tr.id="q"+n;
+ tr.appendChild(el("td","n",n));
+ var tq=el("td","q","Who "+it.q);tq.appendChild(el("div","ev"));tr.appendChild(tq);
+ P.forEach(function(p){var td=el("td"),lb=el("label","cell"),r=document.createElement("input");r.type="radio";r.name="q"+n;r.value=p[0];r.setAttribute("aria-label","Question "+n+", "+p[0]+" "+p[1]);
+  lb.appendChild(r);lb.appendChild(el("span","rd"));td.appendChild(lb);td.setAttribute("data-l",p[0]);tr.appendChild(td)});
+ tr.addEventListener("click",function(){if(app.dataset.ph!=="review")return;var mk=pl.querySelector('mark[data-q="'+n+'"]');if(mk)mk.scrollIntoView({block:"nearest"})});
+ tbd.appendChild(tr)});
+function pick(n){var r=document.querySelector('input[name="q'+n+'"]:checked');return r?r.value:null}
+function prog(){var c=0;for(var i=1;i<=7;i++)if(pick(i))c++;document.getElementById("pt").textContent=c+" / 7 done";return c}
+tbd.addEventListener("change",function(){prog();if(app.dataset.ph==="doing"){st.className="";st.textContent="Answer all 7 questions, then check."}});
+document.getElementById("chk").onclick=function(){
+ if(app.dataset.ph==="review")return;
+ for(var i=1;i<=7;i++){if(!pick(i)){st.className="b";st.textContent="Please answer question "+i+" first.";var r=document.getElementById("q"+i);r.scrollIntoView({block:"nearest"});r.querySelector("input").focus();return}}
+ var sc=0;marks=[];
+ Q.forEach(function(it,i){var got=pick(i+1),ok=got===it.a,tr=document.getElementById("q"+(i+1));if(ok)sc++;
+  tr.className=ok?"ok":"bad";
+  Array.prototype.forEach.call(tr.querySelectorAll("td[data-l]"),function(td){td.className="";if(td.getAttribute("data-l")===it.a)td.className="k";else if(td.getAttribute("data-l")===got)td.className="x"});
+  tr.querySelector(".ev").textContent=(ok?"✓ ":"✗ Answer "+it.a+": ")+"“"+it.e.join(", ")+"”";
+  it.e.forEach(function(t){marks.push({t:t,n:i+1})})});
+ app.dataset.ph="review";renderP();
+ st.className=sc===7?"g":"";st.textContent="Score: "+sc+" / 7 · Tap a row to find the evidence"};
+document.getElementById("rst").onclick=function(){
+ Array.prototype.forEach.call(document.querySelectorAll("input[type=radio]"),function(r){r.checked=false});
+ Array.prototype.forEach.call(tbd.rows,function(tr){tr.className="";tr.querySelector(".ev").textContent="";Array.prototype.forEach.call(tr.querySelectorAll("td[data-l]"),function(td){td.className=""})});
+ app.dataset.ph="doing";marks=[];renderP();prog();st.className="";st.textContent="Answer all 7 questions, then check.";document.getElementById("pa").scrollTop=0;document.getElementById("pr").scrollTop=0};
+renderP();prog();
+
+/* tabs */
+var spk=document.getElementById("speaking"),tbs={read:document.getElementById("tb-read"),speak:document.getElementById("tb-speak")};
+function showTab(t){app.dataset.tab=t;spk.hidden=t!=="speak";
+ Object.keys(tbs).forEach(function(k){var on=k===t;tbs[k].setAttribute("aria-selected",on);tbs[k].tabIndex=on?0:-1});
+ if(t==="speak")spk.scrollTop=0}
+Object.keys(tbs).forEach(function(k){tbs[k].onclick=function(){showTab(k)};
+ tbs[k].addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var o=k==="read"?"speak":"read";showTab(o);tbs[o].focus()}})});
+showTab("read");
+
+/* ---- Speaking Part 2 ---- */
+var CARD={t:"Describe your daily routine.",
+ s:["what you usually do in the morning","what you usually do in the afternoon and evening","who you spend your time with, if anyone"],x:"which part of your daily routine you like the most and why"};
+var SK="s4-speaking-v7",note="";
+var cards=document.getElementById("cards");
+try{note=localStorage.getItem(SK)||""}catch(e){}
+(function(){var d=el("article","cue"),h=el("h3"),b=el("b",null,"1");
+ h.appendChild(b);h.appendChild(document.createTextNode(CARD.t));d.appendChild(h);
+ d.appendChild(el("p",null,"You should say:"));
+ var ul=el("ul");CARD.s.forEach(function(x){ul.appendChild(el("li",null,x))});d.appendChild(ul);
+ d.appendChild(el("p",null,"and explain "+CARD.x+"."));
+ var lb=el("label",null,"Your notes (ideas, keywords)");lb.htmlFor="nt0";d.appendChild(lb);
+ var ta=el("textarea");ta.id="nt0";ta.value=note;ta.setAttribute("spellcheck","false");
+ ta.addEventListener("input",function(){try{localStorage.setItem(SK,ta.value)}catch(e){}});d.appendChild(ta);cards.appendChild(d)})();
+
+/* timer: 1 min prep + 2 min speaking */
+var timer=(function(){
+ var D={prep:60,speak:120},tm=document.getElementById("tm"),ph=document.getElementById("tph"),clk=document.getElementById("tclk"),bar=document.getElementById("tbar"),
+ go=document.getElementById("tgo"),skip=document.getElementById("tskip"),rs=document.getElementById("trst"),
+ TXT={idle:"1 min preparation + 2 min speaking",prep:"Preparation · make notes",speak:"Speaking · talk now!",done:"Time’s up"},
+ state="idle",running=false,rem=60000,end=0,iv=null,ac=null;
+ function fmt(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r}
+ function beep(n){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();
+  for(var i=0;i<n;i++){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.35;o.frequency.value=880;o.connect(g);g.connect(ac.destination);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.28)}}catch(e){}}
+ function paint(){var sec=Math.ceil(rem/1000),total=state==="speak"?D.speak:D.prep;
+  clk.textContent=fmt(Math.max(sec,0));
+  bar.style.width=(state==="idle"?0:state==="done"?100:100*(1-rem/(total*1000)))+"%";
+  tm.setAttribute("data-s",state);ph.textContent=TXT[state];
+  go.textContent=state==="idle"||state==="done"?(state==="done"?"Start again":"Start"):running?"Pause":"Resume";
+  skip.disabled=!(state==="prep")}
+ function stop(){clearInterval(iv);iv=null;running=false}
+ function begin(s){state=s;rem=D[s]*1000;end=Date.now()+rem;paint()}
+ function tick(){rem=end-Date.now();
+  if(rem<=0){if(state==="prep"){beep(1);begin("speak")}else{stop();state="done";rem=0;beep(3);paint()}return}
+  paint()}
+ function run(){running=true;end=Date.now()+rem;clearInterval(iv);iv=setInterval(tick,250);paint()}
+ go.onclick=function(){
+  beep(0);
+  if(state==="idle"||state==="done"){begin("prep");run();return}
+  if(running){stop();paint()}else run()};
+ skip.onclick=function(){if(state!=="prep")return;begin("speak");if(!running)run();else paint()};
+ rs.onclick=function(){stop();state="idle";rem=D.prep*1000;paint()};
+ paint();
+ return{reset:function(){rs.onclick()}}
+})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS Speaking Part 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Lexend:wght@400;500&display=swap">
+<style>
+:root{--bg:#f0f5f6;--ink:#17262b;--mut:#52666c;--card:#fff;--line:#d3e0e3;--acc:#0b7285;--on:#fff;--ok:#0b7d68;--hl:#fff1b8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1d;--ink:#e6f1f3;--mut:#93aab0;--card:#18262a;--line:#294047;--acc:#63cbdc;--on:#0e1a1d;--ok:#5fd9bd;--hl:#4a4217;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a1d;--ink:#e6f1f3;--mut:#93aab0;--card:#18262a;--line:#294047;--acc:#63cbdc;--on:#0e1a1d;--ok:#5fd9bd;--hl:#4a4217;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 Lexend,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Lexend,system-ui,sans-serif;line-height:1.15;margin:0 0 .6rem}
+h1{font-size:clamp(2rem,7vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.6rem;font-weight:800;margin-top:2rem}
+h3{font-size:1.05rem;font-weight:600;margin:1.4rem 0 .5rem;color:var(--acc)}
+p{margin:.5rem 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{display:flex;gap:.25rem;max-width:780px;margin:0 auto;padding:.5rem 1rem;overflow-x:auto}
+nav a{color:var(--mut);text-decoration:none;padding:.4rem .9rem;border-radius:99px;font-weight:500;white-space:nowrap}
+nav a.back{border:1px solid var(--line);margin-right:.5rem}
+nav a.on{background:var(--acc);color:var(--on)}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:780px;margin:0 auto;padding:1.5rem 1rem 4rem}
+section[hidden]{display:none}
+.card,.qc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:1rem 0}
+.card{padding:1rem 1.2rem}
+.qc summary{cursor:pointer;padding:1rem 1.2rem;display:flex;gap:.8rem;justify-content:space-between;align-items:flex-start;font-size:1.1rem}
+.qc summary b{font-family:"Bricolage Grotesque",Lexend,sans-serif;font-weight:600;font-size:1.2rem;line-height:1.25}
+.qb{padding:0 1.2rem 1.2rem}
+.tag{font-size:.72rem;border:1px solid var(--line);border-radius:99px;padding:.1rem .6rem;color:var(--mut);white-space:nowrap}
+.mp{font-size:1.05rem;line-height:2.1}
+.mp span{margin-right:.3rem}
+.mp span::before{content:attr(data-l);font:600 .68rem Lexend,sans-serif;background:var(--acc);color:var(--on);border-radius:4px;padding:.1rem .35rem;margin-right:.3rem;vertical-align:.15em}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut)}
+.tg{font:600 .65rem Lexend,sans-serif;border:1px solid var(--line);border-radius:99px;padding:.05rem .45rem;color:var(--mut)}
+.tg.idiom{background:var(--hl);color:var(--ink)}
+.bad{color:#b8344a}.good{color:var(--ok)}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 .15rem}
+button{font:500 .95rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.45rem .8rem;cursor:pointer}
+button.pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
+input[type=text],select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.3rem .5rem}
+input[type=text]{width:100%;margin-top:.25rem}
+label{display:block;margin:.6rem 0}
+label.ck{margin:.3rem 0}
+.lead{color:var(--mut);font-size:1.1rem;max-width:34rem}
+.note{font-size:.9rem;color:var(--mut)}
+.big{font-family:"Bricolage Grotesque",Lexend,sans-serif;font-size:1.6rem;font-weight:600;line-height:1.25;margin:.4rem 0 1rem}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.pills button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Sections"><a href="../" class="back">← All sessions</a><a href="#questions" data-t="questions">Questions</a><a href="#tips" data-t="tips">Tips and practice</a></nav></header>
+<main>
+<section id="questions">
+<h1 id="ttl">IELTS Speaking Part 1: Education</h1>
+<p class="lead">For each question: read the model, learn the language, then plan what you will say.</p>
+<div class="pills" id="topics" role="group" aria-label="Topics"></div>
+<div class="card"><p>Open a question. Follow the 4 steps:</p>
+<p><b>1. Model answer</b> (A answer, R reason, E example) · <b>2. Vocabulary</b> (words, collocations, phrases, idioms) · <b>3. Sentence structures</b> · <b>4. Plan your ideas</b>, then speak for 30 seconds.</p>
+<button id="oa">Open all</button> <button id="ca">Close all</button></div>
+<div id="list"></div>
+</section>
+
+<section id="tips" hidden>
+<h1>Tips and practice</h1>
+<h2>Answer in 3 parts</h2>
+<div class="card"><p>Part 1 has short questions about your life. Give <b>2 or 3 sentences</b>, about 15 to 25 seconds. Do not answer with only “Yes” or “No”.</p>
+<p><b>A</b>nswer directly → <b>R</b>eason (because …) → <b>E</b>xample or detail (For example, … / Sometimes …)</p></div>
+<div class="card wrap"><table><tr><th>Question</th><th>Too short</th><th>Better</th></tr>
+<tr><td>Do you like your school?</td><td class="bad">Yes, I do.</td><td class="good"><mark>Yes, I do.</mark> <mark>My school is small, so teachers know every student.</mark> <mark>Also, my classmates often help me.</mark></td></tr></table></div>
+<h3>Common mistakes</h3>
+<div class="card wrap"><table><tr><th>Wrong</th><th>Correct</th></tr>
+<tr><td class="bad">I am agree.</td><td class="good">I agree.</td></tr>
+<tr><td class="bad">I very like maths.</td><td class="good">I really like maths.</td></tr>
+<tr><td class="bad">My school have many teachers.</td><td class="good">My school has many teachers.</td></tr>
+<tr><td class="bad">I prefer study alone.</td><td class="good">I prefer studying alone.</td></tr>
+<tr><td class="bad">Yes, I do. (then silence)</td><td class="good">Yes, I do. I like it because …</td></tr></table></div>
+<h2>Practise with a partner</h2>
+<div class="card"><label>Topic <select id="tp"><option>All</option><option>Education</option><option>Hometown</option><option>Free time</option></select></label>
+<p class="big" id="qq">Press the button to get a question.</p>
+<button class="pri" id="dq">Draw a question</button> <button id="tm">Start 25 seconds</button> <b id="tt" style="margin-left:.5rem"></b></div>
+<div class="card"><p><b>Partner checklist</b></p>
+<label class="ck"><input type="checkbox"> Starts with a direct answer.</label>
+<label class="ck"><input type="checkbox"> Gives a reason (because / so).</label>
+<label class="ck"><input type="checkbox"> Gives an example or a detail.</label>
+<label class="ck"><input type="checkbox"> 2 or 3 sentences, about 15 to 25 seconds.</label>
+<label class="ck"><input type="checkbox"> Every sentence has a subject and a verb.</label></div>
+</section>
+</main>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var T=["questions","tips"];
+function show(){var h=location.hash.slice(1);if(T.indexOf(h)<0)h="questions";T.forEach(function(t){$("#"+t).hidden=t!==h;$('[data-t="'+t+'"]').classList.toggle("on",t===h)});scrollTo(0,0)}
+addEventListener("hashchange",show);show();
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+function tb(heads,rows){var w=el("div","wrap"),t=el("table"),h=el("tr");heads.forEach(function(x){h.appendChild(el("th","",x))});t.appendChild(h);rows.forEach(function(r){var tr=el("tr");r.forEach(function(c){var td=el("td");if(c&&c.nodeType)td.appendChild(c);else td.textContent=c;tr.appendChild(td)});t.appendChild(tr)});w.appendChild(t);return w}
+function timer(btn,out,sec){var id=null;btn.onclick=function(){clearInterval(id);var n=sec;out.textContent=n+" s";id=setInterval(function(){n--;if(n<=0){clearInterval(id);out.textContent="Time is up."}else out.textContent=n+" s"},1000)}}
+
+var D=[
+{t:"Studies",q:"What subject do you study?",
+m:[["A","I study business at a university in Ho Chi Minh City."],["R","It is a popular subject because it can help me find a good job."],["E","For example, I learn about marketing and money, which will be useful when I work for a company."]],
+v:[["major in","collocation","học chuyên ngành","I major in business."],["be interested in","phrase","hứng thú với","I am interested in marketing."],["a popular subject","collocation","môn học phổ biến","Business is a popular subject in Vietnam."],["get a good job","collocation","tìm được việc tốt","A degree can help me get a good job."],["learn the ropes","idiom","làm quen với cách làm việc","In my first year, I am still learning the ropes."]],
+s:[["I study + subject + at + place","I study English at a language centre."],["It is + adjective + because + S + V","It is useful because it helps me get a job."]],
+i:["Your subject and where you study:","Why is it useful or interesting?","One thing you learn (example):"]},
+{t:"Studies",q:"Why did you choose this subject?",
+m:[["A","I chose it because I want to work for an international company."],["R","My parents also gave me advice, so I decided to study business."],["E","In the future, I hope to work in marketing and travel for my job."]],
+v:[["give someone advice","collocation","cho ai lời khuyên","My teacher gave me advice about my studies."],["set a goal","collocation","đặt mục tiêu","I set a goal to work abroad."],["in the future","phrase","trong tương lai","In the future, I want to be a manager."],["career","word","sự nghiệp","I want a good career."],["follow in someone’s footsteps","idiom","theo bước chân ai","I want to follow in my mother’s footsteps and become a teacher."]],
+s:[["I chose + noun + because + S + V","I chose this subject because it is interesting."],["In the future, I hope to + V","In the future, I hope to work abroad."]],
+i:["Your main reason:","Who or what helped you decide?","Your plan for the future:"]},
+{t:"Studies",q:"Do you enjoy your studies?",
+m:[["A","Yes, I do. I enjoy my studies because my classes are interesting and my teachers are friendly."],["R","Sometimes the homework is difficult, but I can ask my classmates for help."],["E","For example, we often study together in the library before exams."]],
+v:[["enjoy + V-ing","phrase","thích làm gì","I enjoy learning new things."],["friendly teachers","collocation","giáo viên thân thiện","I like my school because the teachers are friendly."],["heavy workload","collocation","khối lượng bài vở nặng","I have a heavy workload before exams."],["ask for help","phrase","nhờ giúp đỡ","I ask my friends for help with difficult homework."],["a piece of cake","idiom","rất dễ","English grammar is not a piece of cake for me."]],
+s:[["Yes, I do. I enjoy + noun because S + V","Yes, I do. I enjoy my classes because they are fun."],["Sometimes + S + V, but + S + V","Sometimes the lessons are hard, but I can ask my teacher."]],
+i:["Yes or no? Your short answer:","One good thing about your studies:","One difficulty and how you solve it:"]},
+{t:"School",q:"What is your favourite subject at school?",
+m:[["A","My favourite subject is English because I want to study abroad."],["R","I like it because the lessons are fun and I can talk with my classmates."],["E","For example, we play games to learn new words."]],
+v:[["favourite subject","collocation","môn học yêu thích","My favourite subject is history."],["be good at","phrase","giỏi về","I am good at speaking English."],["language skills","collocation","kỹ năng ngôn ngữ","Reading helps me improve my language skills."],["learn new words","collocation","học từ mới","I learn new words from songs."],["get the hang of","idiom","nắm được cách làm","I finally got the hang of English grammar."]],
+s:[["My favourite subject is + noun because + S + V","My favourite subject is maths because it is logical."],["We + V + to + V (purpose)","We play games to learn new words."]],
+i:["Your favourite subject:","Why do you like it?","One lesson or activity (example):"]},
+{t:"School",q:"Do you like your school or university?",
+m:[["A","Yes, I do. My university is quite big, and it has a good library."],["R","Also, my classmates are friendly, so I feel comfortable there."],["E","One thing I do not like is that it is far from my house."]],
+v:[["modern facilities","collocation","cơ sở vật chất hiện đại","The school has modern facilities."],["feel comfortable","collocation","cảm thấy thoải mái","I feel comfortable in my class."],["make friends","collocation","kết bạn","It is easy to make friends at my school."],["be far from","phrase","cách xa","My school is far from my house."],["break the ice","idiom","phá vỡ sự ngại ngùng","Group work helps us break the ice."]],
+s:[["Yes, I do. + S + be + adjective, and S + V","Yes, I do. My school is big, and it has a good library."],["One thing I do not like is that + S + V","One thing I do not like is that it is far from my home."]],
+i:["Yes or no? Your short answer:","One good thing about your school:","One thing you do not like:"]},
+{t:"School",q:"What do you remember about your first day at school?",
+m:[["A","I remember that I was nervous on my first day, and I cried a little."],["R","My mother took me to class, and my teacher was kind."],["E","After that, I made a new friend, so I felt happier."]],
+v:[["be nervous","phrase","lo lắng, hồi hộp","I was nervous before the exam."],["make a new friend","collocation","kết bạn mới","I made a new friend on the first day."],["settle down","phrase","quen dần, ổn định","After a week, I settled down at school."],["take someone to + place","phrase","đưa ai đến","My mother took me to school."],["butterflies in my stomach","idiom","hồi hộp lo lắng","I had butterflies in my stomach."]],
+s:[["I remember that + S + V (past)","I remember that I was shy."],["After that, + S + V (past), so + S + V (past)","After that, I made a friend, so I felt happier."]],
+i:["How did you feel? (use past tense)","Who was with you or helped you?","What happened next?"]},
+{t:"Learning",q:"Do you prefer studying alone or with others?",
+m:[["A","I prefer studying with friends because we can explain difficult ideas to each other."],["R","Studying alone is quiet, but sometimes I feel bored."],["E","For example, before an exam, my friends and I test each other, which helps us remember more."]],
+v:[["study in a group","collocation","học nhóm","I study in a group before exams."],["stay focused","collocation","giữ sự tập trung","It is easier to stay focused when I study alone."],["get distracted","phrase","bị xao nhãng","I get distracted when my phone is near me."],["explain ideas","collocation","giải thích ý","Explaining ideas helps me understand them."],["two heads are better than one","idiom","đông người nghĩ tốt hơn","I study in a group because two heads are better than one."]],
+s:[["I prefer + V-ing + because + S + V","I prefer studying with friends because it is fun."],["X is + adjective, but + S + V","Studying alone is quiet, but sometimes I feel bored."]],
+i:["Alone or with others? Your answer:","One reason:","One example from your study life:"]},
+{t:"Learning",q:"How do you study English?",
+m:[["A","I study English by watching videos and talking to my friends."],["R","I watch English videos for twenty minutes every night, so I can learn natural expressions."],["E","I also write new words in my notebook, which helps me remember them."]],
+v:[["practise speaking","collocation","luyện nói","I practise speaking with my friends."],["improve my pronunciation","collocation","cải thiện phát âm","Videos help me improve my pronunciation."],["watch videos with subtitles","collocation","xem video có phụ đề","I watch videos with subtitles to understand more."],["keep a vocabulary notebook","collocation","ghi sổ từ vựng","I keep a vocabulary notebook for new words."],["practice makes perfect","idiom","có công mài sắt có ngày nên kim","I speak every day because practice makes perfect."]],
+s:[["I study English by + V-ing","I study English by listening to podcasts."],["…, which helps me + V","I write new words, which helps me remember them."]],
+i:["Your main way to study English:","How often or how long?","One result or example:"]}
+];
+
+
+function tag(a,c){a.forEach(function(x){x.c=c});return a}
+tag(D,"Education");
+var H=tag([
+{t:"Place",q:"Where is your hometown?",
+m:[["A","My hometown is Can Tho, a city in the south of Vietnam."],["R","It is famous for its rivers and floating markets, so many tourists visit it."],["E","For example, people sell fruit from small boats early in the morning."]],
+v:[["be famous for","phrase","nổi tiếng về","Can Tho is famous for its floating markets."],["be located in","phrase","nằm ở","My town is located in the Mekong Delta."],["tourist attraction","collocation","điểm thu hút khách du lịch","The market is a popular tourist attraction."],["grow up","phrase","lớn lên","I grew up in a small town."],["off the beaten track","idiom","nơi ít người biết đến","My village is a bit off the beaten track."]],
+s:[["My hometown is + place, a + noun + in + area","My hometown is Hue, a city in central Vietnam."],["It is famous for + noun, so + S + V","It is famous for its food, so many people visit."]],
+i:["Name and where it is:","What is it famous for?","One example (place or activity):"]},
+{t:"Place",q:"Do you like your hometown?",
+m:[["A","Yes, I do. I like my hometown because it is peaceful and the people are friendly."],["R","Also, the food is cheap and delicious, so I always enjoy going back."],["E","One thing I do not like is that the roads are crowded at rush hour."]],
+v:[["peaceful","word","yên bình","My hometown is peaceful."],["friendly neighbours","collocation","hàng xóm thân thiện","I have friendly neighbours."],["cost of living","collocation","chi phí sinh hoạt","The cost of living is low there."],["rush hour","collocation","giờ cao điểm","The roads are crowded at rush hour."],["home sweet home","idiom","nhà là nơi tuyệt nhất","After a long trip, it is home sweet home."]],
+s:[["Yes, I do. I like + noun + because + S + be + adjective","Yes, I do. I like my town because it is quiet."],["One thing I do not like is that + S + V","One thing I do not like is that it is very hot."]],
+i:["Yes or no? Your short answer:","One good thing:","One thing you do not like:"]},
+{t:"Place",q:"Has your hometown changed much?",
+m:[["A","Yes, it has changed a lot in the last ten years."],["R","There are many new buildings and shopping centres, so it is more modern now."],["E","For example, there was only a small market near my house before, but now there is a big supermarket."]],
+v:[["change a lot","phrase","thay đổi nhiều","The city has changed a lot."],["develop quickly","collocation","phát triển nhanh","My town has developed quickly."],["shopping centre","collocation","trung tâm mua sắm","There is a new shopping centre near my house."],["used to + V","phrase","từng (trong quá khứ)","There used to be a small market here."],["a far cry from","idiom","khác xa","It is a far cry from the quiet village it used to be."]],
+s:[["S + has/have + changed + a lot","My town has changed a lot."],["There was + noun before, but now there is + noun","There was a small shop before, but now there is a supermarket."]],
+i:["Yes or no? How much?","One new thing:","Before and now (example):"]},
+{t:"Life",q:"What do people do for fun in your hometown?",
+m:[["A","Most people like eating out and walking by the river in the evening."],["R","It is cheap and relaxing, so families can do it together."],["E","For example, on weekends my family often goes to a cafe near the river."]],
+v:[["eat out","phrase","ăn ngoài","We often eat out on Sundays."],["hang out with friends","phrase","đi chơi với bạn","I hang out with friends after class."],["relaxing","word","thư giãn","A walk by the river is relaxing."],["spend time with family","collocation","dành thời gian cho gia đình","I spend time with my family at the weekend."],["the more the merrier","idiom","càng đông càng vui","We invite everyone because the more the merrier."]],
+s:[["Most people like + V-ing","Most people like walking by the river."],["It is + adjective, so + S + V","It is cheap, so families can go together."]],
+i:["What do people like doing?","Why is it popular?","Your own example:"]},
+{t:"Life",q:"Would you like to live in your hometown in the future?",
+m:[["A","Yes, I would. I want to live there when I am older because my family is there."],["R","Life is slower and calmer than in a big city."],["E","However, I may move to Ho Chi Minh City first to find a good job."]],
+v:[["settle down","phrase","ổn định cuộc sống","I want to settle down in my hometown."],["slow pace of life","collocation","nhịp sống chậm","I like the slow pace of life there."],["job opportunities","collocation","cơ hội việc làm","There are more job opportunities in big cities."],["move to + place","phrase","chuyển đến","I may move to Hanoi for work."],["put down roots","idiom","an cư, gắn bó lâu dài","I want to put down roots near my family."]],
+s:[["Yes, I would. I want to + V + because + S + V","Yes, I would. I want to live there because my family is there."],["I may + V + first to + V","I may move to a big city first to find a job."]],
+i:["Yes or no? Your short answer:","Why? (family, life, cost)","Any plan before that:"]}
+],"Hometown");
+var F=tag([
+{t:"Hobbies",q:"What do you do in your free time?",
+m:[["A","In my free time, I usually listen to music and watch films."],["R","I do this because it helps me relax after a busy day at university."],["E","For example, on Friday evenings I watch a film with my brother."]],
+v:[["in my free time","phrase","trong thời gian rảnh","In my free time, I read novels."],["unwind","word","thư giãn","I listen to music to unwind."],["binge-watch","phrase","xem liền một mạch","I sometimes binge-watch series."],["spend time + V-ing","collocation","dành thời gian làm gì","I spend time reading novels."],["kill time","idiom","giết thời gian","I scroll my phone to kill time."]],
+s:[["In my free time, I usually + V","In my free time, I usually read books."],["I do this because it helps me + V","I do this because it helps me relax."]],
+i:["Your main free-time activity:","Why do you like it?","When or with whom (example):"]},
+{t:"Hobbies",q:"Do you prefer indoor or outdoor activities?",
+m:[["A","I prefer outdoor activities because I need fresh air after studying."],["R","Sitting in class all day makes me tired, but a walk or a game of badminton makes me feel awake."],["E","For example, I play badminton in the park with friends every Sunday morning."]],
+v:[["fresh air","collocation","không khí trong lành","I need some fresh air after class."],["stay indoors","phrase","ở trong nhà","When it rains, I stay indoors."],["do sports","collocation","chơi thể thao","I do sports at the weekend."],["get some exercise","collocation","tập thể dục","A short walk helps me get some exercise."],["couch potato","idiom","người lười, ngồi suốt","I do not want to be a couch potato."]],
+s:[["I prefer + noun + because + S + V","I prefer outdoor activities because I need fresh air."],["X makes me + adjective, but Y makes me + adjective","Class makes me tired, but a walk makes me feel awake."]],
+i:["Indoor or outdoor? Your answer:","One reason:","One example:"]},
+{t:"Hobbies",q:"Did you have a hobby when you were a child?",
+m:[["A","Yes, I did. When I was a child, I loved drawing."],["R","I drew every day after school because it was fun and my mother bought me colour pencils."],["E","Now I do not draw much, but sometimes I draw for fun when I feel stressed."]],
+v:[["when I was a child","phrase","khi tôi còn nhỏ","When I was a child, I lived in the countryside."],["take up a hobby","collocation","bắt đầu một sở thích","I took up drawing at the age of seven."],["for fun","phrase","cho vui","I draw for fun."],["grow out of","phrase","không còn thích khi lớn lên","I grew out of that hobby."],["my cup of tea","idiom","thứ tôi thích","Drawing was my cup of tea."]],
+s:[["When I was a child, I + V (past)","When I was a child, I loved drawing."],["Now I do not + V much, but sometimes I + V","Now I do not draw much, but sometimes I draw for fun."]],
+i:["Yes or no? Your hobby then:","Why did you like it?","Do you still do it now?"]},
+{t:"Weekend",q:"How do you usually spend your weekends?",
+m:[["A","I usually spend my weekends with my family and friends."],["R","During the week I am busy, so weekends are my time to rest."],["E","For example, on Saturday I sleep late and go for coffee, and on Sunday I help my mother cook."]],
+v:[["spend time with","collocation","dành thời gian với","I spend time with my cousins."],["sleep in","phrase","ngủ nướng","I sleep in on Saturdays."],["catch up with friends","phrase","gặp gỡ trò chuyện với bạn","I catch up with friends at a cafe."],["do housework","collocation","làm việc nhà","I do housework on Sunday."],["recharge my batteries","idiom","nạp lại năng lượng","I recharge my batteries at the weekend."]],
+s:[["I usually spend + noun + with + noun","I usually spend my weekends with family."],["During the week + S + V, so + S + V","During the week I am busy, so weekends are my time to rest."]],
+i:["Your usual weekend:","Why is it important to you?","One example (Saturday or Sunday):"]},
+{t:"Weekend",q:"What hobby would you like to try in the future?",
+m:[["A","I would like to learn the guitar in the future."],["R","I love music, but I cannot play any instrument yet."],["E","I plan to take an online course next summer, so I can practise at home every evening."]],
+v:[["would like to + V","phrase","muốn làm gì","I would like to learn the guitar."],["take a course","collocation","tham gia khóa học","I plan to take an online course."],["play an instrument","collocation","chơi nhạc cụ","I cannot play an instrument yet."],["practise every day","collocation","luyện tập mỗi ngày","I will practise every day."],["give it a go","idiom","thử xem","I want to give it a go."]],
+s:[["I would like to + V in the future","I would like to learn the guitar in the future."],["I love + noun, but I cannot + V yet","I love music, but I cannot play an instrument yet."]],
+i:["Which hobby?","Why do you want to try it?","Your plan (when and how):"]}
+],"Free time");
+var ALL={"Education":D,"Hometown":H,"Free time":F};
+var AQ=D.concat(H,F);
+var cur="Education";
+var root=$("#list");
+function render(name){root.textContent="";ALL[name].forEach(function(d,n){
+ var det=el("details","qc"),sm=el("summary"),bd=el("div","qb");
+ if(n===0)det.open=true;
+ sm.append(el("b","",(n+1)+". "+d.q),el("span","tag",d.t));
+ bd.appendChild(el("h3","","1. Model answer"));
+ var mp=el("p","mp");d.m.forEach(function(x){var s=el("span","",x[1]);s.setAttribute("data-l",x[0]);mp.appendChild(s)});bd.appendChild(mp);
+ bd.appendChild(el("p","note","A answer, R reason, E example or detail. About 40 words, 20 to 25 seconds."));
+ bd.appendChild(el("h3","","2. Vocabulary: words, collocations, phrases, idioms"));
+ bd.appendChild(tb(["Type","Expression","Meaning","Example"],d.v.map(function(v){var tg=el("span","tg"+(v[1]==="idiom"?" idiom":""),v[1]);var b=el("b","",v[0]);return[tg,b,v[2],v[3]]})));
+ bd.appendChild(el("h3","","3. Sentence structures"));
+ bd.appendChild(tb(["Structure","Example"],d.s));
+ bd.appendChild(el("h3","","4. Plan your ideas"));
+ bd.appendChild(el("p","note","Write key words only. Do not write full sentences. Then speak to your partner for 30 seconds."));
+ d.i.forEach(function(p,j){var lb=el("label");lb.append(p);var inp=el("input");inp.type="text";var k=(name==="Education"?"":name.replace(/\W/g,"")+"_")+"sp"+n+"_"+j;try{var v=localStorage.getItem(k);if(v)inp.value=v}catch(e){}inp.addEventListener("input",function(){try{localStorage.setItem(k,inp.value)}catch(e){}});lb.appendChild(inp);bd.appendChild(lb)});
+ var b=el("button","pri","Start 30 seconds"),o=el("b");o.style.marginLeft=".6rem";timer(b,o,30);
+ bd.append(b,o);det.append(sm,bd);root.appendChild(det)});$("#ttl").textContent="IELTS Speaking Part 1: "+name;document.title="IELTS Speaking Part 1: "+name}
+var tp=$("#topics");Object.keys(ALL).forEach(function(nm){var b=el("button","",nm);b.setAttribute("aria-pressed",nm===cur);b.onclick=function(){cur=nm;[].forEach.call(tp.children,function(x){x.setAttribute("aria-pressed",x===b)});render(nm)};tp.appendChild(b)});
+render(cur);
+$("#oa").onclick=function(){[].forEach.call(document.querySelectorAll(".qc"),function(x){x.open=true})};
+$("#ca").onclick=function(){[].forEach.call(document.querySelectorAll(".qc"),function(x){x.open=false})};
+
+var last="";
+$("#dq").onclick=function(){var t=$("#tp").value,p=AQ.filter(function(q){return t==="All"||q.c===t}),i;do{i=Math.floor(Math.random()*p.length)}while(p.length>1&&p[i].q===last);last=p[i].q;$("#qq").textContent=last;$("#tt").textContent=""};
+timer($("#tm"),$("#tt"),25);
+})();
+</script>
+</body>
+</html>
