@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listening 09 – Vocabulary & Transcript</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Lexend:wght@400;500&display=swap">
+<style>
+:root{--bg:#f1f3f9;--ink:#1d2236;--mut:#586079;--card:#fff;--line:#d8dcee;--ln2:#a9b0cc;--acc:#c2410c;--on:#fff;--yl:#ffedd5;--hl:#ffe9b0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12141f;--ink:#e8eaf6;--mut:#9aa1bd;--card:#1b1e2e;--line:#2d3150;--ln2:#5b6390;--acc:#fb923c;--on:#12141f;--yl:#3a2616;--hl:#4a3a17;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 Lexend,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:760px;min-height:100vh;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px}
+.bk{flex:none;color:var(--mut);text-decoration:none;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-weight:500;font-size:.78rem;white-space:nowrap}
+.tt{margin:0;font:800 .95rem "Bricolage Grotesque",Lexend,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.pg{margin-left:auto;font-size:.78rem;color:var(--mut);white-space:nowrap}
+.tabs{display:flex;gap:6px;padding:0 12px 8px}
+.tabs button{flex:1;min-height:40px;font:500 .85rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:4px 10px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prs{display:flex;gap:6px;padding:0 12px 8px}
+.prs button{flex:1;min-height:36px;font:500 .78rem Lexend,sans-serif;background:transparent;color:var(--mut);border:1.5px solid var(--line);border-radius:99px;padding:2px 10px;cursor:pointer}
+.prs button[aria-selected="true"]{color:var(--acc);border-color:var(--acc);font-weight:500}
+.mn{flex:1;padding:14px 12px 28px}
+.panel[hidden]{display:none}
+.ins{margin:0 0 12px;font-size:.82rem;color:var(--mut);line-height:1.55}
+.ins b{display:block;color:var(--ink);font:600 1rem "Bricolage Grotesque",Lexend,sans-serif;margin-bottom:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tools button{min-height:40px;font:500 .82rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:4px 12px;cursor:pointer}
+.tools button[aria-pressed="true"]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;overflow:hidden}
+.grp h2{margin:0;padding:7px 12px;font:600 .88rem "Bricolage Grotesque",Lexend,sans-serif;color:var(--acc);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.grp h2 span{font:400 .66rem Lexend,sans-serif;color:var(--mut)}
+.w{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:6px 12px;line-height:1.35;border-bottom:1px dotted var(--ln2)}
+.w:last-child{border-bottom:0}
+.wd{font-weight:600;font-size:.86rem}
+.pos{font-weight:400;font-style:italic;font-size:.68rem;color:var(--mut);margin-left:4px}
+.ipa{font-size:.72rem;font-weight:400;color:var(--mut);margin-left:6px}
+.vn{grid-column:1;font-size:.8rem}
+.ex{grid-column:1;font-size:.7rem;font-style:italic;color:var(--mut)}
+.sp{grid-column:2;grid-row:1 / span 2;align-self:start;width:30px;height:30px;display:grid;place-items:center;font-size:.8rem;background:var(--bg);color:var(--acc);border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
+.hide .vn{filter:blur(6px);cursor:pointer;user-select:none;transition:filter .15s}
+.hide .vn.show{filter:none;user-select:auto}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rings{height:24px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 50% 50%,var(--bg) 0 4.5px,var(--ln2) 4.5px 6.5px,transparent 6.5px) 0 0/20px 24px repeat-x}
+.sheet h2{margin:0;padding:12px 16px 4px;text-align:center;font:600 1.35rem "Bricolage Grotesque",Lexend,sans-serif}
+.tx{padding:6px 18px 18px;font-size:.95rem;line-height:1.85}
+.tx p{margin:0 0 .8rem}
+.tx b{font-weight:600}
+.tx u{text-decoration:none;border-bottom:2px solid var(--acc);padding-bottom:1px}
+.tx.nokey u{border-bottom-color:transparent}
+.tx.hl u{background:var(--hl);border-radius:3px}
+.note{margin:10px 2px 0;font-size:.78rem;color:var(--mut)}
+@media (min-width:760px){
+ .app{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+ .hd{padding-left:20px;padding-right:20px}.tabs,.prs{padding-left:20px;padding-right:20px}
+ .tt{font-size:1.2rem}.bk{font-size:.85rem}.pg{font-size:.88rem}
+ .mn{padding:22px 24px 32px}.ins{font-size:.92rem}
+ .tx{font-size:1.02rem}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top">
+<header class="hd"><a class="bk" href="../">← All sessions</a><h1 class="tt">Listening 09</h1><span class="pg" id="pgl">Page 23</span></header>
+<div class="prs" id="prs" role="group" aria-label="Practice"></div>
+<div class="tabs" role="tablist" aria-label="Listening 09" id="tabs"></div>
+</div>
+<main class="mn" id="mn"></main>
+</div>
+<script>
+(function(){
+/* ============ Data ============
+   VOC: groups of [word, part of speech, IPA, Vietnamese meaning, example sentence (optional)].
+   TX: paragraphs of the script. Text inside [[double brackets]] is underlined (as in the book). */
+var VOC1=[
+{t:"Cảm xúc & cuộc sống đại học",en:"Feelings & university life",w:[
+ ["excited","adj","ɪkˈsaɪtɪd","hào hứng, phấn khích","I’m excited about going to university."],
+ ["nervous","adj","ˈnɜːvəs","lo lắng, hồi hộp","I feel nervous about leaving my home."],
+ ["university","n","ˌjuːnɪˈvɜːsəti","trường đại học"],
+ ["college","n","ˈkɒlɪdʒ","trường cao đẳng / đại học","I brush my teeth before I go to college."],
+ ["leave home","v phr","liːv həʊm","rời khỏi nhà"],
+ ["especially","adv","ɪˈspeʃəli","đặc biệt là","…especially my bedroom."],
+ ["strange","adj","streɪndʒ","lạ, xa lạ","It will be strange sleeping somewhere new."],
+ ["at first","adv phr","æt ˈfɜːst","lúc đầu"],
+ ["get used to","v phr","ɡet ˈjuːst tuː","quen với","I’m sure I’ll get used to it."],
+ ["make it feel like home","v phr","meɪk ɪt fiːl laɪk həʊm","làm cho nơi đó có cảm giác như nhà"]
+]},
+{t:"Phòng ngủ & đồ vật",en:"The bedroom",w:[
+ ["bedroom","n","ˈbedruːm","phòng ngủ"],
+ ["bed","n","bed","cái giường"],
+ ["comfortable","adj","ˈkʌmftəbl","thoải mái, êm ái","My bed is very comfortable."],
+ ["pillow","n","ˈpɪləʊ","cái gối","I’ve got four big pillows."],
+ ["desk","n","desk","bàn học, bàn làm việc","I do my homework at my desk."],
+ ["lamp","n","læmp","đèn bàn","I turn on the lamp."],
+ ["drawers","n","drɔːz","ngăn kéo","…the drawers next to my bed."],
+ ["poster","n","ˈpəʊstə","áp phích, tranh treo tường","I have two posters."],
+ ["curtain","n","ˈkɜːtn","rèm cửa","I don’t like curtains very much."],
+ ["blind","n","blaɪnd","rèm cuốn, mành","At the window, I have a blind."],
+ ["window","n","ˈwɪndəʊ","cửa sổ"],
+ ["garden","n","ˈɡɑːdn","khu vườn","I can see the garden."],
+ ["TV","n","ˌtiː ˈviː","ti vi"],
+ ["phone","n","fəʊn","điện thoại"]
+]},
+{t:"Phòng tắm",en:"The bathroom",w:[
+ ["bathroom","n","ˈbɑːθruːm","phòng tắm","I haven’t got my own bathroom."],
+ ["hall","n","hɔːl","hành lang","I need to go down the hall."],
+ ["shower","n","ˈʃaʊə","vòi hoa sen; việc tắm vòi sen","…if I want a shower or a bath."],
+ ["bath","n","bɑːθ","bồn tắm; việc tắm bồn"],
+ ["sink","n","sɪŋk","bồn rửa mặt","I have a sink in my room."],
+ ["brush my teeth","v phr","brʌʃ maɪ tiːθ","đánh răng","I brush my teeth every morning."]
+]},
+{t:"Hoạt động hằng ngày",en:"Daily activities",w:[
+ ["do homework","v phr","duː ˈhəʊmwɜːk","làm bài tập về nhà"],
+ ["turn on","phr v","tɜːn ɒn","bật (đèn, máy)","I sometimes turn on the lamp."],
+ ["notes","n","nəʊts","ghi chép, ghi chú","…so I can see my notes better."],
+ ["course book","n","ˈkɔːs bʊk","sách giáo trình"],
+ ["relax","v","rɪˈlæks","thư giãn","When I want to relax, I play games."],
+ ["play games","v phr","pleɪ ɡeɪmz","chơi game"],
+ ["keep","v","kiːp","cất giữ, để (ở đâu đó)","…which I keep in the drawers."],
+ ["look out of the window","v phr","lʊk aʊt əv ðə ˈwɪndəʊ","nhìn ra ngoài cửa sổ"]
+]},
+{t:"Từ mở rộng (nên biết)",en:"Extra words",w:[
+ ["wardrobe","n","ˈwɔːdrəʊb","tủ quần áo"],
+ ["mattress","n","ˈmætrəs","tấm nệm"],
+ ["blanket","n","ˈblæŋkɪt","cái chăn"],
+ ["shelf","n","ʃelf","kệ, giá sách","Số nhiều: shelves"],
+ ["mirror","n","ˈmɪrə","cái gương"],
+ ["carpet","n","ˈkɑːpɪt","tấm thảm"],
+ ["towel","n","ˈtaʊəl","khăn tắm"],
+ ["toothbrush","n","ˈtuːθbrʌʃ","bàn chải đánh răng"],
+ ["share a room","v phr","ʃeə ə ruːm","ở chung phòng"],
+ ["tidy","adj","ˈtaɪdi","gọn gàng, ngăn nắp"],
+ ["cosy","adj","ˈkəʊzi","ấm cúng"],
+ ["spacious","adj","ˈspeɪʃəs","rộng rãi"]
+]}
+];
+var TX1=[
+ {w:"Giorgio:",t:"I’m excited about going to university, but I feel nervous about leaving my home, especially my bedroom. I like it a lot. [[My bed is very comfortable]] – I’ve got four big pillows. When I sit on my bed, [[if I look out the window I can see the garden]]."},
+ {t:"I often do my homework at my desk and, to help me study, I sometimes turn on the lamp so I can see my notes and my course books better. [[When I want to relax, I usually play games on my phone]], which I keep in the drawers next to my bed."},
+ {t:"[[I haven’t got my own bathroom. I need to go down the hall if I want a shower or a bath.]] However, I have a sink [[where I brush my teeth every morning before I go to college.]] I have two posters: one is above my bed and the other one is next to the TV."},
+ {t:"What else? I don’t like curtains very much, so I don’t have them. [[At the window, I have a blind instead.]] I think it will be strange at first sleeping somewhere new but I’m sure I’ll get used to it and I’ll make it feel like home."}
+];
+
+var VOC2=[
+{t:"Gọi điện & đặt chỗ ở",en:"On the phone & accommodation",w:[
+ ["agency","n","ˈeɪdʒənsi","công ty trung gian, đại lý","Prime Location Agency"],
+ ["speaking","adj","ˈspiːkɪŋ","đang nghe máy (khi gọi điện)","Andrew Taylor speaking."],
+ ["check","v","tʃek","kiểm tra","Can I first check your student status?"],
+ ["status","n","ˈsteɪtəs","tình trạng, tư cách","student status"],
+ ["discuss","v","dɪˈskʌs","thảo luận, trao đổi","I’m calling to discuss where to live."],
+ ["accommodation","n","əˌkɒməˈdeɪʃn","chỗ ở","private accommodation"],
+ ["campus","n","ˈkæmpəs","khuôn viên trường","a room on campus"],
+ ["private","adj","ˈpraɪvət","riêng tư; tư nhân","private accommodation / in private"],
+ ["housemate","n","ˈhaʊsmeɪt","bạn ở chung nhà","one or two other students who are your housemates"],
+ ["student","n","ˈstjuːdnt","học sinh, sinh viên"],
+ ["engineering","n","ˌendʒɪˈnɪərɪŋ","ngành kỹ thuật","something with engineering"]
+]},
+{t:"Lịch sự & giao tiếp",en:"Polite phrases",w:[
+ ["Thank you for your call","phr","θæŋk juː fə jɔː kɔːl","cảm ơn bạn đã gọi"],
+ ["I hope you don’t mind","phr","aɪ həʊp juː dəʊnt maɪnd","mong bạn không phiền","I have some questions for you. I hope that you don’t mind."],
+ ["apologise","v","əˈpɒlədʒaɪz","xin lỗi","I apologise if I make any mistakes."],
+ ["mistake","n","mɪˈsteɪk","lỗi, sai sót"],
+ ["Don’t worry.","phr","dəʊnt ˈwʌri","đừng lo"],
+ ["Can you give me some advice?","phr","kæn juː ɡɪv miː səm ədˈvaɪs","bạn có thể cho tôi lời khuyên không?"],
+ ["advice","n","ədˈvaɪs","lời khuyên (không đếm được)"],
+ ["Of course!","phr","əv ˈkɔːs","tất nhiên rồi!"],
+ ["What does … mean?","phr","wɒt dʌz … miːn","… nghĩa là gì?","What does catered mean?"]
+]},
+{t:"Tính cách & sở thích",en:"Personality & preferences",w:[
+ ["personality","n","ˌpɜːsəˈnæləti","tính cách"],
+ ["preference","n","ˈprefrəns","sở thích, điều ưa thích hơn","Tell me about your personality and your preferences."],
+ ["sociable","adj","ˈsəʊʃəbl","hòa đồng, thích giao lưu","Are you a sociable person?"],
+ ["visitor","n","ˈvɪzɪtə","khách đến thăm","There are always lots of visitors."],
+ ["prefer","v","prɪˈfɜː","thích hơn","I prefer to study alone."],
+ ["depend on","phr v","dɪˈpend ɒn","phụ thuộc vào","It depends on how I feel."],
+ ["make friends","v phr","meɪk frendz","kết bạn","I want to make lots of new friends."],
+ ["work hard","v phr","wɜːk hɑːd","làm việc/học chăm chỉ"],
+ ["decision","n","dɪˈsɪʒn","quyết định","It’s a difficult decision."]
+]},
+{t:"Ưu & nhược điểm của chỗ ở",en:"Pros and cons",w:[
+ ["convenient","adj","kənˈviːniənt","thuận tiện","It is very convenient for your studies."],
+ ["noisy","adj","ˈnɔɪzi","ồn ào"],
+ ["noise","n","nɔɪz","tiếng ồn","They often make lots of noise."],
+ ["quiet","adj","ˈkwaɪət","yên tĩnh","a quiet life"],
+ ["hundreds of","phr","ˈhʌndrədz əv","hàng trăm"],
+ ["travel","v","ˈtrævl","đi lại, di chuyển","It takes a long time to travel to university."],
+ ["a different part of the city","phr","ə ˈdɪfrənt pɑːt əv ðə ˈsɪti","một khu khác của thành phố"]
+]},
+{t:"Bữa ăn",en:"Meals",w:[
+ ["meal","n","miːl","bữa ăn"],
+ ["catered","adj","ˈkeɪtəd","có phục vụ ăn uống (giá đã gồm tiền ăn)","Would you prefer to live somewhere which is catered?"],
+ ["self-catered","adj","ˌself ˈkeɪtəd","tự nấu ăn (không gồm tiền ăn)"],
+ ["include","v","ɪnˈkluːd","bao gồm","All your food is included in the price."],
+ ["price","n","praɪs","giá tiền"],
+ ["canteen","n","kænˈtiːn","căn-tin","You can go to the canteen for breakfast."],
+ ["breakfast / lunch / dinner","n","ˈbrekfəst / lʌntʃ / ˈdɪnə","bữa sáng / trưa / tối"],
+ ["cook","v","kʊk","nấu ăn"],
+ ["pay for","phr v","peɪ fɔː","trả tiền cho","You always have to pay for your food."],
+ ["free","adj","friː","miễn phí"]
+]},
+{t:"Từ mở rộng (nên biết)",en:"Extra words",w:[
+ ["rent","n/v","rent","tiền thuê; thuê"],
+ ["deposit","n","dɪˈpɒzɪt","tiền đặt cọc"],
+ ["landlord","n","ˈlændlɔːd","chủ nhà"],
+ ["flatmate","n","ˈflætmeɪt","bạn ở chung căn hộ"],
+ ["bills","n","bɪlz","hóa đơn (điện, nước…)"],
+ ["facilities","n","fəˈsɪlətiz","tiện nghi, cơ sở vật chất"],
+ ["commute","v/n","kəˈmjuːt","đi làm/đi học hằng ngày (quãng đường đi lại)"],
+ ["peaceful","adj","ˈpiːsfl","yên bình"]
+]}
+];
+var TX2=[
+ {w:"Andrew:",t:"Good afternoon, Prime Location Agency, Andrew Taylor speaking. Can I first check your student status?"},
+ {w:"Giorgio:",t:"Hello, yes, of course. My name’s Giorgio Rossi and I will soon be a student at Brickbat University. I’m calling today to discuss where to live when I come to the UK to study at the university."},
+ {w:"Andrew:",t:"Oh, hello, Giorgio. Thank you for your call, I have some questions for you. I hope that you don’t mind. Can you speak English?"},
+ {w:"Giorgio:",t:"Yes, but I apologise if I make any mistakes."},
+ {w:"Andrew:",t:"Don’t worry. So, what do you want to study?"},
+ {w:"Giorgio:",t:"I’m not sure exactly, but something with engineering."},
+ {w:"Andrew:",t:"First of all, where do you want to live – in a room on campus or in private accommodation?"},
+ {w:"Giorgio:",t:"I’m not sure. Can you give me some advice?"},
+ {w:"Andrew:",t:"Of course! Well, tell me a little about your personality and your preferences. Are you a sociable person?"},
+ {w:"Giorgio:",t:"Oh, yes, I am definitely sociable. I live with my parents at the moment. We have a big family and there are always lots of visitors."},
+ {w:"Andrew:",t:"OK, that’s great. Do you also like to sometimes have a quiet room to study in private?"},
+ {w:"Giorgio:",t:"Well, it depends on how I feel. I sometimes like to be sociable and other times, I prefer to study alone. Can I ask, where exactly the accommodation is?"},
+ {w:"Andrew:",t:"Well, if you live in a room on campus, it is very convenient for your studies, as you actually live in a building in the university. However, it’s also noisy. There are hundreds of other students who also live there, and they often make lots of noise, but if you live in private accommodation you have a quiet life in a different part of the city with maybe one or two other students who are your housemates. Although, it often takes a long time to travel to university. What do you think?"},
+ {w:"Giorgio:",t:"It’s a difficult decision. I want to make lots of new friends, but I also know that I need to work hard and study."},
+ {w:"Andrew:",t:"OK, one final question. Meals. Would you prefer to live somewhere which is catered?"},
+ {w:"Giorgio:",t:"I’m not sure. What does catered mean?"},
+ {w:"Andrew:",t:"Catered means that all your food is included in the price of the accommodation. For example, if you decide to live on campus you can usually choose catered accommodation. That means that, for example, every day, you can go to the canteen for your breakfast, lunch or dinner, and it’s always free. The other option is self-catered accommodation, where you can either cook at home or you can go out for all of your meals. However, you always have to pay for your food."}
+];
+var PR=[
+ {pill:"Practice 1",h:"Giorgio’s bedroom",pg:"Page 23",VOC:VOC1,TX:TX1},
+ {pill:"Practice 2",h:"Listening script [04]",pg:"Script [04]",VOC:VOC2,TX:TX2}
+];
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var mn=document.getElementById("mn"),tabs=document.getElementById("tabs"),panels=[],btns=[];
+
+/* ---- Speech (British English) ---- */
+var voice=null;
+function pickVoice(){if(!window.speechSynthesis)return;var v=speechSynthesis.getVoices();voice=v.filter(function(x){return /en-GB/i.test(x.lang)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(text){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="en-GB";if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}
+
+/* ---- Build panels for each practice ---- */
+function buildVoc(P){
+ var VOC=P.VOC,pn=el("div","panel"),n=0;VOC.forEach(function(g){n+=g.w.length});
+ var ins=el("div","ins");ins.appendChild(el("b",null,"Từ vựng bổ trợ (Vocabulary)"));
+ ins.appendChild(document.createTextNode("Các từ/cụm từ trong bài nghe, kèm một số từ mở rộng cùng chủ đề – phù hợp cho học sinh IELTS 4.0+. Bấm 🔊 để nghe phát âm. Tổng cộng "+n+" mục."));
+ pn.appendChild(ins);
+ var tools=el("div","tools"),hb=el("button",null,"Ẩn nghĩa (tự kiểm tra)");hb.type="button";hb.setAttribute("aria-pressed","false");
+ tools.appendChild(hb);pn.appendChild(tools);
+ var list=el("div");
+ VOC.forEach(function(g){
+  var gp=el("section","grp"),h=el("h2",null,g.t);h.appendChild(el("span",null,g.en+" · "+g.w.length));gp.appendChild(h);
+  g.w.forEach(function(w){
+   var r=el("div","w"),wd=el("div","wd",w[0]);
+   wd.appendChild(el("span","pos",w[1]));wd.appendChild(el("span","ipa","/"+w[2]+"/"));
+   var vn=el("div","vn",w[3]);vn.addEventListener("click",function(){vn.classList.toggle("show")});
+   var sp=el("button","sp","🔊");sp.type="button";sp.setAttribute("aria-label","Listen: "+w[0]);sp.onclick=function(){say(w[0])};
+   r.appendChild(wd);r.appendChild(sp);r.appendChild(vn);
+   if(w[4])r.appendChild(el("div","ex",w[4]));
+   gp.appendChild(r)});
+  list.appendChild(gp)});
+ pn.appendChild(list);
+ hb.onclick=function(){var on=hb.getAttribute("aria-pressed")!=="true";hb.setAttribute("aria-pressed",on);hb.textContent=on?"Hiện nghĩa":"Ẩn nghĩa (tự kiểm tra)";list.classList.toggle("hide",on);
+  if(!on)list.querySelectorAll(".vn.show").forEach(function(x){x.classList.remove("show")})};
+ pn.appendChild(el("p","note","Mẹo: khi đang ẩn nghĩa, bấm vào từng nghĩa để xem riêng."));
+ mn.appendChild(pn);return pn}
+
+function buildTx(P){
+ var pn=el("div","panel"),hasKey=P.TX.some(function(it){return it.t.indexOf("[[")>=0});
+ var ins=el("div","ins");ins.appendChild(el("b",null,"Transcript"));
+ ins.appendChild(document.createTextNode(hasKey?"Các câu được gạch chân giống như trong sách.":"Bấm 🔊 ở tab Từ vựng để nghe phát âm các từ khó."));pn.appendChild(ins);
+ var tb=null;
+ if(hasKey){var tools=el("div","tools");tb=el("button",null,"Tô nền các câu gạch chân");tb.type="button";tb.setAttribute("aria-pressed","false");tools.appendChild(tb);pn.appendChild(tools)}
+ var sh=el("section","sheet"),rg=el("div","rings");rg.setAttribute("aria-hidden","true");sh.appendChild(rg);
+ sh.appendChild(el("h2",null,P.h));
+ var tx=el("div","tx");
+ P.TX.forEach(function(it){var p=el("p");
+  if(it.w)p.appendChild(el("b",null,it.w+" "));
+  it.t.split(/(\[\[.*?\]\])/).forEach(function(s){if(!s)return;
+   if(s.slice(0,2)==="[["){p.appendChild(el("u",null,s.slice(2,-2)))}else p.appendChild(document.createTextNode(s))});
+  tx.appendChild(p)});
+ sh.appendChild(tx);pn.appendChild(sh);
+ if(tb)tb.onclick=function(){var on=tb.getAttribute("aria-pressed")!=="true";tb.setAttribute("aria-pressed",on);tx.classList.toggle("hl",on)};
+ mn.appendChild(pn);return pn}
+
+/* ---- Practice pills + tabs ---- */
+var prs=document.getElementById("prs"),pgl=document.getElementById("pgl"),pills=[],curP=0,curT=0;
+PR.forEach(function(P,k){
+ P.pv=buildVoc(P);P.pt=buildTx(P);
+ var b=el("button",null,P.pill);b.type="button";b.onclick=function(){select(k,curT,true)};prs.appendChild(b);pills.push(b)});
+["Từ vựng","Transcript"].forEach(function(name,i){
+ var b=el("button",null,name);b.type="button";b.id="tab"+(i+1);b.setAttribute("role","tab");b.onclick=function(){select(curP,i,true)};
+ tabs.appendChild(b);btns.push(b)});
+function select(k,t,user){curP=k;curT=t;if(window.speechSynthesis)speechSynthesis.cancel();
+ PR.forEach(function(P,j){P.pv.hidden=!(j===k&&t===0);P.pt.hidden=!(j===k&&t===1);
+  P.pv.setAttribute("role","tabpanel");P.pt.setAttribute("role","tabpanel");P.pv.setAttribute("aria-labelledby","tab1");P.pt.setAttribute("aria-labelledby","tab2");
+  pills[j].setAttribute("aria-selected",j===k?"true":"false")});
+ btns.forEach(function(b,j){b.setAttribute("aria-selected",j===t?"true":"false");b.tabIndex=j===t?0:-1});
+ pgl.textContent=PR[k].pg;
+ if(user){try{history.replaceState(null,"","#"+(k*2+t+1))}catch(e){}window.scrollTo(0,0)}}
+tabs.addEventListener("keydown",function(e){var k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!k)return;var i=(curT+k+2)%2;select(curP,i,true);btns[i].focus();e.preventDefault()});
+function fromHash(){var m=/^#([1-4])$/.exec(location.hash);var v=m?+m[1]-1:0;select(v>>1,v&1,false)}
+fromHash();
+window.addEventListener("hashchange",fromHash);
+})();
+</script>
+</body>
+</html>
