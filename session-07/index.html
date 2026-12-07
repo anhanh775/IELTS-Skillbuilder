@@ -1,0 +1,1574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listening Practice – House and Home</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Lexend:wght@400;500&display=swap">
+<style>
+:root{--bg:#f1f3f9;--ink:#1d2236;--mut:#586079;--card:#fff;--line:#d8dcee;--ln2:#a9b0cc;--acc:#c2410c;--on:#fff;--ok:#0b7d68;--okbg:#e4f6f0;--bad:#b8344a;--badbg:#fdeaee;--yl:#ffedd5;--hl:#ffe9b0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12141f;--ink:#e8eaf6;--mut:#9aa1bd;--card:#1b1e2e;--line:#2d3150;--ln2:#5b6390;--acc:#fb923c;--on:#12141f;--ok:#5fd9bd;--okbg:#14352e;--bad:#ff8a9b;--badbg:#3b1b23;--yl:#3a2616;--hl:#4a3a17;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 Lexend,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font-family:inherit;touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:760px;min-height:100vh;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px}
+.bk{flex:none;color:var(--mut);text-decoration:none;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-weight:500;font-size:.78rem;white-space:nowrap}
+.tt{margin:0;font:800 .95rem "Bricolage Grotesque",Lexend,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.pg{margin-left:auto;font-size:.78rem;color:var(--mut);white-space:nowrap}
+.tabs{display:flex;gap:6px;padding:0 12px 8px}
+.tabs button{flex:1;min-height:40px;font:500 .85rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:4px 10px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pl{display:flex;align-items:center;gap:8px;padding:0 12px 9px}
+.pl[hidden]{display:none}
+.emb{margin:0 0 14px}
+.emb iframe{display:block;width:100%;height:130px;border:0;border-radius:12px;background:var(--card)}
+.emb p{margin:6px 0 0;font-size:.78rem;color:var(--mut)}
+.emb a{color:var(--acc)}
+.pl button{min-height:44px;font:500 .85rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.pl #pp{min-width:5.6rem;background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:500}
+.sk{flex:1;min-width:0;display:flex;flex-direction:column;gap:0}
+.sk input{width:100%;height:26px;margin:0;accent-color:var(--acc)}
+.sk span{font-size:.7rem;color:var(--mut);text-align:center;font-variant-numeric:tabular-nums;line-height:1}
+#am{margin:0;padding:0 12px 8px;font-size:.78rem;color:var(--bad)}
+#am:empty{display:none}
+.mn{flex:1;padding:14px 12px 20px}
+.panel[hidden]{display:none}
+.ins{margin:0 0 12px;font-size:.82rem;color:var(--mut);line-height:1.55}
+.ins b{display:block;color:var(--ink);font:600 1rem "Bricolage Grotesque",Lexend,sans-serif;margin-bottom:4px}
+.ins ul{margin:0;padding-left:1.1rem}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rings{height:24px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 50% 50%,var(--bg) 0 4.5px,var(--ln2) 4.5px 6.5px,transparent 6.5px) 0 0/20px 24px repeat-x}
+.sheet h2{margin:0;padding:12px 16px 6px;text-align:center;font:600 1.35rem "Bricolage Grotesque",Lexend,sans-serif}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px 8px;margin:0 0 14px}
+.box h3{margin:0 0 6px;text-align:center;font:600 1.05rem "Bricolage Grotesque",Lexend,sans-serif}
+.box ul{list-style:none;margin:0;padding:0}
+.box li{display:flex;gap:12px;align-items:baseline;padding:5px 0;font-size:.95rem}
+.box li b{flex:none;width:1.3rem;font-weight:600;color:var(--acc)}
+.rows{padding:4px 16px 14px}
+.r{display:grid;grid-template-columns:minmax(0,8.6rem) 1fr;align-items:start;gap:4px 10px;padding:9px 0;border-bottom:1px dotted var(--ln2)}
+.r:last-child{border-bottom:0}
+.r.w{grid-template-columns:1fr}
+.lab{padding-top:11px;font-size:.9rem;line-height:1.3}
+.cc{min-width:0}
+.ln{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:44px;font-size:.95rem}
+.ln.m input{flex:1 1 4.5rem}
+.ln select{cursor:pointer;flex:0 1 9rem}
+.bl{flex:none;width:.9rem;text-align:center;color:var(--mut)}
+.it .ln{font-style:italic;color:var(--mut)}
+.nb{flex:none;display:grid;place-items:center;min-width:1.7rem;height:1.7rem;padding:0 4px;border-radius:7px;background:var(--yl);color:var(--acc);font-size:.78rem;font-weight:600;font-style:normal}
+.ln input,.ln select{flex:1 1 7rem;min-width:0;height:44px;font:400 1rem Lexend,sans-serif;font-style:normal;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px}
+.ev{margin:0 0 4px;font-size:.78rem;font-weight:500;white-space:pre-line}
+.ev:empty{display:none}
+.gl.ok input,.gl.ok select{border-color:var(--ok);background:var(--okbg)}.gl.ok .ev{color:var(--ok)}
+.gl.bad input,.gl.bad select{border-color:var(--bad);background:var(--badbg)}.gl.bad .ev{color:var(--bad)}
+.ab{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+.ab[hidden]{display:none}
+#st{flex:1;min-width:0;font-size:.8rem;font-weight:500;line-height:1.3}
+#st.g{color:var(--ok)}#st.b{color:var(--bad)}
+.ab button{min-height:44px;font:500 .9rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.ab button.pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+mark::after{content:attr(data-q);font-size:9px;font-weight:600;background:var(--acc);color:var(--on);border-radius:3px;padding:0 3px;margin-left:2px;vertical-align:super}
+.voc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 14px}
+.voc summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;gap:8px;padding:8px 16px;font:600 1rem "Bricolage Grotesque",Lexend,sans-serif;color:var(--acc)}
+.voc summary::-webkit-details-marker{display:none}
+.voc summary::before{content:"▸";display:inline-block;transition:transform .15s}
+.voc[open] summary::before{transform:rotate(90deg)}
+.voc summary:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:12px}
+.voc ul{margin:0;padding:0 16px 12px 34px;font-size:.92rem;line-height:1.55;columns:1}
+.voc li{padding:3px 0;break-inside:avoid}
+.voc li b{font-weight:600}
+@media (min-width:760px){.voc ul{columns:2;column-gap:28px}}
+.scr{margin:14px 0 0}
+.scr[hidden]{display:none}
+.scr details{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.scr summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;gap:8px;padding:8px 16px;font:600 1rem "Bricolage Grotesque",Lexend,sans-serif;color:var(--acc)}
+.scr summary::-webkit-details-marker{display:none}
+.scr summary::before{content:"▸";display:inline-block;transition:transform .15s}
+.scr details[open] summary::before{transform:rotate(90deg)}
+.scr summary:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:12px}
+.scr .tx{padding:0 16px 14px;font-size:.9rem;line-height:1.7}
+.scr .tx p{margin:0 0 .7rem}
+.scr .tx .rb{font-style:italic;color:var(--mut)}
+.scr .tx b{font-weight:600}
+@media (max-width:759px){.r.st{grid-template-columns:1fr;gap:0}.r.st .lab{padding-top:0;font-weight:500}}
+@media (min-width:760px){
+ .app{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+ .hd{padding-left:20px;padding-right:20px}.tabs{padding:0 20px 8px}.pl{padding:0 20px 10px}#am{padding-left:20px}
+ .tt{font-size:1.2rem}.bk{font-size:.85rem}.pg{font-size:.88rem}
+ .mn{padding:22px 24px 28px}
+ .ins{font-size:.92rem}
+ .r{grid-template-columns:11rem 1fr}.r.w{grid-template-columns:1fr}.lab{font-size:1rem}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<div class="top">
+<header class="hd"><a class="bk" href="../">← All sessions</a><h1 class="tt">House and Home</h1><span class="pg" id="pt">0 / 10</span></header>
+<div class="tabs" role="tablist" aria-label="Listening practice" id="tabs"></div>
+<div class="pl">
+<audio id="au" preload="metadata"></audio>
+<button type="button" id="pp" aria-label="Play audio">▶ Play</button>
+<button type="button" id="bk" aria-label="Back 10 seconds">↺ 10s</button>
+<div class="sk"><input type="range" id="sk" min="0" max="472" step="1" value="0" aria-label="Audio position"><span id="tc">0:00 / 7:52</span></div>
+</div>
+<p id="am" role="alert"></p>
+</div>
+<main class="mn" id="mn"></main>
+<div class="ab" id="ab" hidden><span id="st" role="status" aria-live="polite">Listen, then fill in the gaps.</span><button type="button" id="rst">Try again</button><button type="button" class="pri" id="chk">Check</button></div>
+</div>
+<script>
+(function(){
+/* ============ Practice data ============
+   Each practice: src (audio file), dur (seconds, fallback), sk (localStorage key), q/ins (instructions),
+   h (sheet title), rows (sheet layout), KEY (answers), TX (audio script), MK (words highlighted in the script).
+   Row: {l:"label", c:[line,...], it:true for italic}. A line is an array of parts, or {b:1,p:[parts]} for a bullet line.
+   A part is a string (fixed text) or {n:number, a:"aria hint"} (a gap). Max one gap per line.
+   In KEY, words in (brackets) are optional; spelling is forgiven unless exact:true. */
+var PR=[
+ {
+  "src": "audio.mp3",
+  "dur": 472,
+  "sk": "s7-listening1-v1",
+  "q": "Questions 1–10",
+  "ins": [
+   "You will hear a woman phoning a rental agency about renting an apartment.",
+   "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer."
+  ],
+  "h": "Accommodation form: rental properties",
+  "vocab": [
+   [
+    "accommodation",
+    "əˌkɒməˈdeɪʃn",
+    "chỗ ở"
+   ],
+   [
+    "rental",
+    "ˈrentl",
+    "cho thuê; việc thuê"
+   ],
+   [
+    "rent",
+    "rent",
+    "tiền thuê; thuê (nhà)"
+   ],
+   [
+    "property",
+    "ˈprɒpəti",
+    "bất động sản, nhà đất"
+   ],
+   [
+    "apartment",
+    "əˈpɑːtmənt",
+    "căn hộ"
+   ],
+   [
+    "garage",
+    "ˈɡærɑːʒ",
+    "nhà để xe, ga-ra"
+   ],
+   [
+    "garden",
+    "ˈɡɑːdn",
+    "vườn"
+   ],
+   [
+    "furniture",
+    "ˈfɜːnɪtʃə",
+    "đồ nội thất"
+   ],
+   [
+    "ship (sth) over",
+    "ʃɪp ˈəʊvə",
+    "vận chuyển (đồ đạc) sang nơi khác"
+   ],
+   [
+    "storage",
+    "ˈstɔːrɪdʒ",
+    "việc lưu kho, chỗ chứa đồ"
+   ],
+   [
+    "equipment",
+    "ɪˈkwɪpmənt",
+    "thiết bị, dụng cụ"
+   ],
+   [
+    "provide",
+    "prəˈvaɪd",
+    "cung cấp"
+   ],
+   [
+    "stove",
+    "stəʊv",
+    "bếp nấu (Anh–Anh: cooker)"
+   ],
+   [
+    "fridge",
+    "frɪdʒ",
+    "tủ lạnh"
+   ],
+   [
+    "dishwasher",
+    "ˈdɪʃwɒʃə",
+    "máy rửa bát"
+   ],
+   [
+    "whiteware",
+    "ˈwaɪtweə",
+    "đồ điện gia dụng lớn (tủ lạnh, máy giặt…)"
+   ],
+   [
+    "delivery",
+    "dɪˈlɪvəri",
+    "việc giao hàng"
+   ],
+   [
+    "public transport",
+    "ˌpʌblɪk ˈtrænspɔːt",
+    "phương tiện giao thông công cộng"
+   ],
+   [
+    "comprehensive",
+    "ˌkɒmprɪˈhensɪv",
+    "đầy đủ, bao quát"
+   ],
+   [
+    "route",
+    "ruːt",
+    "tuyến đường"
+   ],
+   [
+    "limit",
+    "ˈlɪmɪt",
+    "mức giới hạn"
+   ],
+   [
+    "pet",
+    "pet",
+    "thú cưng"
+   ],
+   [
+    "smoke",
+    "sməʊk",
+    "hút thuốc"
+   ],
+   [
+    "occasionally",
+    "əˈkeɪʒnəli",
+    "thỉnh thoảng"
+   ],
+   [
+    "work nights",
+    "wɜːk naɪts",
+    "làm ca đêm"
+   ],
+   [
+    "catch up on sleep",
+    "kætʃ ʌp ɒn sliːp",
+    "ngủ bù"
+   ],
+   [
+    "quiet",
+    "ˈkwaɪət",
+    "yên tĩnh"
+   ],
+   [
+    "compile",
+    "kəmˈpaɪl",
+    "lập, biên soạn (danh sách)"
+   ],
+   [
+    "suitable",
+    "ˈsuːtəbl",
+    "phù hợp"
+   ],
+   [
+    "recommend",
+    "ˌrekəˈmend",
+    "giới thiệu, đề xuất"
+   ],
+   [
+    "settle in",
+    "ˈsetl ɪn",
+    "ổn định chỗ ở và cuộc sống"
+   ],
+   [
+    "transfer",
+    "trænsˈfɜː",
+    "điều chuyển (công tác)"
+   ],
+   [
+    "branch",
+    "brɑːntʃ",
+    "chi nhánh"
+   ],
+   [
+    "occupation",
+    "ˌɒkjuˈpeɪʃn",
+    "nghề nghiệp"
+   ],
+   [
+    "specialist",
+    "ˈspeʃəlɪst",
+    "chuyên gia"
+   ],
+   [
+    "advertising",
+    "ˈædvətaɪzɪŋ",
+    "quảng cáo (ngành)"
+   ],
+   [
+    "commercial",
+    "kəˈmɜːʃl",
+    "quảng cáo (trên TV, radio)"
+   ],
+   [
+    "spell",
+    "spel",
+    "đánh vần"
+   ]
+  ],
+  "rows": [
+   {
+    "l": "Name:",
+    "it": 1,
+    "c": [
+     [
+      "Jane Ryder"
+     ]
+    ]
+   },
+   {
+    "l": "Contact phone number:",
+    "c": [
+     [
+      "(0044) ",
+      {
+       "n": 1,
+       "a": "phone number"
+      }
+     ]
+    ]
+   },
+   {
+    "l": "Email address:",
+    "c": [
+     [
+      "richard@",
+      {
+       "n": 2,
+       "a": "company name in email"
+      },
+      ".co.uk"
+     ]
+    ]
+   },
+   {
+    "l": "Occupation:",
+    "c": [
+     [
+      "a local ",
+      {
+       "n": 3,
+       "a": "occupation"
+      }
+     ]
+    ]
+   },
+   {
+    "l": "Type of accommodation:",
+    "c": [
+     {
+      "b": 1,
+      "p": [
+       "a 2-bedroom apartment wanted (must have its own ",
+       {
+        "n": 4,
+        "a": "must have its own"
+       },
+       ")"
+      ]
+     },
+     {
+      "b": 1,
+      "p": [
+       "no ",
+       {
+        "n": 5,
+        "a": "no … required"
+       },
+       " required (family bringing theirs)"
+      ]
+     },
+     {
+      "b": 1,
+      "p": [
+       "a ",
+       {
+        "n": 6,
+        "a": "in the kitchen"
+       },
+       " in the kitchen is preferable"
+      ]
+     }
+    ]
+   },
+   {
+    "l": "Preferred location:",
+    "c": [
+     [
+      "near a ",
+      {
+       "n": 7,
+       "a": "near a"
+      }
+     ]
+    ]
+   },
+   {
+    "l": "Maximum rent:",
+    "c": [
+     [
+      {
+       "n": 8,
+       "a": "maximum rent"
+      },
+      " per month"
+     ]
+    ]
+   },
+   {
+    "l": "Other requests:",
+    "c": [
+     [
+      "the accommodation has to be ",
+      {
+       "n": 9,
+       "a": "in the daytime"
+      },
+      " in the daytime"
+     ]
+    ]
+   },
+   {
+    "l": "How did you first hear about us:",
+    "c": [
+     [
+      "through a ",
+      {
+       "n": 10,
+       "a": "how they heard"
+      }
+     ]
+    ]
+   }
+  ],
+  "KEY": [
+   {
+    "a": [
+     "208 613 2978",
+     "2086132978"
+    ],
+    "exact": true,
+    "show": "208 613 2978"
+   },
+   {
+    "a": [
+     "visiontech"
+    ],
+    "exact": true,
+    "show": "visiontech – the spelling must be correct"
+   },
+   {
+    "a": [
+     "doctor"
+    ],
+    "show": "doctor"
+   },
+   {
+    "a": [
+     "garage"
+    ],
+    "show": "garage"
+   },
+   {
+    "a": [
+     "furniture"
+    ],
+    "show": "furniture"
+   },
+   {
+    "a": [
+     "fridge",
+     "refrigerator"
+    ],
+    "show": "fridge / refrigerator"
+   },
+   {
+    "a": [
+     "school"
+    ],
+    "show": "school"
+   },
+   {
+    "a": [
+     "950"
+    ],
+    "exact": true,
+    "show": "£950"
+   },
+   {
+    "a": [
+     "quiet"
+    ],
+    "show": "quiet"
+   },
+   {
+    "a": [
+     "friend"
+    ],
+    "show": "friend"
+   }
+  ],
+  "TX": [
+   {
+    "w": "Agent:",
+    "t": "Fairfield Rentals. Andrew Williams. How can I help you?"
+   },
+   {
+    "w": "Woman:",
+    "t": "Oh hello. I’m calling from the UK – um, my family are moving to Canada early next year, and we’re hoping to find somewhere to rent in Fairfield for the first six months while we settle in."
+   },
+   {
+    "w": "Agent:",
+    "t": "Right, I see. Well, let’s get your details."
+   },
+   {
+    "w": "Woman:",
+    "t": "Yes, my name’s Jane Ryder."
+   },
+   {
+    "w": "Agent:",
+    "t": "OK, Jane. And can I have a phone number – the best number to get you on?"
+   },
+   {
+    "w": "Woman:",
+    "t": "Well, that’d probably be our home number – So 0044 for the UK, and then it’s 208 613 2978."
+   },
+   {
+    "w": "Agent:",
+    "t": "Alright. And an email address, please, so we can send you out all the information and forms."
+   },
+   {
+    "w": "Woman:",
+    "t": "I think it’s best if I give you my husband’s email – he’s sitting in front of a computer all day so he can print stuff off and get it back to you sooner than I could. It’s richard@visiontech.co.uk. I’ll just spell the company name for you."
+   },
+   {
+    "w": "Woman:",
+    "t": "That’s V-I-S-I-O-N-T-E-C-H."
+   },
+   {
+    "w": "Agent:",
+    "t": "Great. And we have a question here about occupation."
+   },
+   {
+    "w": "Woman:",
+    "t": "Richard’s an IT specialist for an advertising company. They’re transferring him to their Fairfield branch."
+   },
+   {
+    "w": "Agent:",
+    "t": "Actually, just your job for now, thanks."
+   },
+   {
+    "w": "Woman:",
+    "t": "Me? I’m a doctor at the hospital in our town."
+   },
+   {
+    "w": "Agent:",
+    "t": "OK, I’ll put that down. Now, what kind of accommodation are you looking for? House, apartment?"
+   },
+   {
+    "w": "Woman:",
+    "t": "An apartment, probably, as long as it has two bedrooms. There’ll be me, my husband and our ten-year-old son."
+   },
+   {
+    "w": "Agent:",
+    "t": "And so with an apartment, you’re less likely to get a garden."
+   },
+   {
+    "w": "Woman:",
+    "t": "That’s OK"
+   },
+   {
+    "w": "Agent:",
+    "t": "But what about a garage – is that something you’ll want the apartment to have?"
+   },
+   {
+    "w": "Woman:",
+    "t": "Yes, that’s definitely important."
+   },
+   {
+    "w": "Agent:",
+    "t": "OK, just a moment, I’ll just make a note of that."
+   },
+   {
+    "w": "Woman:",
+    "t": "But – er before we go on – I should probably say now that what we don’t need is any furniture – because we’ll be shipping all that over, and I don’t really want to pay for storage while we’re waiting to buy a house."
+   },
+   {
+    "w": "Agent:",
+    "t": "Not a problem. I’ll make a note of that."
+   },
+   {
+    "w": "Woman:",
+    "t": "Actually, though, just thinking about the kitchen, what can I expect from a rental property? I mean, what kind of equipment is provided?"
+   },
+   {
+    "w": "Agent:",
+    "t": "Well, the normal thing is that you get a stove – I think that’s a cooker in British English."
+   },
+   {
+    "w": "Woman:",
+    "t": "OK, good to know, but how about a fridge? We’ll be selling ours before we come, so if possible, we’d like the apartment to have one for when we arrive."
+   },
+   {
+    "w": "Agent:",
+    "t": "I can certainly add that to the form. If there’s any other whiteware that you need – like a dishwasher for example, there are plenty of stores here that’ll arrange delivery on the same day as purchase."
+   },
+   {
+    "w": "Woman:",
+    "t": "Thanks. Hopefully we won’t need to buy too many things."
+   },
+   {
+    "w": "Agent:",
+    "t": "Now, how about location? Have you done any research into the Fairfield area?"
+   },
+   {
+    "w": "Woman:",
+    "t": "Not that much so far."
+   },
+   {
+    "w": "Agent:",
+    "t": "Well, you mentioned you have a boy – I imagine you’d like to be fairly close to a school."
+   },
+   {
+    "w": "Woman:",
+    "t": "Good idea. That would help. What’s public transport like in Fairfield? Is it easy to get around?"
+   },
+   {
+    "w": "Agent:",
+    "t": "The bus service is pretty comprehensive – there are plenty of local routes, services into the city and out of town."
+   },
+   {
+    "w": "Woman:",
+    "t": "OK, and for a two-bedroom apartment – what sort of rent should we expect to pay?"
+   },
+   {
+    "w": "Agent:",
+    "t": "Well, looking at the properties we have at the moment, prices start from around £730 per month, and – depending on the area – can go up to £1,200."
+   },
+   {
+    "w": "Woman:",
+    "t": "That’s too much. Something halfway would be better."
+   },
+   {
+    "w": "Agent:",
+    "t": "So, would your limit be, say, £950?"
+   },
+   {
+    "w": "Woman:",
+    "t": "I’d say so, yes."
+   },
+   {
+    "w": "Agent:",
+    "t": "Can I ask if you smoke or if you have any pets?"
+   },
+   {
+    "w": "Woman:",
+    "t": "No to both questions. But I do have one more request, please."
+   },
+   {
+    "w": "Agent:",
+    "t": "Yes?"
+   },
+   {
+    "w": "Woman:",
+    "t": "Well, I’ve also been offered a job – at Victoria General Hospital – and I suspect I’ll be working nights occasionally – so what I really need from any apartment is for it to be quiet – so I can catch up on sleep if necessary during the day."
+   },
+   {
+    "w": "Agent:",
+    "t": "Congratulations on the job offer. I’ll add your request to the form. Well, what I’ll do is compile a list of suitable properties for you and send them via email. Um, can I just ask – how did you hear about us? Obviously not from our commercials if you’re living in the UK."
+   },
+   {
+    "w": "Woman:",
+    "t": "Actually, it was a friend of ours. He spent a few months in Fairfield a couple of years ago and he pointed us in the direction of your website."
+   },
+   {
+    "w": "Agent:",
+    "t": "Well, it’s good to be recommended. So, what I’ll do is…"
+   }
+  ],
+  "MK": [
+   {
+    "t": "208 613 2978",
+    "n": 1
+   },
+   {
+    "t": "V-I-S-I-O-N-T-E-C-H",
+    "n": 2
+   },
+   {
+    "t": "doctor",
+    "n": 3
+   },
+   {
+    "t": "garage",
+    "n": 4
+   },
+   {
+    "t": "furniture",
+    "n": 5
+   },
+   {
+    "t": "fridge",
+    "n": 6
+   },
+   {
+    "t": "school",
+    "n": 7
+   },
+   {
+    "t": "£950",
+    "n": 8
+   },
+   {
+    "t": "quiet",
+    "n": 9
+   },
+   {
+    "t": "friend",
+    "n": 10
+   }
+  ]
+ },
+ {
+  "src": "audio-2.mp3",
+  "dur": 426,
+  "sk": "s7-listening2-v1",
+  "q": "Questions 1–10",
+  "ins": [
+   "You will hear a woman phoning an accommodation agency to organize a short stay on the Gold Coast.",
+   "Complete the form below. Write NO MORE THAN TWO WORDS OR A NUMBER."
+  ],
+  "h": "Short stay accommodation",
+  "vocab": [
+   [
+    "short stay",
+    "ʃɔːt steɪ",
+    "ở ngắn hạn"
+   ],
+   [
+    "organize",
+    "ˈɔːɡənaɪz",
+    "sắp xếp, thu xếp"
+   ],
+   [
+    "family name",
+    "ˈfæməli neɪm",
+    "họ"
+   ],
+   [
+    "country of origin",
+    "ˈkʌntri əv ˈɒrɪdʒɪn",
+    "quốc gia gốc"
+   ],
+   [
+    "public holiday",
+    "ˌpʌblɪk ˈhɒlədeɪ",
+    "ngày lễ (nghỉ chung)"
+   ],
+   [
+    "vacant",
+    "ˈveɪkənt",
+    "còn trống"
+   ],
+   [
+    "move in",
+    "muːv ɪn",
+    "dọn vào ở"
+   ],
+   [
+    "cleaning crew",
+    "ˈkliːnɪŋ kruː",
+    "nhóm dọn vệ sinh"
+   ],
+   [
+    "tenant",
+    "ˈtenənt",
+    "người thuê nhà"
+   ],
+   [
+    "intend to",
+    "ɪnˈtend tuː",
+    "dự định"
+   ],
+   [
+    "business",
+    "ˈbɪznəs",
+    "công việc kinh doanh"
+   ],
+   [
+    "wireless internet",
+    "ˈwaɪələs ˈɪntənet",
+    "internet không dây"
+   ],
+   [
+    "fax machine",
+    "ˈfæks məˌʃiːn",
+    "máy fax"
+   ],
+   [
+    "photocopier",
+    "ˈfəʊtəʊˌkɒpiə",
+    "máy photocopy"
+   ],
+   [
+    "relax",
+    "rɪˈlæks",
+    "thư giãn"
+   ],
+   [
+    "duplex",
+    "ˈdjuːpleks",
+    "nhà song lập (hai căn chung một khu đất)"
+   ],
+   [
+    "townhouse",
+    "ˈtaʊnhaʊs",
+    "nhà phố liền kề"
+   ],
+   [
+    "unit",
+    "ˈjuːnɪt",
+    "căn hộ nhỏ (tiếng Anh–Úc)"
+   ],
+   [
+    "semi-detached",
+    "ˌsemi dɪˈtætʃt",
+    "(nhà) song lập, chung một vách"
+   ],
+   [
+    "property",
+    "ˈprɒpəti",
+    "bất động sản"
+   ],
+   [
+    "lock-up garage",
+    "ˈlɒk ʌp ˈɡærɑːʒ",
+    "ga-ra có khóa"
+   ],
+   [
+    "regulation",
+    "ˌreɡjuˈleɪʃn",
+    "quy định"
+   ],
+   [
+    "hire car",
+    "ˈhaɪə kɑː",
+    "xe thuê"
+   ],
+   [
+    "secure",
+    "sɪˈkjʊə",
+    "an toàn, được bảo vệ"
+   ],
+   [
+    "surf",
+    "sɜːf",
+    "sóng; lướt sóng"
+   ],
+   [
+    "necessity",
+    "nəˈsesəti",
+    "nhu cầu thiết yếu"
+   ],
+   [
+    "shopping mall",
+    "ˈʃɒpɪŋ mɔːl",
+    "trung tâm mua sắm"
+   ],
+   [
+    "casino",
+    "kəˈsiːnəʊ",
+    "sòng bạc"
+   ],
+   [
+    "complex",
+    "ˈkɒmpleks",
+    "khu phức hợp"
+   ],
+   [
+    "motorway",
+    "ˈməʊtəweɪ",
+    "đường cao tốc"
+   ],
+   [
+    "reasonable",
+    "ˈriːznəbl",
+    "hợp lý, vừa phải"
+   ],
+   [
+    "price range",
+    "praɪs reɪndʒ",
+    "khoảng giá"
+   ],
+   [
+    "luxury",
+    "ˈlʌkʃəri",
+    "sang trọng, xa xỉ"
+   ],
+   [
+    "redecorate",
+    "ˌriːˈdekəreɪt",
+    "trang trí lại, sơn sửa lại"
+   ],
+   [
+    "mod cons",
+    "ˌmɒd ˈkɒnz",
+    "tiện nghi hiện đại"
+   ],
+   [
+    "stretch",
+    "stretʃ",
+    "nâng thêm (ngân sách)"
+   ],
+   [
+    "top limit",
+    "tɒp ˈlɪmɪt",
+    "mức tối đa"
+   ],
+   [
+    "inbox",
+    "ˈɪnbɒks",
+    "hộp thư đến"
+   ]
+  ],
+  "rows": [
+   {
+    "l": "Family name:",
+    "it": 1,
+    "c": [
+     [
+      "Mackinlay"
+     ]
+    ]
+   },
+   {
+    "l": "First name:",
+    "c": [
+     [
+      {
+       "n": 1,
+       "a": "first name"
+      }
+     ]
+    ]
+   },
+   {
+    "l": "Country of origin:",
+    "c": [
+     [
+      {
+       "n": 2,
+       "a": "country of origin"
+      }
+     ]
+    ]
+   },
+   {
+    "l": "Date of arrival:",
+    "c": [
+     [
+      {
+       "n": 3,
+       "a": "date of arrival"
+      }
+     ]
+    ]
+   },
+   {
+    "l": "Number of tenants:",
+    "c": [
+     [
+      {
+       "n": 4,
+       "a": "number of tenants"
+      }
+     ]
+    ]
+   },
+   {
+    "l": "Length of stay:",
+    "it": 1,
+    "c": [
+     [
+      "2 weeks"
+     ]
+    ]
+   },
+   {
+    "l": "Purpose of visit:",
+    "c": [
+     [
+      {
+       "n": 5,
+       "a": "purpose of visit"
+      }
+     ]
+    ]
+   },
+   {
+    "l": "Type of accommodation:",
+    "c": [
+     [
+      {
+       "n": 6,
+       "a": "type of accommodation"
+      }
+     ]
+    ]
+   },
+   {
+    "l": "Number of bedrooms:",
+    "it": 1,
+    "c": [
+     [
+      "1 or 2"
+     ]
+    ]
+   },
+   {
+    "l": "Car parking:",
+    "c": [
+     [
+      "off street and ",
+      {
+       "n": 7,
+       "a": "car parking"
+      }
+     ]
+    ]
+   },
+   {
+    "l": "General area:",
+    "it": 1,
+    "c": [
+     [
+      "near the beach"
+     ]
+    ]
+   },
+   {
+    "l": "Other requirements:",
+    "c": [
+     [
+      "near ",
+      {
+       "n": 8,
+       "a": "other requirements"
+      }
+     ]
+    ]
+   },
+   {
+    "l": "Name of town:",
+    "c": [
+     [
+      {
+       "n": 9,
+       "a": "name of town"
+      }
+     ]
+    ]
+   },
+   {
+    "l": "Client’s email:",
+    "it": 1,
+    "c": [
+     [
+      "smac13@hotmail.com"
+     ]
+    ]
+   },
+   {
+    "l": "Price range:",
+    "c": [
+     [
+      "up to $ ",
+      {
+       "n": 10,
+       "a": "price range"
+      },
+      " a week"
+     ]
+    ]
+   }
+  ],
+  "KEY": [
+   {
+    "a": [
+     "Sylvia"
+    ],
+    "exact": true,
+    "show": "Sylvia – the spelling must be correct"
+   },
+   {
+    "a": [
+     "England"
+    ],
+    "show": "England"
+   },
+   {
+    "a": [
+     "26th July",
+     "July 26th",
+     "26 July",
+     "July 26",
+     "26th of July",
+     "the 26th of July",
+     "26/7"
+    ],
+    "show": "26th July / July 26th"
+   },
+   {
+    "a": [
+     "2",
+     "two"
+    ],
+    "exact": true,
+    "show": "2 / two"
+   },
+   {
+    "a": [
+     "holiday",
+     "vacation"
+    ],
+    "show": "holiday"
+   },
+   {
+    "a": [
+     "apartment"
+    ],
+    "show": "apartment"
+   },
+   {
+    "a": [
+     "secure"
+    ],
+    "show": "secure"
+   },
+   {
+    "a": [
+     "motorway"
+    ],
+    "show": "motorway"
+   },
+   {
+    "a": [
+     "Palm Beach"
+    ],
+    "show": "Palm Beach"
+   },
+   {
+    "a": [
+     "1500",
+     "1,500"
+    ],
+    "exact": true,
+    "show": "1500"
+   }
+  ],
+  "TX": [
+   {
+    "w": "AGENT:",
+    "t": "Good morning. Ace Accommodation; how can I help you?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Good morning. I'd like to organize some short stay accommodation on the Gold Coast, please."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Certainly. Who am I speaking to?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Miss Mackinlay. Sylvia Mackinlay."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Could you spell your family name for me please?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "It's M-A-C-K-I-N-L-A-Y."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Thank you. And your first name is Sylvia?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Yes."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Is that with an 'i' or a 'y'?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "A 'y'—the old fashioned way. That's S-Y-L-V-I-A."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Thank you, Miss Mackinlay. Now, just for our records, can you tell me what country you live in?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Of course—it's England actually."
+   },
+   {
+    "w": "AGENT:",
+    "t": "I thought so. Now, when are you coming?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Well, at the moment we're planning on arriving on July 26th."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Ooh, the 25th, that's the last day of the public holiday and it might be difficult to find something available on that date."
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "No, we're coming on the 26th of July."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Oh, well that's fine then. We'll have lots of good places vacant by then although you wouldn't be able to move in until late afternoon because our cleaning crew will need time to get everything ready for you."
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "That suits us—our flight won't get in until early evening anyway."
+   },
+   {
+    "w": "AGENT:",
+    "t": "How many of you will there be?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Just my sister and myself."
+   },
+   {
+    "w": "AGENT:",
+    "t": "And how long do you intend to stay for?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Oh, only a couple of weeks, we'd like to stay longer but we'll have to get back to work."
+   },
+   {
+    "w": "AGENT:",
+    "t": "So, you're not coming on business then?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "No, it's just a holiday. Why? What difference does that make?"
+   },
+   {
+    "w": "AGENT:",
+    "t": "Oh, you'd be surprised. Business people have different needs—you know, wireless internet, even fax machines and photocopiers."
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "No, we won't need any of that stuff—we'll be coming to relax, and get away from all that kind of thing."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Good. Now, what exactly are you looking for? A house, a duplex or an apartment?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "What's a duplex?"
+   },
+   {
+    "w": "AGENT:",
+    "t": "Oh, that's what you might call a townhouse or a unit—you know, two houses semi-detached on the same property."
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Oh, I see. I think an apartment will suit us just fine."
+   },
+   {
+    "w": "AGENT:",
+    "t": "And how many bedrooms? Two?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "One or two—it depends on the size. My sister and I don't mind sharing if it's a decent size bedroom with two beds."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Well, that makes it easier."
+   },
+   {
+    "w": "AGENT:",
+    "t": "And car parking? Will you require a lock-up garage? They're a little harder to find with an apartment."
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "We'll have a hire car and as far as I know there are no regulations concerning car parking. I think as long as it's not parked on the street and it's secure there shouldn't be any problems."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Okay. Now, I'm assuming you want something by the beach?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Yes, that's the idea. We want to enjoy the surf, sand and sunshine."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Okay, but before we settle on an area and discuss your price range, I'll need to know about other necessities."
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "What do you mean?"
+   },
+   {
+    "w": "AGENT:",
+    "t": "Well, for example, do you want to be close to a shopping mall or the casino or the fun parks? Or do you want to be in a complex with or near a swimming pool?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "No, none of that really matters to us but we'd like to have reasonable access to the motorway so that we can drive up to Brisbane to visit friends there."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Well, there are quite a few lovely small towns to choose from. There's Main Beach which is north of Surfers' Paradise or Mermaid Waters which is a bit further south or Palm Beach which is quite a bit further south?"
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Mermaid Waters sounds delightful. Is it close to the motorway?"
+   },
+   {
+    "w": "AGENT:",
+    "t": "Well, not really, the M 1 is actually closest to Palm Beach and prices are likely to be more reasonable there too."
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "That's settled then, Palm Beach it is."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Now, if you'll just give me your email address, I can send you information about the town and lots of photos."
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Well, my email is S-M-A-C 13 at hotmail dot com."
+   },
+   {
+    "w": "AGENT:",
+    "t": "And, one final thing, how much are you looking to spend per week on accommodation? Do you want something at the luxury end of the market—you know, newly redecorated, great views, all the mod cons ..."
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Not necessarily. Could we get something clean, comfortable and reasonable for $1200 a week?"
+   },
+   {
+    "w": "AGENT:",
+    "t": "Could you stretch that to 1500 a week? I've got a property in mind that you'll absolutely love but you'd have to go to 1500—1200 wouldn't cover it."
+   },
+   {
+    "w": "SYLVIA:",
+    "t": "Alright, then. But that's our top limit."
+   },
+   {
+    "w": "AGENT:",
+    "t": "Good. I'll get on to this straight away and there should be something in your inbox shortly."
+   }
+  ],
+  "MK": [
+   {
+    "t": "S-Y-L-V-I-A",
+    "n": 1
+   },
+   {
+    "t": "England",
+    "n": 2
+   },
+   {
+    "t": "July 26th",
+    "n": 3
+   },
+   {
+    "t": "26th of July",
+    "n": 3
+   },
+   {
+    "t": "my sister and myself",
+    "n": 4
+   },
+   {
+    "t": "it's just a holiday",
+    "n": 5
+   },
+   {
+    "t": "I think an apartment",
+    "n": 6
+   },
+   {
+    "t": "secure",
+    "n": 7
+   },
+   {
+    "t": "access to the motorway",
+    "n": 8
+   },
+   {
+    "t": "Palm Beach it is",
+    "n": 9
+   },
+   {
+    "t": "1500 a week",
+    "n": 10
+   }
+  ]
+ }
+];
+
+/* ============ Helpers ============ */
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function norm(s){return String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim()}
+function expand(p){var m=/\(([^)]*)\)/.exec(p);if(!m)return [p];var pre=p.slice(0,m.index),post=p.slice(m.index+m[0].length);return expand(pre+m[1]+post).concat(expand(pre+post))}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=1;j<=n;j++)d[0][j]=j;
+ for(i=1;i<=m;i++)for(j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));if(i>1&&j>1&&a.charAt(i-1)===b.charAt(j-2)&&a.charAt(i-2)===b.charAt(j-1))d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
+function tol(len){return len<=4?0:len<=9?1:len<=19?2:3}
+function accepts(k,ans){var g=norm(ans);if(!g)return false;var cands=[g],m=/^(a|an|the) (.+)$/.exec(g);if(m)cands.push(m[2]);
+ var pool=[];k.a.forEach(function(p){expand(p).forEach(function(x){var n=norm(x);if(n&&pool.indexOf(n)<0)pool.push(n)})});
+ return cands.some(function(c){return pool.some(function(n){return k.exact?c===n:lev(c,n)<=tol(n.length)})})}
+
+/* ============ Build one practice panel ============ */
+var mn=document.getElementById("mn"),st=document.getElementById("st"),ab=document.getElementById("ab"),pt=document.getElementById("pt"),tabs=document.getElementById("tabs");
+var cur=null;
+
+function build(p,idx){
+ p.i=idx;p.saved={};p.f=[];p.checked=false;p.msg="Listen, then fill in the gaps.";p.cls="";
+ try{p.saved=JSON.parse(localStorage.getItem(p.sk)||"{}")||{}}catch(e){}
+ var pn=el("div","panel");pn.id="pn"+(idx+1);pn.setAttribute("role","tabpanel");pn.setAttribute("aria-labelledby","tab"+(idx+1));
+ if(p.embed){var em=el("div","emb"),fr=document.createElement("iframe");fr.title="Audio player (SoundCloud)";fr.allow="autoplay";fr.setAttribute("scrolling","no");
+  var fp=el("p",null,"Audio not loading? ");var fa=el("a",null,"Open on SoundCloud");fa.href=p.embed;fa.target="_blank";fa.rel="noopener noreferrer";fp.appendChild(fa);
+  em.appendChild(fr);em.appendChild(fp);pn.appendChild(em);p.ifr=fr}
+ var ins=el("div","ins");ins.appendChild(el("b",null,p.q));var ul=el("ul");p.ins.forEach(function(t){ul.appendChild(el("li",null,t))});ins.appendChild(ul);pn.appendChild(ins);
+ if(p.box){var bx=el("div","box");bx.appendChild(el("h3",null,p.box.t));var bl=el("ul");p.box.items.forEach(function(it){var li=el("li");li.appendChild(el("b",null,it[0]));li.appendChild(el("span",null,it[1]));bl.appendChild(li)});bx.appendChild(bl);pn.appendChild(bx)}
+ if(p.vocab){var vd=el("details","voc"),vs=el("summary",null,"Từ vựng bổ trợ (Vocabulary)"),vl=el("ul");
+  p.vocab.forEach(function(w){var li=el("li");li.appendChild(el("b",null,w[0]));li.appendChild(document.createTextNode(" (/"+w[1]+"/): "+w[2]));vl.appendChild(li)});
+  vd.appendChild(vs);vd.appendChild(vl);pn.appendChild(vd)}
+ var sh=el("section","sheet"),rg=el("div","rings");rg.setAttribute("aria-hidden","true");sh.appendChild(rg);
+ var h=el("h2",null,p.h);h.id="sh"+(idx+1);sh.setAttribute("aria-labelledby",h.id);sh.appendChild(h);
+ var rows=el("div","rows");
+ p.rows.forEach(function(r){
+  var row=el("div","r"+(r.l?"":" w")+(r.it?" it":"")+(p.stack?" st":"")),cc=el("div","cc"),gaps=0,lab=null,single=null;
+  r.c.forEach(function(ln){(Array.isArray(ln)?ln:ln.p).forEach(function(x){if(typeof x!=="string")gaps++})});
+  if(r.l){lab=el(gaps===1?"label":"span","lab",r.l);row.appendChild(lab)}
+  r.c.forEach(function(ln){
+   var parts=Array.isArray(ln)?ln:ln.p,line=el("div","ln"),gap=null;
+   if(!Array.isArray(ln)&&ln.b)line.appendChild(el("span","bl","•"));
+   parts.forEach(function(x){
+    if(typeof x==="string"){line.appendChild(el("span",null,x));return}
+    gap=x;line.appendChild(el("span","nb","("+x.n+")"));
+    var i=document.createElement(x.sel?"select":"input");i.id="a"+(idx+1)+"-"+x.n;
+    if(x.sel){["","A","B","C","D","E","F","G"].forEach(function(o){var op=el("option",null,o||"Choose");op.value=o;i.appendChild(op)})}else{i.type="text";i.autocomplete="off";i.autocapitalize="off";i.spellcheck=false;i.enterKeyHint="next"}
+    i.setAttribute("aria-label","Question "+x.n+(x.a?", "+x.a:""));
+    i.value=p.saved[x.n]||"";
+    i.addEventListener(x.sel?"change":"input",function(){p.saved[x.n]=i.value;try{localStorage.setItem(p.sk,JSON.stringify(p.saved))}catch(e){}prog();clearMarks(p)});
+    line.appendChild(i);single=i;x.el=i});
+   if(gap&&parts.some(function(x){return typeof x==="string"}))line.className+=" m";
+   if(gap){var gl=el("div","gl"),ev=el("p","ev");gl.appendChild(line);gl.appendChild(ev);cc.appendChild(gl);p.f.push({n:gap.n,input:gap.el,gl:gl,ev:ev})}
+   else cc.appendChild(line)});
+  if(lab&&lab.tagName==="LABEL"&&single)lab.setAttribute("for",single.id);
+  row.appendChild(cc);rows.appendChild(row)});
+ sh.appendChild(rows);pn.appendChild(sh);
+ var scr=el("div","scr"),d=el("details"),sm=el("summary",null,"Audio script"),tx=el("div","tx");
+ scr.hidden=true;d.appendChild(sm);d.appendChild(tx);scr.appendChild(d);pn.appendChild(scr);
+ p.pn=pn;p.scr=scr;p.det=d;p.tx=tx;
+ mn.appendChild(pn);
+ var tb=el("button",null,"Practice "+(idx+1));tb.type="button";tb.id="tab"+(idx+1);tb.setAttribute("role","tab");tb.setAttribute("aria-controls",pn.id);
+ tb.onclick=function(){select(idx,true)};tabs.appendChild(tb);p.tb=tb;
+}
+
+function val(p,f){return f.input.value}
+function prog(){var c=0;cur.f.forEach(function(f){if(f.input.value.trim())c++});pt.textContent=c+" / "+cur.f.length;return c}
+function clearMarks(p){if(!p.checked)return;p.checked=false;p.f.forEach(function(f){f.gl.className="gl";f.ev.textContent=""});p.cls="";p.msg="Listen, then fill in the gaps.";if(p===cur)paintStatus()}
+function paintStatus(){st.className=cur.cls;st.textContent=cur.msg}
+
+function showScript(p){var tx=p.tx;tx.textContent="";
+ p.TX.forEach(function(it){var q=el("p",it.r?"rb":null);
+  if(it.r){q.textContent=it.r}else{
+   if(it.w)q.appendChild(el("b",null,it.w+" "));
+   var txt=it.t,r=[];p.MK.forEach(function(m){var i=txt.indexOf(m.t);if(i>=0)r.push([i,i+m.t.length,m.n])});
+   r.sort(function(x,y){return x[0]-y[0]});var pos=0;
+   r.forEach(function(x){if(x[0]<pos)return;q.appendChild(document.createTextNode(txt.slice(pos,x[0])));var mk=el("mark",null,txt.slice(x[0],x[1]));mk.setAttribute("data-q",x[2]);q.appendChild(mk);pos=x[1]});
+   q.appendChild(document.createTextNode(txt.slice(pos)))}
+  tx.appendChild(q)})}
+
+document.getElementById("chk").onclick=function(){var p=cur;
+ if(!prog()){p.cls="b";p.msg="Fill in at least one gap first.";paintStatus();p.f[0].input.focus();return}
+ var sc=0;p.f.forEach(function(f,k){var v=f.input.value,ok=accepts(p.KEY[k],v);if(ok)sc++;
+  f.gl.className="gl "+(ok?"ok":"bad");f.ev.textContent=ok?"✓ Correct":(v.trim()?"✗ ":"✗ No answer. ")+p.KEY[k].show});
+ p.checked=true;p.cls=sc===p.f.length?"g":"";p.msg="Score: "+sc+" / "+p.f.length+". The audio script is below.";paintStatus();
+ showScript(p);p.scr.hidden=false};
+document.getElementById("rst").onclick=function(){var p=cur;
+ p.f.forEach(function(f){f.input.value=""});p.saved={};try{localStorage.removeItem(p.sk)}catch(e){}
+ p.checked=true;prog();clearMarks(p);p.scr.hidden=true;p.det.open=false;window.scrollTo(0,0)};
+
+/* ============ Audio player (one <audio>, source switches with the tab) ============ */
+var au=document.getElementById("au"),pp=document.getElementById("pp"),bk=document.getElementById("bk"),sk=document.getElementById("sk"),tc=document.getElementById("tc"),am=document.getElementById("am");
+function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function dur(){return isFinite(au.duration)&&au.duration>0?au.duration:cur.dur}
+function paint(){sk.max=Math.ceil(dur());if(document.activeElement!==sk)sk.value=au.currentTime;tc.textContent=fmt(au.currentTime)+" / "+fmt(dur())}
+function lab(){var q=au.paused;pp.textContent=q?(au.currentTime>1&&!au.ended?"▶ Resume":"▶ Play"):"❚❚ Pause";pp.setAttribute("aria-label",q?"Play audio":"Pause audio")}
+pp.onclick=function(){am.textContent="";if(au.paused){var pr=au.play();if(pr&&pr.catch)pr.catch(function(){am.textContent="The audio could not be played. Please check your connection and try again."})}else au.pause()};
+bk.onclick=function(){au.currentTime=Math.max(0,au.currentTime-10);paint()};
+sk.addEventListener("input",function(){au.currentTime=+sk.value;paint()});
+["loadedmetadata","durationchange","timeupdate","seeked"].forEach(function(e){au.addEventListener(e,paint)});
+["play","pause","ended"].forEach(function(e){au.addEventListener(e,lab)});
+au.addEventListener("error",function(){if(au.getAttribute("src"))am.textContent="The audio file could not be loaded."});
+
+/* ============ Tabs ============ */
+function select(i,user){var p=PR[i];
+ if(cur&&cur!==p){au.pause()}
+ PR.forEach(function(q){if(q.ifr&&q!==p&&q.ifr.getAttribute("src")!=="about:blank")q.ifr.src="about:blank"});
+ cur=p;
+ document.querySelector(".pl").hidden=!!p.embed;
+ if(p.embed){am.textContent="";var eu="https://w.soundcloud.com/player/?url="+encodeURIComponent(p.embed)+"&color=%23c2410c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false";if(p.ifr.getAttribute("src")!==eu)p.ifr.src=eu}
+ PR.forEach(function(q){var on=q===p;q.pn.hidden=!on;q.tb.setAttribute("aria-selected",on?"true":"false");q.tb.tabIndex=on?0:-1});
+ if(!p.embed&&au.getAttribute("src")!==p.src){am.textContent="";au.src=p.src;au.load()}
+ paint();lab();prog();paintStatus();
+ if(user){try{history.replaceState(null,"","#"+(i+1))}catch(e){}window.scrollTo(0,0)}}
+tabs.addEventListener("keydown",function(e){var k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!k)return;var i=(cur.i+k+PR.length)%PR.length;select(i,true);PR[i].tb.focus();e.preventDefault()});
+function fromHash(){var m=/^#([0-9]+)$/.exec(location.hash);var i=m?+m[1]-1:0;return PR[i]?i:0}
+PR.forEach(build);
+if(PR.length<2)tabs.style.display="none";
+ab.hidden=false;
+select(fromHash(),false);
+window.addEventListener("hashchange",function(){select(fromHash(),false)});
+})();
+</script>
+</body>
+</html>
