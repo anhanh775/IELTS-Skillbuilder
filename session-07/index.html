@@ -136,14 +136,6 @@ mark::after{content:attr(data-q);font-size:9px;font-weight:600;background:var(--
 .frs{margin:8px 0 2px}
 .frs small{color:var(--mut);font-size:.75rem}
 .fr{display:inline-block;margin:3px 6px 3px 0;padding:3px 9px;border-radius:8px;background:var(--yl);color:var(--acc);font-size:.82rem;font-weight:500}
-.fus{display:flex;flex-wrap:wrap;gap:8px}
-.fu{min-height:38px;font:500 .82rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:4px 14px;cursor:pointer}
-.dlg{display:flex;flex-direction:column;gap:6px}
-.dr{display:flex;gap:8px;align-items:flex-start}
-.dr.b{flex-direction:row-reverse}
-.who{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:600;background:var(--acc);color:var(--on)}
-.dr.b .who{background:var(--ink);color:var(--bg)}
-.dr .dt{flex:1;margin:0;font-style:normal;color:var(--ink);background:var(--card);border-left:0;border-radius:12px;border:1px solid var(--line)}
 @media (min-width:760px){.tm{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -355,47 +347,6 @@ var PR=[
      "Not really. I'm an early bird, so I get up at seven even at the weekend."
     ]
    }
-  ],
-  "fu": [
-   "What about you?",
-   "Why do you get up so early?",
-   "Do you ever press snooze?",
-   "Are you a morning person or a night owl?",
-   "Really? That's early!"
-  ],
-  "dl": [
-   [
-    "A",
-    "On a weekday morning, what time does your alarm go off?"
-   ],
-   [
-    "B",
-    "It goes off at half past six. What about you?"
-   ],
-   [
-    "A",
-    "Mine goes off at seven, but I usually press snooze."
-   ],
-   [
-    "B",
-    "What time do you get up during the week?"
-   ],
-   [
-    "A",
-    "I get up at about a quarter past seven, then I get ready for work."
-   ],
-   [
-    "B",
-    "Do you like to have a lie in at the weekend?"
-   ],
-   [
-    "A",
-    "Yes, I do! I usually get up at nine or ten. How about you?"
-   ],
-   [
-    "B",
-    "Not really. I'm a morning person, so I get up at seven."
-   ]
   ]
  },
  {
@@ -1833,10 +1784,6 @@ function buildSpeak(p,idx){
  p.qa.forEach(function(x,k){var bx=el("div","qb"),qq=el("div","qq");qq.appendChild(el("span","vn0",String(k+1)));qq.appendChild(el("span",null,x.q));bx.appendChild(qq);
   var fr=el("div","frs");fr.appendChild(el("small",null,"Mẫu câu: "));x.fr.forEach(function(t){fr.appendChild(el("span","fr",t))});bx.appendChild(fr);
   x.sm.forEach(function(t){bx.appendChild(sline(t))});pn.appendChild(bx)});
- pn.appendChild(el("h3","sh3","Hỏi thêm bạn cùng cặp"));
- var fu=el("div","fus");p.fu.forEach(function(t){var b=el("button","fu",t);b.type="button";b.onclick=function(){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;speechSynthesis.speak(u)};fu.appendChild(b)});pn.appendChild(fu);
- pn.appendChild(el("h3","sh3","Hội thoại mẫu (Student A – Student B)"));
- var dl=el("div","dlg");p.dl.forEach(function(d){var r=el("div","dr "+(d[0]==="A"?"a":"b"));r.appendChild(el("span","who",d[0]));var t=sline(d[1]);t.className="vex sline dt";r.appendChild(t);dl.appendChild(r)});pn.appendChild(dl);
  mn.appendChild(pn);
  var tb=el("button",null,p.tab);tb.type="button";tb.id="tab"+(idx+1);tb.setAttribute("role","tab");tb.setAttribute("aria-controls",pn.id);
  tb.onclick=function(){select(idx,true)};tabs.appendChild(tb);p.tb=tb;p.pn=pn}
