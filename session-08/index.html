@@ -73,6 +73,20 @@ label.ck{margin:.3rem 0}
 .sl{display:grid;grid-template-columns:5.2rem 1fr auto;gap:.3rem .7rem;padding:.7rem 0;border-bottom:1px solid var(--line);align-items:start;line-height:1.75}
 .sl .who{font-weight:600;color:var(--acc)}
 @media (max-width:640px){.sl{grid-template-columns:1fr auto}.sl .who{grid-column:1/-1;margin-bottom:-.3rem}}
+
+.lk{display:inline-block;text-decoration:none;font:500 .95rem Lexend,sans-serif;background:var(--acc);color:var(--on);border-radius:10px;padding:.5rem .9rem}
+.opt{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem .7rem;border:1px solid var(--line);border-radius:10px;margin:.4rem 0;background:var(--bg);cursor:pointer}
+.opt input{margin-top:.5rem}
+.opt b{color:var(--acc)}
+.opt.good{border-color:var(--ok);background:var(--card)}
+.opt.bad{border-color:#b8344a;background:var(--card)}
+.why{display:none;margin:.5rem 0 0;font-size:.92rem;color:var(--mut)}
+.done .why{display:block}
+.qq{font-weight:500;margin:0 0 .3rem}
+.qn{display:inline-block;min-width:1.6rem;text-align:center;background:var(--acc);color:var(--on);font:600 .72rem Lexend,sans-serif;border-radius:99px;padding:.05rem .45rem;margin:0 .2rem;vertical-align:.1em}
+.lockmsg{display:none}
+.locked .lockmsg{display:block}
+.locked .sl,.locked .scn{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .ms{margin:.6rem 0 0;padding:0;list-style:none;display:grid;gap:.55rem}
 .ms li{border:1px solid var(--line);border-radius:12px;padding:.55rem .8rem;background:var(--bg)}
@@ -101,7 +115,7 @@ label.ck{margin:.3rem 0}
 </style>
 </head>
 <body>
-<header><nav aria-label="Sections"><a href="../" class="back">← All sessions</a><a href="#a1" data-t="a1">Activity 1</a><a href="#a2" data-t="a2">Activity 2</a></nav></header>
+<header><nav aria-label="Sections"><a href="../" class="back">← All sessions</a><a href="#a1" data-t="a1">Activity 1</a><a href="#a2" data-t="a2">Activity 2</a><a href="#a3" data-t="a3">Activity 3</a></nav></header>
 <main>
 <section id="a1">
 <h1>Free time and activities</h1>
@@ -120,15 +134,24 @@ label.ck{margin:.3rem 0}
 <section id="a2" hidden>
 <h1>Listening: adventure holiday</h1>
 <p class="lead">Deon and Mark plan a week’s adventure holiday. Study the vocabulary, then read the script.</p>
-<div class="pills" role="group" aria-label="Activity 2 parts"><button data-p="v" aria-pressed="true">Vocab</button><button data-p="s" aria-pressed="false">Script</button></div>
-<div id="a2v"></div>
-<div id="a2s" hidden></div>
+<div class="pills" role="group" aria-label="Activity 2 parts"><button data-pane="a2v" aria-pressed="true">Vocab</button><button data-pane="a2s" aria-pressed="false">Script</button></div>
+<div id="a2v" class="pane"></div>
+<div id="a2s" class="pane" hidden></div>
+</section>
+<section id="a3" hidden>
+<h1>Listening: Simon and the climbing wall</h1>
+<p class="lead">Part 2, Questions 8–13. You will hear an interview with a teenager called Simon about going to an indoor climbing centre that has a climbing wall. For each question, choose the correct answer A, B or C.</p>
+<div class="card"><p style="margin-top:0"><a class="lk" href="https://testenglishonline.com/what-did-he-think-about-the-climbing-wall-b1-english-listening-test/" target="_blank" rel="noopener">🎧 Open the audio</a></p><p class="note" style="margin-bottom:0">The audio opens in a new tab. Listen there, then answer the questions here. Study the vocabulary before or after you listen.</p></div>
+<div class="pills" role="group" aria-label="Activity 3 parts"><button data-pane="a3q" aria-pressed="true">Questions</button><button data-pane="a3v" aria-pressed="false">Vocab</button><button data-pane="a3s" aria-pressed="false">Script</button></div>
+<div id="a3q" class="pane"></div>
+<div id="a3v" class="pane" hidden></div>
+<div id="a3s" class="pane locked" hidden></div>
 </section>
 </main>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
-var T=["a1","a2"];
+var T=["a1","a2","a3"];
 function show(){var h=location.hash.slice(1);if(T.indexOf(h)<0)h=T[0];T.forEach(function(t){$("#"+t).hidden=t!==h;$('[data-t="'+t+'"]').classList.toggle("on",t===h)});scrollTo(0,0)}
 addEventListener("hashchange",show);show();
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
@@ -222,36 +245,143 @@ var canSay=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
 function say(t){if(!canSay)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(vs[i].lang.replace("_","-")==="en-GB"){u.voice=vs[i];break}}speechSynthesis.speak(u)}catch(e){}}
 function spk(text){var b=el("button","sp","🔊");b.type="button";b.setAttribute("aria-label","Listen: "+text);b.onclick=function(ev){ev.stopPropagation();say(text)};return b}
 
-var vbox=$("#a2v");
-var tools=el("div","tools"),hb=el("button","","Hide meanings");hb.type="button";hb.setAttribute("aria-pressed","false");
-hb.onclick=function(){var on=vbox.classList.toggle("hm");hb.setAttribute("aria-pressed",on);hb.textContent=on?"Show meanings":"Hide meanings";[].forEach.call(vbox.querySelectorAll(".vi"),function(x){x.classList.remove("rv")})};
-tools.appendChild(hb);tools.appendChild(el("span","note","Hide the meanings to test yourself. Tap a card to see it."));
-vbox.appendChild(tools);
-V2.forEach(function(g){
- vbox.appendChild(el("h3","vg",g.g));
- var l=el("div","vl");
- g.w.forEach(function(w){
-  var it=el("div","vi"),r=el("div","r1");
-  r.append(el("b","",w[0]),el("span","tg"+(w[1]==="phrase"?" idiom":""),w[1]),el("span","ipa",w[2]));
-  if(canSay)r.appendChild(spk(w[0]));
-  it.append(r,el("span","vm",w[3]),el("span","vx",w[4]));
-  it.onclick=function(){if(vbox.classList.contains("hm"))it.classList.toggle("rv")};
-  l.appendChild(it)});
- vbox.appendChild(l)});
 
-var sbox=$("#a2s");
-sbox.appendChild(el("p","note","Words with a yellow highlight are in the vocabulary list. Press 🔊 to listen to a line (British English voice)."));
-SC.forEach(function(x){
- var row=el("div","sl"),tx=el("div"),plain="";
- x[1].split(/\[\[|\]\]/).forEach(function(part,i){plain+=part;if(i%2)tx.appendChild(el("mark","",part));else tx.appendChild(document.createTextNode(part))});
- row.append(el("div","who",x[0]),tx);
- if(canSay)row.appendChild(spk(plain));
- sbox.appendChild(row)});
+function parts(txt,onMark,onNum,onText){var plain="";txt.split(/(\[\[.*?\]\]|\{\{\d+\}\})/).forEach(function(x){if(!x)return;if(x.indexOf("[[")===0){var t=x.slice(2,-2);plain+=t;onMark(t)}else if(x.indexOf("{{")===0){onNum(x.slice(2,-2))}else{plain+=x;onText(x)}});return plain}
+function buildVocab(box,V){
+ var tools=el("div","tools"),hb=el("button","","Hide meanings");hb.type="button";
+ hb.onclick=function(){var on=box.classList.toggle("hm");hb.textContent=on?"Show meanings":"Hide meanings";[].forEach.call(box.querySelectorAll(".vi"),function(x){x.classList.remove("rv")})};
+ tools.appendChild(hb);tools.appendChild(el("span","note","Hide the meanings to test yourself. Tap a card to see it."));
+ box.appendChild(tools);
+ V.forEach(function(g){
+  box.appendChild(el("h3","vg",g.g));
+  var l=el("div","vl");
+  g.w.forEach(function(w){
+   var it=el("div","vi"),r=el("div","r1");
+   r.append(el("b","",w[0]),el("span","tg"+(w[1]==="phrase"?" idiom":""),w[1]),el("span","ipa",w[2]));
+   if(canSay)r.appendChild(spk(w[0]));
+   it.append(r,el("span","vm",w[3]),el("span","vx",w[4]));
+   it.onclick=function(){if(box.classList.contains("hm"))it.classList.toggle("rv")};
+   l.appendChild(it)});
+  box.appendChild(l)})}
+function buildScript(box,lines,intro,lockText){
+ if(lockText)box.appendChild(el("p","note lockmsg",lockText));
+ if(intro)box.appendChild(el("p","note scn",intro));
+ box.appendChild(el("p","note scn","Words with a yellow highlight are in the vocabulary list. Press 🔊 to listen to a line (British English voice)."));
+ lines.forEach(function(x){
+  var row=el("div","sl"),tx=el("div");
+  var plain=parts(x[1],function(t){tx.appendChild(el("mark","",t))},function(n){tx.appendChild(el("span","qn",n))},function(t){tx.appendChild(document.createTextNode(t))});
+  row.append(el("div","who",x[0]),tx);
+  if(canSay)row.appendChild(spk(plain.replace(/\s+/g," ").trim()));
+  box.appendChild(row)})}
 
-[].forEach.call(document.querySelectorAll("#a2 .pills button"),function(b){b.onclick=function(){
- var v=b.getAttribute("data-p")==="v";
- [].forEach.call(document.querySelectorAll("#a2 .pills button"),function(o){o.setAttribute("aria-pressed",o===b)});
- vbox.hidden=!v;sbox.hidden=v;if(canSay)speechSynthesis.cancel()}});
+buildVocab($("#a2v"),V2);
+buildScript($("#a2s"),SC);
+
+/* ---- Activity 3: Simon and the climbing wall (Part 2, Q8-13) ---- */
+var Q3=[
+{n:8,q:"Simon’s mum decided to take him to the climbing centre because",o:["she had enjoyed going there.","her friend had recommended it.","Simon had been there with his school."],a:0,
+ w:"Mẹ đi cùng một người bạn, tự thử và rất thích (she loved it), nên muốn đưa Simon đi. Bạn của mẹ không giới thiệu, và Simon chưa từng đến vì bị ốm, bỏ lỡ chuyến của trường."},
+{n:9,q:"Before he went to the centre, Simon was",o:["worried about going climbing there.","interested in seeing the climbing wall.","disappointed to hear it was all indoors."],a:2,
+ w:"Simon mong được leo núi như khi đi nghỉ, nhưng khi nghe tường leo ở trong nhà thì không còn hứng thú (wasn’t so interested – I prefer being outside) → thất vọng."},
+{n:10,q:"Simon says that at the centre there were",o:["lots of people when it opened.","many different types of people.","no other people his age."],a:1,
+ w:"Có người ở mọi lứa tuổi (people of all ages): dân leo chuyên nghiệp, các mẹ dẫn con 5 tuổi, thiếu niên. Lúc mở cửa thì còn vắng, và có cả bạn cùng tuổi."},
+{n:11,q:"What did Simon think about the climbing wall?",o:["He thought it looked very high.","He was afraid he might fall.","He found the foot holes helpful."],a:2,
+ w:"Simon nói có nhiều lỗ rất hữu ích để đặt chân (really useful holes … to put your feet in). Cậu thấy tường không cao lắm và ít khả năng bị ngã."},
+{n:12,q:"Why was Simon unhappy with his first climb?",o:["He was slower than everyone else.","He found it hurt his arms.","He didn’t get to the top."],a:0,
+ w:"Simon là người lên tới nơi cuối cùng (the last to get there) nên tự thấy bực. Cậu có lên tới đỉnh, và không để ý đến việc đau tay."},
+{n:13,q:"What does Simon feel he learnt from climbing at the centre?",o:["how to improve his fitness","to think before he does something","the best way to work with other people"],a:1,
+ w:"Cậu phải nghĩ kỹ chỗ đặt chân trước khi di chuyển, nên giờ biết nghĩ trước khi làm (think first before I do things)."}
+];
+var V3=[
+{g:"Places and equipment",w:[
+["indoor climbing centre","n","/ˌɪndɔː ˈklaɪmɪŋ ˈsentə/","trung tâm leo núi trong nhà","We went to an indoor climbing centre."],
+["climbing wall","n","/ˈklaɪmɪŋ wɔːl/","tường leo núi nhân tạo","The climbing wall is ten metres high."],
+["rock","n","/rɒk/","tảng đá, điểm bám (trên tường leo)","The wall has rocks of different sizes."],
+["foot hole","n","/ˈfʊt həʊl/","lỗ đặt chân","Put your foot in the green foot hole."],
+["instructor","n","/ɪnˈstrʌktə/","huấn luyện viên, người hướng dẫn","The instructor showed us what to do."],
+["serious climber","n","/ˌsɪəriəs ˈklaɪmə/","người leo núi chuyên nghiệp, nghiêm túc","There were serious climbers at the centre."]]},
+{g:"Actions",w:[
+["miss","v","/mɪs/","lỡ, bỏ lỡ","I missed the school trip because I was ill."],
+["fall off","phrase","/ˌfɔːl ˈɒf/","ngã khỏi, rơi khỏi","There is little chance of falling off."],
+["warn","v","/wɔːn/","cảnh báo","She warned us it can be painful."],
+["improve","v","/ɪmˈpruːv/","tiến bộ, cải thiện","I improved a lot after a week."],
+["notice","v","/ˈnəʊtɪs/","để ý, nhận thấy","I didn’t notice the pain."],
+["expect","v","/ɪkˈspekt/","mong đợi, nghĩ rằng sẽ","I expected there would be only young people."],
+["imagine","v","/ɪˈmædʒɪn/","tưởng tượng","I imagined it would look very high."],
+["seem","v","/siːm/","có vẻ, dường như","The top didn’t seem that far."]]},
+{g:"Feelings and opinions",w:[
+["look forward to","phrase","/ˌlʊk ˈfɔːwəd tuː/","mong chờ, háo hức","I was looking forward to the trip."],
+["be OK at","phrase","/bi ˌəʊˈkeɪ ət/","khá, làm tạm ổn việc gì","I am OK at climbing."],
+["annoyed","adj","/əˈnɔɪd/","bực mình, khó chịu","I was annoyed with myself."],
+["painful","adj","/ˈpeɪnfl/","đau, gây đau","Climbing can be painful for your arms."],
+["fit","adj","/fɪt/","khỏe mạnh, cân đối","I am fitter than my friends."]]},
+{g:"Useful words and phrases",w:[
+["of all ages","phrase","/əv ɔːl ˈeɪdʒɪz/","ở mọi lứa tuổi","There were people of all ages."],
+["for once","phrase","/fər ˈwʌns/","lần này thì (khác thường)","For once, I wasn’t the youngest."],
+["mainly","adv","/ˈmeɪnli/","chủ yếu, phần lớn","The visitors were mainly young people."],
+["luckily","adv","/ˈlʌkɪli/","may mắn thay","Luckily, the wall had big rocks."],
+["little chance of …","phrase","/ˌlɪtl ˈtʃɑːns əv/","ít có khả năng …","There was little chance of falling."],
+["similar","adj","/ˈsɪmələ/","tương tự","We did something similar on holiday."]]},
+{g:"Words in the questions",w:[
+["recommend","v","/ˌrekəˈmend/","giới thiệu, đề xuất","My friend recommended this centre."],
+["worried","adj","/ˈwʌrid/","lo lắng","I was worried about the test."],
+["disappointed","adj","/ˌdɪsəˈpɔɪntɪd/","thất vọng","He was disappointed to hear it was indoors."],
+["afraid","adj","/əˈfreɪd/","sợ, e rằng","I was afraid I might fall."],
+["helpful","adj","/ˈhelpfl/","hữu ích","The holes were very helpful."]]}
+];
+var SC3=[
+["Woman","Hello, everyone! Today we’re discussing adventure activities, and I’m talking to Simon Benito, who recently went with his mum to an [[indoor climbing centre]]. Simon, what gave your mum the ideas to take you there?"],
+["Simon","Well, last year my school had a trip to the centre, but I [[missed]] it because I was sick. Then recently she went with a friend and tried it herself – and she loved it! {{8}} So after that she wanted to take me, too."],
+["Woman","And what did you think when your mum suggested going to the centre?"],
+["Simon","Well, I knew I was [[OK at]] climbing – we’ve been climbing on holidays – and I thought we’d do something [[similar]] at the centre. I was really [[looking forward to]] it. But then my mum explained that the wall was inside. I wasn’t so interested when I heard that {{9}} – I prefer being outside."],
+["Woman","But did you meet lots of people there?"],
+["Simon","Well, yes – that was great! It was early morning when we arrived and the centre had just opened, so it was quiet, but lots of people came later in the morning – and [[for once]] I wasn’t the youngest! I’d [[expected]] it’d be [[mainly]] young people there, but there were people [[of all ages]] – [[serious climbers]], mums with five-year olds … and teenagers like me! {{10}}"],
+["Woman","So what was the [[climbing wall]] like?"],
+["Simon","Well, [[luckily]] it had [[rocks]] of different sizes to help you climb. So there was [[little chance of]] [[falling off]]. And I’d [[imagined]] it would look high before you started to climb, but actually it didn’t [[seem]] that far to the top. There were lots of really useful [[holes]] all over it, too, to put your feet in {{11}} – green ones for an easy climb, red for more difficult."],
+["Woman","So what was your first climb like? Was it easy?"],
+["Simon","No! The [[instructor]] showed us what to do and I thought I’d soon get to the top, but I was the last to get there, so I was [[annoyed]] with myself. {{12}} The instructor [[warned]] us it can be [[painful]] for your arms, too, but I didn’t [[notice]]. And I did [[improve]]."],
+["Woman","So what did you learn from your visit?"],
+["Simon","Well, it was great to be with other people who all like doing the same thing! And when I was climbing I had to think carefully where to put my feet before I moved – so that’s helped me to think first before I do things. {{13}} It’s shown me that I am [[fitter]] than my friends who spend too much time on their computers."]
+];
+
+var qbox=$("#a3q"),sbox3=$("#a3s"),SK="s8l3-answers-v1",saved=[];
+try{saved=JSON.parse(localStorage.getItem(SK)||"[]")}catch(e){}
+var qcards=[];
+Q3.forEach(function(q,i){
+ var c=el("div","card"),h=el("p","qq");h.append(el("span","qn",q.n)," "+q.q);c.appendChild(h);
+ var opts=[];
+ q.o.forEach(function(t,j){
+  var lb=el("label","opt"),r=el("input");r.type="radio";r.name="a3q"+q.n;r.value=j;
+  if(saved[i]===j)r.checked=true;
+  r.onchange=function(){saved[i]=j;try{localStorage.setItem(SK,JSON.stringify(saved))}catch(e){}};
+  lb.append(r,el("span","",""));lb.lastChild.append(el("b","","ABC".charAt(j)+" "),t);
+  c.appendChild(lb);opts.push([lb,r])});
+ c.appendChild(el("p","why","Giải thích: "+q.w));
+ qbox.appendChild(c);qcards.push({c:c,opts:opts})});
+var bar=el("div","tools"),chk=el("button","pri","Check"),rst=el("button","","Try again"),res=el("b");
+chk.type="button";rst.type="button";res.setAttribute("aria-live","polite");
+chk.onclick=function(){
+ var sc=0;
+ qcards.forEach(function(qc,i){
+  var a=Q3[i].a;qc.c.classList.add("done");
+  qc.opts.forEach(function(o,j){o[0].classList.remove("good","bad");if(j===a)o[0].classList.add("good");else if(o[1].checked)o[0].classList.add("bad")});
+  if(qc.opts[a][1].checked)sc++});
+ res.textContent="Score: "+sc+" / "+Q3.length;
+ sbox3.classList.remove("locked")};
+rst.onclick=function(){
+ saved=[];try{localStorage.removeItem(SK)}catch(e){}
+ qcards.forEach(function(qc){qc.c.classList.remove("done");qc.opts.forEach(function(o){o[1].checked=false;o[0].classList.remove("good","bad")})});
+ res.textContent="";sbox3.classList.add("locked")};
+bar.append(chk,rst,res);qbox.appendChild(bar);
+buildVocab($("#a3v"),V3);
+buildScript(sbox3,SC3,"Numbers show where each answer is in the interview.","Press Check on the Questions tab first. The script opens after you check your answers.");
+
+/* ---- pills (Activity 2 and 3) ---- */
+[].forEach.call(document.querySelectorAll("#a2 .pills button,#a3 .pills button"),function(b){b.onclick=function(){
+ var sec=b.closest("section");
+ [].forEach.call(sec.querySelectorAll(".pills button"),function(o){o.setAttribute("aria-pressed",o===b)});
+ [].forEach.call(sec.querySelectorAll(".pane"),function(p){p.hidden=p.id!==b.getAttribute("data-pane")});
+ if(canSay)speechSynthesis.cancel()}});
 })();
 </script>
 </body>
