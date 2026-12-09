@@ -6,9 +6,9 @@
 <title>Free Time and Activities</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Lexend:wght@400;500&display=swap">
 <style>
-:root{--bg:#f0f5f6;--ink:#17262b;--mut:#52666c;--card:#fff;--line:#d3e0e3;--acc:#0b7285;--on:#fff;--ok:#0b7d68;--hl:#fff1b8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1d;--ink:#e6f1f3;--mut:#93aab0;--card:#18262a;--line:#294047;--acc:#63cbdc;--on:#0e1a1d;--ok:#5fd9bd;--hl:#4a4217;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101a1d;--ink:#e6f1f3;--mut:#93aab0;--card:#18262a;--line:#294047;--acc:#63cbdc;--on:#0e1a1d;--ok:#5fd9bd;--hl:#4a4217;color-scheme:dark}
+:root{--bg:#f0f5f6;--ink:#17262b;--mut:#52666c;--card:#fff;--line:#d3e0e3;--acc:#0b7285;--on:#fff;--ok:#0b7d68;--hl:#fff1b8;--okbg:#dcf5ec;--badbg:#fde6ea;--bad:#b8344a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1d;--ink:#e6f1f3;--mut:#93aab0;--card:#18262a;--line:#294047;--acc:#63cbdc;--on:#0e1a1d;--ok:#5fd9bd;--hl:#4a4217;--okbg:#123a30;--badbg:#401c25;--bad:#ff8fa3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a1d;--ink:#e6f1f3;--mut:#93aab0;--card:#18262a;--line:#294047;--acc:#63cbdc;--on:#0e1a1d;--ok:#5fd9bd;--hl:#4a4217;--okbg:#123a30;--badbg:#401c25;--bad:#ff8fa3;color-scheme:dark}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 Lexend,system-ui,sans-serif}
@@ -78,9 +78,12 @@ label.ck{margin:.3rem 0}
 .opt{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem .7rem;border:1px solid var(--line);border-radius:10px;margin:.4rem 0;background:var(--bg);cursor:pointer}
 .opt input{margin-top:.5rem}
 .opt b{color:var(--acc)}
-.opt.good{border-color:var(--ok);background:var(--card)}
-.opt.bad{border-color:#b8344a;background:var(--card)}
-.why{display:none;margin:.5rem 0 0;font-size:.92rem;color:var(--mut)}
+.opt.good{border:2px solid var(--ok);background:var(--okbg);color:var(--ok);font-weight:500}
+.opt.bad{border:2px solid var(--bad);background:var(--badbg);color:var(--bad);font-weight:500}
+.opt.good b,.opt.bad b{color:inherit}
+.opt.good::after{content:"✓";margin-left:auto;font-weight:800}
+.opt.bad::after{content:"✗";margin-left:auto;font-weight:800}
+.why{display:none;margin:.6rem 0 0;padding:.1rem 0 .1rem .8rem;border-left:3px solid var(--acc);font-size:.93rem;font-style:italic;color:var(--mut)}
 .done .why{display:block}
 .qq{font-weight:500;margin:0 0 .3rem}
 .qn{display:inline-block;min-width:1.6rem;text-align:center;background:var(--acc);color:var(--on);font:600 .72rem Lexend,sans-serif;border-radius:99px;padding:.05rem .45rem;margin:0 .2rem;vertical-align:.1em}
@@ -280,17 +283,17 @@ buildScript($("#a2s"),SC);
 /* ---- Activity 3: Simon and the climbing wall (Part 2, Q8-13) ---- */
 var Q3=[
 {n:8,q:"Simon’s mum decided to take him to the climbing centre because",o:["she had enjoyed going there.","her friend had recommended it.","Simon had been there with his school."],a:0,
- w:"Mẹ đi cùng một người bạn, tự thử và rất thích (she loved it), nên muốn đưa Simon đi. Bạn của mẹ không giới thiệu, và Simon chưa từng đến vì bị ốm, bỏ lỡ chuyến của trường."},
+ w:"she went with a friend and tried it herself – and she loved it! So after that she wanted to take me, too."},
 {n:9,q:"Before he went to the centre, Simon was",o:["worried about going climbing there.","interested in seeing the climbing wall.","disappointed to hear it was all indoors."],a:2,
- w:"Simon mong được leo núi như khi đi nghỉ, nhưng khi nghe tường leo ở trong nhà thì không còn hứng thú (wasn’t so interested – I prefer being outside) → thất vọng."},
+ w:"my mum explained that the wall was inside. I wasn’t so interested when I heard that – I prefer being outside."},
 {n:10,q:"Simon says that at the centre there were",o:["lots of people when it opened.","many different types of people.","no other people his age."],a:1,
- w:"Có người ở mọi lứa tuổi (people of all ages): dân leo chuyên nghiệp, các mẹ dẫn con 5 tuổi, thiếu niên. Lúc mở cửa thì còn vắng, và có cả bạn cùng tuổi."},
+ w:"there were people of all ages – serious climbers, mums with five-year olds … and teenagers like me!"},
 {n:11,q:"What did Simon think about the climbing wall?",o:["He thought it looked very high.","He was afraid he might fall.","He found the foot holes helpful."],a:2,
- w:"Simon nói có nhiều lỗ rất hữu ích để đặt chân (really useful holes … to put your feet in). Cậu thấy tường không cao lắm và ít khả năng bị ngã."},
+ w:"There were lots of really useful holes all over it, too, to put your feet in"},
 {n:12,q:"Why was Simon unhappy with his first climb?",o:["He was slower than everyone else.","He found it hurt his arms.","He didn’t get to the top."],a:0,
- w:"Simon là người lên tới nơi cuối cùng (the last to get there) nên tự thấy bực. Cậu có lên tới đỉnh, và không để ý đến việc đau tay."},
+ w:"I was the last to get there, so I was annoyed with myself."},
 {n:13,q:"What does Simon feel he learnt from climbing at the centre?",o:["how to improve his fitness","to think before he does something","the best way to work with other people"],a:1,
- w:"Cậu phải nghĩ kỹ chỗ đặt chân trước khi di chuyển, nên giờ biết nghĩ trước khi làm (think first before I do things)."}
+ w:"I had to think carefully where to put my feet before I moved – so that’s helped me to think first before I do things."}
 ];
 var V3=[
 {g:"Places and equipment",w:[
@@ -356,7 +359,7 @@ Q3.forEach(function(q,i){
   r.onchange=function(){saved[i]=j;try{localStorage.setItem(SK,JSON.stringify(saved))}catch(e){}};
   lb.append(r,el("span","",""));lb.lastChild.append(el("b","","ABC".charAt(j)+" "),t);
   c.appendChild(lb);opts.push([lb,r])});
- c.appendChild(el("p","why","Giải thích: "+q.w));
+ c.appendChild(el("p","why","Script: “"+q.w+"”"));
  qbox.appendChild(c);qcards.push({c:c,opts:opts})});
 var bar=el("div","tools"),chk=el("button","pri","Check"),rst=el("button","","Try again"),res=el("b");
 chk.type="button";rst.type="button";res.setAttribute("aria-live","polite");
