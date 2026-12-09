@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Time and Activities</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Lexend:wght@400;500&display=swap">
+<style>
+:root{--bg:#f0f5f6;--ink:#17262b;--mut:#52666c;--card:#fff;--line:#d3e0e3;--acc:#0b7285;--on:#fff;--ok:#0b7d68;--hl:#fff1b8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1d;--ink:#e6f1f3;--mut:#93aab0;--card:#18262a;--line:#294047;--acc:#63cbdc;--on:#0e1a1d;--ok:#5fd9bd;--hl:#4a4217;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a1d;--ink:#e6f1f3;--mut:#93aab0;--card:#18262a;--line:#294047;--acc:#63cbdc;--on:#0e1a1d;--ok:#5fd9bd;--hl:#4a4217;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 Lexend,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Lexend,system-ui,sans-serif;line-height:1.15;margin:0 0 .6rem}
+h1{font-size:clamp(2rem,7vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.6rem;font-weight:800;margin-top:2rem}
+h3{font-size:1.05rem;font-weight:600;margin:1.4rem 0 .5rem;color:var(--acc)}
+p{margin:.5rem 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{display:flex;gap:.25rem;max-width:780px;margin:0 auto;padding:.5rem 1rem;overflow-x:auto}
+nav a{color:var(--mut);text-decoration:none;padding:.4rem .9rem;border-radius:99px;font-weight:500;white-space:nowrap}
+nav a.back{border:1px solid var(--line);margin-right:.5rem}
+nav a.on{background:var(--acc);color:var(--on)}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:780px;margin:0 auto;padding:1.5rem 1rem 4rem}
+section[hidden]{display:none}
+.card,.qc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:1rem 0}
+.card{padding:1rem 1.2rem}
+.qc summary{cursor:pointer;padding:1rem 1.2rem;display:flex;gap:.8rem;justify-content:space-between;align-items:flex-start;font-size:1.1rem}
+.qc summary b{font-family:"Bricolage Grotesque",Lexend,sans-serif;font-weight:600;font-size:1.2rem;line-height:1.25}
+.qb{padding:0 1.2rem 1.2rem}
+.tag{font-size:.72rem;border:1px solid var(--line);border-radius:99px;padding:.1rem .6rem;color:var(--mut);white-space:nowrap}
+.mp{font-size:1.05rem;line-height:2.1}
+.mp span{margin-right:.3rem}
+.mp span::before{content:attr(data-l);font:600 .68rem Lexend,sans-serif;background:var(--acc);color:var(--on);border-radius:4px;padding:.1rem .35rem;margin-right:.3rem;vertical-align:.15em}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut)}
+.tg{font:600 .65rem Lexend,sans-serif;border:1px solid var(--line);border-radius:99px;padding:.05rem .45rem;color:var(--mut)}
+.tg.idiom{background:var(--hl);color:var(--ink)}
+.bad{color:#b8344a}.good{color:var(--ok)}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 .15rem}
+button{font:500 .95rem Lexend,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.45rem .8rem;cursor:pointer}
+button.pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
+input[type=text],select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.3rem .5rem}
+input[type=text]{width:100%;margin-top:.25rem}
+textarea{display:block;width:100%;min-height:6.5rem;margin:.3rem 0 .8rem;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;resize:vertical}
+label{display:block;margin:.6rem 0}
+label.ck{margin:.3rem 0}
+.lead{color:var(--mut);font-size:1.1rem;max-width:34rem}
+.note{font-size:.9rem;color:var(--mut)}
+.big{font-family:"Bricolage Grotesque",Lexend,sans-serif;font-size:1.6rem;font-weight:600;line-height:1.25;margin:.4rem 0 1rem}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.pills button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+
+/* activity 2 */
+.vg{margin:1.4rem 0 .4rem}
+.vl{display:grid;gap:.55rem}
+@media (min-width:700px){.vl{grid-template-columns:1fr 1fr}}
+.vi{border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;background:var(--card);cursor:default}
+.vi .r1{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.vi b{font-size:1.02rem;color:var(--acc)}
+.vi .ipa{color:var(--mut);font-size:.9rem}
+.vi .vm{display:block;margin-top:.15rem}
+.vi .vx{display:block;font-size:.9rem;font-style:italic;color:var(--mut)}
+.sp{margin-left:auto;padding:.15rem .5rem;font-size:.9rem;line-height:1.2}
+.hm .vi:not(.rv) .vm,.hm .vi:not(.rv) .vx{visibility:hidden}
+.hm .vi{cursor:pointer}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.8rem 0}
+.sl{display:grid;grid-template-columns:5.2rem 1fr auto;gap:.3rem .7rem;padding:.7rem 0;border-bottom:1px solid var(--line);align-items:start;line-height:1.75}
+.sl .who{font-weight:600;color:var(--acc)}
+@media (max-width:640px){.sl{grid-template-columns:1fr auto}.sl .who{grid-column:1/-1;margin-bottom:-.3rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.ms{margin:.6rem 0 0;padding:0;list-style:none;display:grid;gap:.55rem}
+.ms li{border:1px solid var(--line);border-radius:12px;padding:.55rem .8rem;background:var(--bg)}
+.ms b{display:block;color:var(--acc);font-size:.95rem}
+.ms .use{display:block;font-size:.85rem;color:var(--mut)}
+.ms .ex{display:block;font-size:.9rem;font-style:italic;margin-top:.15rem}
+.mh{margin:.9rem 0 .1rem;font-size:.9rem;font-weight:600}
+.mh span{color:var(--acc)}
+.mh:first-of-type{margin-top:.2rem}
+.mp{margin:0}
+@media (min-width:700px){.ms{grid-template-columns:1fr 1fr}}
+/* phone: show table rows as cards so nothing is cut off */
+@media (max-width:640px){
+ .qb .wrap{overflow:visible}
+ .qb table{display:block;border:0;width:100%;min-width:0}
+ .qb .wrap tr.hr{display:none!important}
+ .qb tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}
+ .qb td{display:block;border:0;padding:0}
+ .qb .vt tr{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center}
+ .qb .vt td:nth-child(3),.qb .vt td:nth-child(4){grid-column:1/-1}
+ .qb .vt td:nth-child(3){color:var(--mut)}
+ .qb .vt td:nth-child(4){font-style:italic}
+ .qb .st td:first-child{font-weight:600}
+ .qb .st td:last-child{color:var(--mut);font-style:italic}
+}
+</style>
+</head>
+<body>
+<header><nav aria-label="Sections"><a href="../" class="back">← All sessions</a><a href="#a1" data-t="a1">Activity 1</a><a href="#a2" data-t="a2">Activity 2</a></nav></header>
+<main>
+<section id="a1">
+<h1>Free time and activities</h1>
+<p class="lead">IELTS Speaking Part 1. For each question: read the model, learn the language, then plan what you will say.</p>
+<div class="card"><p><b>Choose a structure.</b> You do not always need “Answer, Reason, Example”. For short Part 1 answers, pick the structure that fits the question. Each question below shows two ways to answer.</p>
+<ul class="ms">
+<li><b>Answer → Reason → Example</b><span class="use">Opinions and “why” questions</span><span class="ex">I like … because … For example, …</span></li>
+<li><b>Answer → Detail → Feeling</b><span class="use">Habits and routines (what, when, where, who)</span><span class="ex">I usually … with … I really enjoy it because …</span></li>
+<li><b>Answer → Contrast</b><span class="use">Two sides, or “it depends”</span><span class="ex">I mostly …, but at the weekend I prefer …</span></li>
+<li><b>Answer → Past story → Result</b><span class="use">Experiences and memories</span><span class="ex">Last summer, I … It was … and I felt …</span></li>
+<li><b>Statement → Example → Reason</b><span class="use">General questions about your country</span><span class="ex">Many people … For example, … It is popular because …</span></li></ul>
+<p class="note" style="margin-top:.7rem">Keep it short: 2 or 3 sentences, about 20 to 25 seconds. Do not memorise the models. Then study: <b>vocabulary</b> (words, collocations, phrases, idioms), <b>sentence structures</b>, and <b>plan your ideas</b>.</p>
+<button id="oa">Open all</button> <button id="ca">Close all</button></div>
+<div id="list"></div>
+</section>
+<section id="a2" hidden>
+<h1>Listening: adventure holiday</h1>
+<p class="lead">Deon and Mark plan a week’s adventure holiday. Study the vocabulary, then read the script.</p>
+<div class="pills" role="group" aria-label="Activity 2 parts"><button data-p="v" aria-pressed="true">Vocab</button><button data-p="s" aria-pressed="false">Script</button></div>
+<div id="a2v"></div>
+<div id="a2s" hidden></div>
+</section>
+</main>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var T=["a1","a2"];
+function show(){var h=location.hash.slice(1);if(T.indexOf(h)<0)h=T[0];T.forEach(function(t){$("#"+t).hidden=t!==h;$('[data-t="'+t+'"]').classList.toggle("on",t===h)});scrollTo(0,0)}
+addEventListener("hashchange",show);show();
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+function tb(heads,rows,cls){var w=el("div","wrap"+(cls?" "+cls:"")),t=el("table"),h=el("tr","hr");heads.forEach(function(x){h.appendChild(el("th","",x))});t.appendChild(h);rows.forEach(function(r){var tr=el("tr");r.forEach(function(c){var td=el("td");if(c&&c.nodeType)td.appendChild(c);else td.textContent=c;tr.appendChild(td)});t.appendChild(tr)});w.appendChild(t);return w}
+function timer(btn,out,sec){var id=null;btn.onclick=function(){clearInterval(id);var n=sec;out.textContent=n+" s";id=setInterval(function(){n--;if(n<=0){clearInterval(id);out.textContent="Time is up."}else out.textContent=n+" s"},1000)}}
+
+var D=[
+{t:"Free time",q:"What activities do you do in your free time?",
+m:[{n:"Answer → Detail → Feeling",p:[["Answer","In my free time, I usually watch films and go for walks."],["Detail","I often walk in the park near my house with my best friend, and at the weekend we sometimes watch a film together."],["Feeling","I really enjoy it because it helps me relax after a long day."]]},{n:"Answer → Contrast → Reason",p:[["Answer","On weekdays, I mostly play games and listen to music at home."],["Contrast","But at the weekend, I prefer going out and hanging out with my friends."],["Reason","That is because I stay inside all week, so I need some fresh air."]]}],
+v:[["in my free time","phrase","vào thời gian rảnh","In my free time, I listen to music."],["hang out with friends","collocation","đi chơi với bạn bè","I hang out with my friends at weekends."],["go for a walk","collocation","đi dạo","I go for a walk in the park every evening."],["keep fit","collocation","giữ gìn sức khỏe, giữ dáng","I play badminton to keep fit."],["be into","idiom","rất mê, rất thích","I am really into cooking."],["kill time","idiom","giết thời gian","I play games on my phone to kill time."]],
+s:[["In my free time, I usually + V","In my free time, I usually watch films."],["I like + V-ing + because it helps me + V","I like going for walks because it helps me relax."],["For example, on + day, we often + V","For example, on Sundays, we often play football."]]},
+{t:"Holidays",q:"What activities do you like to do on holidays?",
+m:[{n:"Answer → Detail → Feeling",p:[["Answer","On holidays, I like to travel and see new places."],["Detail","Usually I go to the beach with my family. We swim, eat fresh seafood and take a lot of photos."],["Feeling","It makes me feel happy, and I can forget about my homework for a few days."]]},{n:"Answer → Past story → Result",p:[["Answer","I love going on trips with my family."],["Past","Last summer, we went to Da Nang. We went sightseeing in the day and hit the beach in the evening."],["Result","It was great, and it helped me recharge my batteries."]]}],
+v:[["go on a trip","collocation","đi chơi xa, đi du lịch","We went on a trip to Da Lat last year."],["go sightseeing","collocation","đi tham quan","We went sightseeing in Hue."],["try local food","collocation","thử món ăn địa phương","I love trying local food when I travel."],["spend quality time with","collocation","dành thời gian bên ai thật trọn vẹn","I spend quality time with my family on holidays."],["hit the beach","idiom","ra biển chơi","In summer, we hit the beach every day."],["recharge my batteries","idiom","nạp lại năng lượng","A holiday helps me recharge my batteries."]],
+s:[["On holidays, I like to + V","On holidays, I like to visit my grandparents."],["…, where we + V (past)","We went to Da Nang, where we swam in the sea."],["It is + adjective + because I can + V","It is exciting because I can see new places."]]},
+{t:"Popular activities",q:"What activities are popular in your country?",
+m:[{n:"Statement → Example → Reason",p:[["Statement","In Vietnam, many people enjoy playing football and going to cafés with friends."],["Example","In the evening, you can see lots of people playing badminton in the park or drinking coffee on the street."],["Reason","These activities are popular because they are cheap and easy to do."]]},{n:"Answer → Contrast → Reason",p:[["Answer","It depends on the age group."],["Contrast","Young people like going to cafés and singing karaoke, but older people prefer walking in the park or doing exercise in the morning."],["Reason","I think everyone wants to relax and meet other people."]]}],
+v:[["be popular with","collocation","được ưa chuộng bởi","Karaoke is popular with young people."],["meet up with friends","collocation","gặp gỡ bạn bè","People meet up with friends in cafés."],["team sport","collocation","môn thể thao đồng đội","Football is a popular team sport."],["affordable","word","giá phải chăng","Badminton is affordable because you only need a racket."],["be all the rage","idiom","đang rất thịnh hành","Pickleball is all the rage in my city."],["not my cup of tea","idiom","không phải sở thích của tôi","Karaoke is not my cup of tea."]],
+s:[["In + country, many people enjoy + V-ing","In Vietnam, many people enjoy playing badminton."],["X is popular with + people because it is + adjective","Karaoke is popular with young people because it is fun."],["Some people like + X, but others prefer + Y","Some people like football, but others prefer badminton."]]}
+];
+
+var root=$("#list");
+D.forEach(function(d,n){
+ var det=el("details","qc"),sm=el("summary"),bd=el("div","qb");
+ if(n===0)det.open=true;
+ sm.append(el("b","",(n+1)+". "+d.q),el("span","tag",d.t));
+ bd.appendChild(el("h3","","1. Two ways to answer"));
+ d.m.forEach(function(md,k){var h=el("p","mh");h.append("Model "+(k+1)+": ",el("span","",md.n));bd.appendChild(h);
+  var mp=el("p","mp");md.p.forEach(function(x){var sp=el("span","",x[1]);sp.setAttribute("data-l",x[0]);mp.appendChild(sp)});bd.appendChild(mp)});
+ bd.appendChild(el("p","note","Choose one structure. About 40 words, 20 to 25 seconds."));
+ bd.appendChild(el("h3","","2. Vocabulary: words, collocations, phrases, idioms"));
+ bd.appendChild(tb(["Type","Expression","Meaning","Example"],d.v.map(function(v){var tg=el("span","tg"+(v[1]==="idiom"?" idiom":""),v[1]);var b=el("b","",v[0]);return[tg,b,v[2],v[3]]}),"vt"));
+ bd.appendChild(el("h3","","3. Sentence structures"));
+ bd.appendChild(tb(["Structure","Example"],d.s,"st"));
+ bd.appendChild(el("h3","","4. Plan your ideas"));
+ var ta=el("textarea");ta.rows=4;ta.setAttribute("aria-label","Plan your ideas");var k="s8a1p_"+n;try{var v=localStorage.getItem(k);if(v)ta.value=v}catch(e){}ta.addEventListener("input",function(){try{localStorage.setItem(k,ta.value)}catch(e){}});bd.appendChild(ta);
+ var b=el("button","pri","Start 30s"),o=el("b");o.style.marginLeft=".6rem";timer(b,o,30);
+ bd.append(b,o);det.append(sm,bd);root.appendChild(det)});
+$("#oa").onclick=function(){[].forEach.call(document.querySelectorAll(".qc"),function(x){x.open=true})};
+$("#ca").onclick=function(){[].forEach.call(document.querySelectorAll(".qc"),function(x){x.open=false})};
+
+/* ---- Activity 2: vocab + script ---- */
+var V2=[
+{g:"Holiday and booking",w:[
+["adventure holiday","n","/ədˈventʃə ˈhɒlədeɪ/","kỳ nghỉ mạo hiểm, kỳ nghỉ phiêu lưu","We are going on an adventure holiday in August."],
+["be interested in","phrase","/bi ˈɪntrəstɪd ɪn/","quan tâm, hứng thú với","Are you still interested in coming?"],
+["book","v","/bʊk/","đặt trước (chỗ, vé, tour)","We need to book soon."],
+["company","n","/ˈkʌmpəni/","công ty","It is a company that organises trips."],
+["special offer","n","/ˌspeʃl ˈɒfə/","ưu đãi đặc biệt","There is a special offer on at the moment."],
+["expensive","adj","/ɪkˈspensɪv/","đắt","Is the holiday expensive?"],
+["so so","phrase","/ˌsəʊ ˈsəʊ/","tạm được, bình thường","“Is it cheap?” “So so.”"],
+["not bad","phrase","/nɒt ˈbæd/","cũng khá ổn, không tệ","Five hundred pounds? That is not bad!"],
+["include","v","/ɪnˈkluːd/","bao gồm","The price includes transport and accommodation."]]},
+{g:"What the price covers",w:[
+["transport","n","/ˈtrænspɔːt/","phương tiện đi lại, vận chuyển","Transport is included in the price."],
+["accommodation","n","/əˌkɒməˈdeɪʃn/","chỗ ở","The accommodation is a small hotel."],
+["guide","n","/ɡaɪd/","hướng dẫn viên","Our guide knows the mountains well."],
+["meals and drinks","phrase","/miːlz ənd drɪŋks/","bữa ăn và đồ uống","We only pay for meals and drinks."]]},
+{g:"Adventure activities",w:[
+["cycling","n","/ˈsaɪklɪŋ/","đạp xe","He went on a cycling holiday last year."],
+["water sports","n","/ˈwɔːtə spɔːts/","các môn thể thao dưới nước","There are lots of water sports by the sea."],
+["sailing","n","/ˈseɪlɪŋ/","đi thuyền buồm","The sailing holidays are eight hundred pounds."],
+["hiking","n","/ˈhaɪkɪŋ/","đi bộ đường dài, leo núi nhẹ","We can do hiking in the forest."],
+["climbing","n","/ˈklaɪmɪŋ/","leo núi (leo vách đá)","I would love to try climbing."],
+["white water rafting","n","/ˌwaɪt ˈwɔːtə ˈrɑːftɪŋ/","chèo bè vượt thác","White water rafting is exciting but a bit scary."],
+["cook outdoors","phrase","/kʊk ˌaʊtˈdɔːz/","nấu ăn ngoài trời","You learn how to cook outdoors."]]},
+{g:"Useful phrases for making plans",w:[
+["Are you still interested in …?","phrase","/ɑː juː stɪl ˈɪntrəstɪd ɪn/","Bạn còn muốn … không?","Are you still interested in joining me?"],
+["Can we go in …?","phrase","/kæn wi ɡəʊ ɪn/","Mình đi vào … được không?","Can we go in August?"],
+["I guess we need to …","phrase","/aɪ ɡes wi niːd tuː/","Mình nghĩ là chúng ta cần …","I guess we need to book soon."],
+["What do you think?","phrase","/wɒt də juː θɪŋk/","Bạn thấy sao?","I like the mountains. What do you think?"],
+["Shall I …?","phrase","/ʃæl aɪ/","Để mình … nhé? (đề nghị)","Shall I come to your place at seven?"],
+["Can you come at …?","phrase","/kæn juː kʌm æt/","Bạn đến lúc … được không?","Can you come at eight?"],
+["Let’s book tonight!","phrase","/lets ˈbʊk təˈnaɪt/","Tối nay mình đặt luôn nhé!","That sounds great. Let’s book tonight!"]]}
+];
+var SC=[
+["Deon","Hey, Mark! Are you still [[interested in]] coming on a week’s [[adventure holiday]] with me this summer?"],
+["Mark","Of course, but can we go in August? I can’t do June or July because of college."],
+["Deon","Yeah, sure! I guess we need to [[book]] soon. There’s a [[company]] called World Trek that my friend told me about. He went on one of their [[cycling]] holidays last year and loved it. There’s lots of information on their website."],
+["Mark","Really?"],
+["Deon","Yes – they do different kinds of adventure holidays. There’s one by the sea with lots of [[water sports]], and another in the forest where you can do [[hiking]] and cooking, and you learn how to [[cook outdoors]]. The one I like best is in the mountains. We can do things like [[climbing]] and [[white water rafting]]. What do you think?"],
+["Mark","That sounds amazing! Is it [[expensive]]?"],
+["Deon","[[So so]] – there’s a [[special offer]] on at the moment. Normally the price is six hundred and fifty pounds, but if you book before Friday, it’s five hundred pounds. The [[sailing]] holidays are eight hundred pounds, so it’s [[not bad]]!"],
+["Mark","What does that [[include]]?"],
+["Deon","[[Transport]], [[accommodation]] and our [[guide]]. We only have to pay for meals and drinks."],
+["Mark","That’s really good, isn’t it? Let’s book tonight! [[Shall I]] come to your place this evening around seven?"],
+["Deon","Can you come at eight? I’ve got a tennis lesson until seven thirty."],
+["Mark","Yes, sure. See you then."]
+];
+var canSay=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
+function say(t){if(!canSay)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(vs[i].lang.replace("_","-")==="en-GB"){u.voice=vs[i];break}}speechSynthesis.speak(u)}catch(e){}}
+function spk(text){var b=el("button","sp","🔊");b.type="button";b.setAttribute("aria-label","Listen: "+text);b.onclick=function(ev){ev.stopPropagation();say(text)};return b}
+
+var vbox=$("#a2v");
+var tools=el("div","tools"),hb=el("button","","Hide meanings");hb.type="button";hb.setAttribute("aria-pressed","false");
+hb.onclick=function(){var on=vbox.classList.toggle("hm");hb.setAttribute("aria-pressed",on);hb.textContent=on?"Show meanings":"Hide meanings";[].forEach.call(vbox.querySelectorAll(".vi"),function(x){x.classList.remove("rv")})};
+tools.appendChild(hb);tools.appendChild(el("span","note","Hide the meanings to test yourself. Tap a card to see it."));
+vbox.appendChild(tools);
+V2.forEach(function(g){
+ vbox.appendChild(el("h3","vg",g.g));
+ var l=el("div","vl");
+ g.w.forEach(function(w){
+  var it=el("div","vi"),r=el("div","r1");
+  r.append(el("b","",w[0]),el("span","tg"+(w[1]==="phrase"?" idiom":""),w[1]),el("span","ipa",w[2]));
+  if(canSay)r.appendChild(spk(w[0]));
+  it.append(r,el("span","vm",w[3]),el("span","vx",w[4]));
+  it.onclick=function(){if(vbox.classList.contains("hm"))it.classList.toggle("rv")};
+  l.appendChild(it)});
+ vbox.appendChild(l)});
+
+var sbox=$("#a2s");
+sbox.appendChild(el("p","note","Words with a yellow highlight are in the vocabulary list. Press 🔊 to listen to a line (British English voice)."));
+SC.forEach(function(x){
+ var row=el("div","sl"),tx=el("div"),plain="";
+ x[1].split(/\[\[|\]\]/).forEach(function(part,i){plain+=part;if(i%2)tx.appendChild(el("mark","",part));else tx.appendChild(document.createTextNode(part))});
+ row.append(el("div","who",x[0]),tx);
+ if(canSay)row.appendChild(spk(plain));
+ sbox.appendChild(row)});
+
+[].forEach.call(document.querySelectorAll("#a2 .pills button"),function(b){b.onclick=function(){
+ var v=b.getAttribute("data-p")==="v";
+ [].forEach.call(document.querySelectorAll("#a2 .pills button"),function(o){o.setAttribute("aria-pressed",o===b)});
+ vbox.hidden=!v;sbox.hidden=v;if(canSay)speechSynthesis.cancel()}});
+})();
+</script>
+</body>
+</html>
