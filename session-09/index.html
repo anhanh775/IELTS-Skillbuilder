@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snowboarding Star</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Lexend:wght@400;500&display=swap">
+<style>
+:root{--bg:#f1f3f9;--ink:#1d2236;--mut:#586079;--card:#fff;--line:#d8dcee;--ln2:#a9b0cc;--acc:#c2410c;--on:#fff;--ok:#0b7d68;--okbg:#e4f6f0;--bad:#b8344a;--badbg:#fdeaee;--yl:#ffedd5;--hl:#ffe9b0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12141f;--ink:#e8eaf6;--mut:#9aa1bd;--card:#1b1e2e;--line:#2d3150;--ln2:#5b6390;--acc:#fb923c;--on:#12141f;--ok:#5fd9bd;--okbg:#14352e;--bad:#ff8a9b;--badbg:#3b1b23;--yl:#3a2616;--hl:#4a3a17;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 Lexend,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,select{font-family:inherit;touch-action:manipulation}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:1180px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+.hd{flex:none;display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px;border-bottom:1px solid var(--line)}
+.bk{flex:none;color:var(--mut);text-decoration:none;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-weight:500;font-size:.78rem;white-space:nowrap}
+.tt{margin:0;font:800 .95rem "Bricolage Grotesque",Lexend,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.pg{margin-left:auto;font-size:.78rem;color:var(--mut);white-space:nowrap}
+.ly{flex:1;min-height:0;display:flex;flex-direction:column}
+.pane{overflow:auto;-webkit-overflow-scrolling:touch}
+.pr{flex:0 0 40%;padding:10px 12px;border-bottom:2px solid var(--line)}
+.pa{flex:1;padding:10px 12px 16px}
+.tx h2{margin:0 0 6px;font:800 1.05rem "Bricolage Grotesque",Lexend,sans-serif;letter-spacing:.02em}
+.tx p{margin:0 0 .6rem;font-size:.84rem;line-height:1.65}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+mark::after{content:attr(data-q);font-size:9px;font-weight:600;background:var(--acc);color:var(--on);border-radius:3px;padding:0 3px;margin-left:2px;vertical-align:super}
+.act{margin:0 0 10px;font-size:.78rem;color:var(--mut)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.ex h3{margin:0 0 2px;font:600 1rem "Bricolage Grotesque",Lexend,sans-serif}
+.ex .ins{margin:0 0 8px;font-size:.8rem;color:var(--mut)}
+.sc{display:inline-block;margin-left:6px;font:500 .75rem Lexend,sans-serif;color:var(--on);background:var(--acc);border-radius:99px;padding:0 9px;vertical-align:2px}
+.sc[hidden]{display:none}
+.it{padding:9px 0;border-top:1px solid var(--line)}
+.it.first{border-top:0}
+.it .q{display:flex;gap:8px;font-size:.88rem;line-height:1.4}
+.it .n{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;background:var(--yl);color:var(--acc);display:grid;place-items:center;font-size:.72rem;font-weight:600;margin-top:1px}
+.it select{display:block;width:100%;margin-top:6px;min-height:44px;font-size:.88rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:6px 8px}
+.it.ok{background:var(--okbg);border-radius:10px;padding-left:6px;padding-right:6px}
+.it.bad{background:var(--badbg);border-radius:10px;padding-left:6px;padding-right:6px}
+.it.ok select{border-color:var(--ok)}.it.bad select{border-color:var(--bad)}
+.ev{margin:6px 0 0 calc(1.5rem + 8px);font-size:.76rem;font-weight:500}
+.ev:empty{display:none}
+.it.ok .ev{color:var(--ok)}.it.bad .ev{color:var(--bad)}
+.opts{display:flex;gap:6px;margin-top:7px}
+.pill{position:relative;flex:1 1 0;min-width:0}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}
+.pill span{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;padding:4px;border:1.5px solid var(--line);border-radius:10px;font-size:.82rem;cursor:pointer;background:var(--card);line-height:1.15}
+.pill input:checked+span{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.pill input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.box{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.box span{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:.82rem;background:var(--bg)}
+.sm{font-size:.9rem;line-height:2.5;margin:0}
+.sm select{display:inline-block;width:auto;max-width:9.5rem;min-height:36px;margin:0 2px;font-size:.84rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:2px 4px;vertical-align:middle}
+.sm select.ok{border-color:var(--ok);background:var(--okbg)}.sm select.bad{border-color:var(--bad);background:var(--badbg)}
+.gv{margin:8px 0 0;font-size:.78rem;font-weight:500;color:var(--bad)}
+.gv:empty{display:none}
+.ab{flex:none;display:flex;align-items:center;gap:8px;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+.stt{flex:1;min-width:0;font-size:.78rem;font-weight:500;line-height:1.3}
+.stt.g{color:var(--ok)}.stt.b{color:var(--bad)}
+.ab button{min-height:44px;font-size:.88rem;font-weight:500;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.ab button.pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
+@media (min-width:760px){
+ .app{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+ .hd{padding-left:20px;padding-right:20px}
+ .tt{font-size:1.2rem}.bk{font-size:.85rem}.pg{font-size:.88rem}
+ .ly{flex-direction:row}
+ .pr{flex:1;padding:18px 22px;border-bottom:0;border-right:1px solid var(--line)}
+ .pa{flex:1.15;padding:16px 22px 20px}
+ .tx h2{font-size:1.3rem}.tx p{font-size:1rem;line-height:1.75}
+ .ex{padding:16px}.it .q{font-size:.95rem}.sm{font-size:1rem}
+ .stt{font-size:.9rem}
+}
+.app[hidden]{display:none}
+.tabs{display:flex;gap:6px}
+.tabs a{color:var(--mut);text-decoration:none;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-weight:500;font-size:.78rem;white-space:nowrap}
+.tabs a.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.ex-ex{margin:0 0 8px;padding:8px 10px;border:1px dashed var(--ln2);border-radius:10px;font-size:.85rem}
+.ex-ex b{color:var(--acc)}
+.hint{margin:2px 0 0 calc(1.5rem + 8px);font-size:.74rem;color:var(--mut)}
+.it input[type=text]{display:block;width:100%;margin:6px 0 0;min-height:44px;font:400 1rem Lexend,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px}
+.it.ok input[type=text]{border-color:var(--ok)}.it.bad input[type=text]{border-color:var(--bad)}
+.pill span b{font-weight:600;margin-right:5px}
+
+.cue{background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:4px 14px;margin:0 0 12px}
+.cue ul{margin:0 0 8px;padding-left:1.2rem;font-size:.9rem;line-height:1.7}
+.nt{display:block;width:100%;min-height:62px;margin:4px 0 10px;font:400 .9rem/1.5 Lexend,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px;resize:vertical}
+.lb{display:block;font-size:.8rem;font-weight:500}
+.vl{list-style:none;margin:0 0 8px;padding:0}
+.vl li{padding:5px 0;border-top:1px solid var(--line);font-size:.86rem;line-height:1.45}
+.vl li:first-child{border-top:0}
+.vl b{color:var(--acc)}.vl i,.eg i{color:var(--mut);font-style:normal}
+.ex h4{margin:10px 0 4px;font:600 .9rem "Bricolage Grotesque",Lexend,sans-serif}
+.k{background:var(--hl);border-radius:3px;padding:0 2px}
+.sp summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.sp p,.eg{font-size:.88rem;line-height:1.75;margin:.5rem 0}
+.tg{display:inline-block;font:600 .68rem Lexend,sans-serif;color:var(--on);background:var(--acc);border-radius:99px;padding:1px 8px;margin-right:6px}
+.fr{margin:0 0 6px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--bg);font-size:.86rem;line-height:1.5}
+.wc{font-weight:600}
+
+@media (max-width:560px){.lx{display:none}.tabs a{padding:4px 13px}}
+.tabs{flex:none}
+.sub{position:sticky;top:0;z-index:3;display:flex;gap:6px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.sub button{flex:1;min-height:44px;font:500 .88rem Lexend,sans-serif;color:var(--mut);background:var(--card);border:1.5px solid var(--line);border-radius:11px;cursor:pointer}
+.sub button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.one{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.col{max-width:760px;margin:0 auto;padding:12px 14px 24px}
+.col .sec[hidden]{display:none}
+.sec .tx2 p{font-size:1.02rem;line-height:1.8;margin:0 0 .8rem}
+.nx{display:block;width:100%;min-height:48px;margin:14px 0 0;font:500 .95rem Lexend,sans-serif;color:var(--on);background:var(--acc);border:0;border-radius:12px;cursor:pointer}
+.sec .nt{font-size:16px}
+.sec details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 8px;padding:0 12px}
+.sec details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
+.sec .vl li{font-size:.95rem;padding:7px 0}
+.sec .fr,.sec .eg{font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="app" id="app1">
+<header class="hd"><a class="bk" href="../">← All sessions</a><nav class="tabs" aria-label="Activities"><a href="#a1" data-t="a1"><span class="lx">Activity </span>1</a><a href="#a2" data-t="a2"><span class="lx">Activity </span>2</a><a href="#a3" data-t="a3"><span class="lx">Activity </span>3</a><a href="#a4" data-t="a4"><span class="lx">Activity </span>4</a></nav></header>
+<main class="ly">
+<section class="pane tx pr" id="pr" aria-label="Reading text" tabindex="0"><h2>SNOWBOARDING STAR</h2><div id="tx"><p>Aimee Fuller was born in England but now lives in the USA. She moved to the <span class="k">east coast</span> of the United States at the age of 12 because she knew she wanted to be a <span class="k">professional</span> snowboarder. It wasn’t possible to train properly in her <span class="k">hometown</span> because it <span class="k">hardly ever</span> <span class="k">snowed</span>. There was a <span class="k">dry ski slope</span> in her town, where she learnt how to ski and snowboard, but there weren’t any mountains with snow to <span class="k">practise</span> the sport.</p><p>Aimee quickly found <span class="k">sponsors</span> and a <span class="k">coach</span> when she arrived in the USA, and she is now a <span class="k">successful</span> and <span class="k">well-known</span> snowboarding star. She has done really well in many <span class="k">national</span> <span class="k">competitions</span> and her <span class="k">dream</span> is to win an <span class="k">Olympic gold medal</span> one day.</p><p>Aimee spends most of her time practising on the snow, and <span class="k">trains</span> in the gym four to five times a week. She also goes cycling and running. Aimee says it is very important to <span class="k">keep fit</span> because that helps her stay safe when she is doing snowboarding <span class="k">tricks</span> and <span class="k">jumps</span>. Her <span class="k">advice</span> to people who want to learn how to do jumps, is to <span class="k">start small</span> and only do bigger jumps when they <span class="k">feel ready</span>.</p></div></section>
+<section class="pane pa" id="pa" aria-label="Vocabulary"><p class="act"><b>Activity 1.</b> Vocabulary help. Read the text. Highlighted words are explained below.</p>
+<div class="ex"><ul class="vl"><li><b>hometown</b> – the town or city where you grew up <i>quê hương</i></li><li><b>east coast</b> – the eastern side of a country, next to the sea <i>bờ biển phía đông</i></li><li><b>professional</b> – doing something as a job, not just for fun <i>chuyên nghiệp</i></li><li><b>hardly ever</b> – almost never <i>hầu như không bao giờ</i></li><li><b>dry ski slope</b> – an artificial slope for skiing without real snow <i>dốc trượt tuyết nhân tạo</i></li><li><b>it snowed</b> – snow fell from the sky <i>tuyết rơi</i></li><li><b>practise</b> – do something many times to get better <i>luyện tập</i></li><li><b>sponsor</b> – a company that gives money to support a person <i>nhà tài trợ</i></li><li><b>coach</b> – a person who trains someone in a sport <i>huấn luyện viên</i></li><li><b>successful, well-known</b> – doing very well; known by many people <i>thành công, nổi tiếng</i></li><li><b>national</b> – of a whole country <i>cấp quốc gia</i></li><li><b>competition</b> – an event where people try to win <i>cuộc thi</i></li><li><b>Olympic gold medal</b> – the prize for first place at the Olympics <i>huy chương vàng Olympic</i></li><li><b>dream</b> – something you really hope to do one day <i>ước mơ</i></li><li><b>train</b> – prepare for a sport by exercising <i>tập luyện</i></li><li><b>keep fit</b> – stay healthy and strong by exercising <i>giữ sức khỏe</i></li><li><b>trick</b> – a clever or difficult move <i>động tác khó</i></li><li><b>jump</b> – a move where you leave the ground <i>cú nhảy</i></li><li><b>advice</b> – words that help you decide what to do <i>lời khuyên</i></li><li><b>start small</b> – begin with easy things <i>bắt đầu từ cái nhỏ</i></li><li><b>feel ready</b> – think you are able to do something <i>cảm thấy sẵn sàng</i></li></ul></div></section></main></div>
+<div class="app" id="app2" hidden>
+<header class="hd"><a class="bk" href="../">← All sessions</a><nav class="tabs" aria-label="Activities"><a href="#a1" data-t="a1"><span class="lx">Activity </span>1</a><a href="#a2" data-t="a2"><span class="lx">Activity </span>2</a><a href="#a3" data-t="a3"><span class="lx">Activity </span>3</a><a href="#a4" data-t="a4"><span class="lx">Activity </span>4</a></nav><span class="pg" id="pt2">0 / 12</span></header>
+<main class="ly">
+<section class="pane tx pr" id="pr2" aria-label="Reading text" tabindex="0"><h2>CLIMBING CHAMPION</h2><div id="tx2"></div></section>
+<section class="pane pa" id="pa2" aria-label="Exercises"><p class="act"><b>Activity 2.</b> Reading practice. Read the article, then do the two exercises.</p><div id="exs2"></div></section>
+</main>
+<div class="ab"><span class="stt" id="st2" role="status" aria-live="polite">Do the exercises, then press Check.</span><button type="button" id="rst2">Try again</button><button type="button" class="pri" id="chk2">Check</button></div>
+</div>
+<div class="app" id="app3" hidden>
+<header class="hd"><a class="bk" href="../">← All sessions</a><nav class="tabs" aria-label="Activities"><a href="#a1" data-t="a1"><span class="lx">Activity </span>1</a><a href="#a2" data-t="a2"><span class="lx">Activity </span>2</a><a href="#a3" data-t="a3"><span class="lx">Activity </span>3</a><a href="#a4" data-t="a4"><span class="lx">Activity </span>4</a></nav></header>
+<main class="ly">
+<section class="pane tx pr" aria-label="Cue card and notes" tabindex="0"><h2>SPEAKING PART 2: A SPORT</h2>
+<div class="cue"><p><b>Describe a sport that you enjoy playing or watching.</b></p><p>You should say:</p><ul><li>what the sport is</li><li>when and where you do it or watch it</li><li>who you do it or watch it with</li><li>and explain why you enjoy it.</li></ul></div>
+<p class="act">Prepare for 1 minute, then speak for 1–2 minutes. Write <b>keywords only</b>, not full sentences.</p>
+<label class="lb" for="n1">1. What is the sport?</label><textarea class="nt" id="n1" data-k="n1"></textarea>
+<label class="lb" for="n2">2. When and where?</label><textarea class="nt" id="n2" data-k="n2"></textarea>
+<label class="lb" for="n3">3. Who with?</label><textarea class="nt" id="n3" data-k="n3"></textarea>
+<label class="lb" for="n4">4. Why do you enjoy it? (2–3 reasons)</label><textarea class="nt" id="n4" data-k="n4"></textarea>
+<label class="lb" for="n5">Words, collocations or idioms I want to use</label><textarea class="nt" id="n5" data-k="n5"></textarea>
+</section>
+<section class="pane pa" aria-label="Support material"><p class="act"><b>Activity 3.</b> IELTS Speaking Part 2. Read the support material, make notes, then speak.</p>
+<div class="ex"><h3>1. Useful vocabulary</h3>
+<h4>Words and phrases</h4><ul class="vl">
+<li><b>keep fit</b> <i>giữ sức khỏe, giữ dáng</i></li><li><b>stamina</b> <i>sức bền</i></li><li><b>fast-paced</b> <i>nhịp độ nhanh</i></li><li><b>competitive</b> <i>hiếu thắng, thích thi đấu</i></li><li><b>warm up</b> <i>khởi động</i></li><li><b>opponent</b> <i>đối thủ</i></li><li><b>court / pitch</b> <i>sân (cầu lông, tennis / bóng đá)</i></li><li><b>take up a sport</b> <i>bắt đầu chơi một môn thể thao</i></li><li><b>be into (a sport)</b> <i>rất mê</i></li><li><b>relieve stress</b> <i>giải tỏa căng thẳng</i></li></ul>
+<h4>Collocations</h4><ul class="vl">
+<li><b>play</b> + ball games: play badminton, play football</li><li><b>go</b> + V-ing: go swimming, go running, go cycling</li><li><b>do</b> + individual activities: do yoga, do judo, do gymnastics</li><li>build up stamina · improve fitness · burn calories</li><li>join a club · take part in a match · compete against someone</li><li>win / lose a match · beat an opponent · a close game</li><li>a team sport · an outdoor activity · a fast-paced game</li></ul>
+<h4>Idioms (use only 1–2, naturally)</h4><ul class="vl">
+<li><b>get a kick out of</b> + V-ing: enjoy something a lot <i>rất khoái</i><br><i>I get a kick out of beating my friends.</i></li>
+<li><b>work up a sweat</b>: exercise hard <i>vận động đến đổ mồ hôi</i></li>
+<li><b>be in good shape</b>: be healthy and fit <i>khỏe mạnh, dáng đẹp</i></li>
+<li><b>go all out</b>: try as hard as possible <i>dốc hết sức</i></li>
+<li><b>get a second wind</b>: get new energy after being tired <i>lấy lại sức</i></li>
+<li><b>keep your eye on the ball</b>: stay focused <i>tập trung</i></li>
+<li><b>be on the ball</b>: be quick and alert <i>nhanh nhạy</i></li></ul></div>
+<div class="ex"><h3>2. Useful structures</h3>
+<p class="fr"><b>Opening:</b> I’d like to talk about … , which is a sport I’ve been into for …<br><i>I’d like to talk about badminton, which is a sport I’ve been into for six years.</i></p>
+<p class="fr"><b>When / where / who:</b> I usually play it … at/in … with …<br><i>I usually play it on weekends at a sports hall near my house with my friends.</i></p>
+<p class="fr"><b>Starting point:</b> I took it up when / because …<br><i>I took it up because a classmate invited me to join him.</i></p>
+<p class="fr"><b>Relative clause:</b> It’s a sport which / that …<br><i>It’s a sport that anyone can learn quickly.</i></p>
+<p class="fr"><b>Reasons:</b> The main reason I enjoy it is that … / What I like most about it is that …</p>
+<p class="fr"><b>Result:</b> …, so it helps me + V / …, which is a great way to + V</p>
+<p class="fr"><b>Comparing:</b> It’s much more … than …<br><i>It’s much more fun than going to the gym.</i></p>
+<p class="fr"><b>Adding:</b> Not only … but also … / Another thing is that …</p>
+<p class="fr"><b>Memory:</b> I still remember the first time I … , and I …</p>
+<p class="fr"><b>Closing:</b> All in all, … / To sum up, …</p>
+<p class="fr"><b>Thinking time:</b> Well, … · Let me think … · To be honest, … · What I mean is …</p></div>
+<div class="ex sp"><details><summary>3. Sample answer (try first, then open)</summary>
+<p>Okay, I’d like to talk about <span class="k">badminton</span>, which is a sport I’ve been <span class="k">really into</span> for about six years now.</p>
+<p>I usually play it on weekends at a sports hall near my house in Ho Chi Minh City. Sometimes I also play on weekday evenings after class. I normally go with a group of four or five friends from university, and we <span class="k">take turns</span> playing doubles. We started playing together in our first year, and we’ve never really stopped since then.</p>
+<p>To be honest, I <span class="k">took it up</span> quite by accident. One of my classmates invited me to join him one Saturday, and I thought I’d just try it once. But I <span class="k">got a kick out of it</span> straight away, even though I was terrible at first and kept missing the shuttlecock.</p>
+<p>There are a few reasons why I enjoy it so much. First of all, it’s a <span class="k">fast-paced</span> game, so you really <span class="k">work up a sweat</span> in just half an hour, and it’s a great way to <span class="k">keep fit</span> and <span class="k">burn calories</span>. Secondly, it helps me <span class="k">relieve stress</span>. After a long week, I just forget everything and focus on the game. What I like most is the social side: we chat, laugh and sometimes get a bit <span class="k">competitive</span>, but it’s always friendly. Another thing is that it isn’t expensive. You only need a racket, some shuttlecocks and a court, which you can book for a small fee.</p>
+<p><span class="k">All in all</span>, badminton is <span class="k">not only</span> good for my health <span class="k">but also</span> a way to stay close to my friends, and I hope I can keep playing it for many years.</p>
+<p class="act">Highlighted: vocabulary and structures from this page. About 270 words, roughly 2 minutes.</p></details></div>
+</section></main>
+<div class="ab"><span class="stt">Your notes are saved on this device.</span><button type="button" id="clr3">Clear notes</button></div>
+</div>
+<div class="app" id="app4" hidden>
+<header class="hd"><a class="bk" href="../">← All sessions</a><nav class="tabs" aria-label="Activities"><a href="#a1" data-t="a1"><span class="lx">Activity </span>1</a><a href="#a2" data-t="a2"><span class="lx">Activity </span>2</a><a href="#a3" data-t="a3"><span class="lx">Activity </span>3</a><a href="#a4" data-t="a4"><span class="lx">Activity </span>4</a></nav></header>
+<nav class="sub" aria-label="Steps"><button type="button" data-s="r">1 Read</button><button type="button" data-s="l">2 Learn</button><button type="button" data-s="w">3 Write</button></nav>
+<main class="one" id="pa4"><div class="col">
+<div class="sec" data-s="r"><h2 style="margin:0 0 8px;font:800 1.15rem 'Bricolage Grotesque',Lexend,sans-serif">OPINION ESSAY: FREE TIME</h2>
+<div class="cue"><p>Nowadays, many people spend their free time looking at screens. Some people think that doing sports or outdoor activities is a better way to use free time.</p><p><b>Do you agree or disagree?</b></p></div>
+<p class="act"><b>Sample essay.</b> Read it, then do the analysis. <span id="swc" class="wc"></span></p>
+<div class="tx2"><div id="samp">
+<p><span class="tg">Intro</span>Nowadays, many people spend their free time looking at screens. Some people believe that sports and outdoor activities are a better choice. <span class="k">I completely agree with this view</span>.</p>
+<p><span class="tg">Body 1</span><span class="k">The first reason is that</span> outdoor activities are good for our health. When people play sports, they use their bodies and burn calories. <span class="k">This helps</span> them stay fit and avoid problems such as obesity. Doctors also say that adults should do some exercise every day. <span class="k">In contrast</span>, people who sit in front of a screen all day often feel tired and have back pain. <span class="k">For example</span>, my cousin used to play video games for five hours every day, and he gained a lot of weight. After he joined a football club, he became much healthier and more energetic. He now plays twice a week and rarely feels tired.</p>
+<p><span class="tg">Body 2</span><span class="k">Another reason is that</span> outdoor activities help people make friends and reduce stress. Many sports are team games, so players must talk and work together. <span class="k">As a result</span>, they build strong friendships. <span class="k">For instance</span>, students who join a school sports team often feel closer to their classmates. <span class="k">In addition</span>, spending time in a park or by the sea gives people fresh air and a chance to relax. People feel happier when they are away from their phones. <span class="k">Although</span> watching films or playing games can be fun, they do not give the same benefits.</p>
+<p><span class="tg">Conclusion</span><span class="k">In conclusion</span>, I believe that sports and outdoor activities are better than screen time because they improve our health and help us build friendships. People should try to spend more of their free time outside.</p></div></div>
+<div class="ex"><h3>Analyse the essay</h3><ul class="vl">
+<li><b>Intro:</b> Sentence 1 repeats the topic in other words. Which sentence gives the opinion?</li>
+<li><b>Body 1:</b> Find the topic sentence, the explanation and the example. Which words introduce each one?</li>
+<li><b>Body 2:</b> Find the second reason. How does the writer link “team games” and “friendships”?</li>
+<li><b>Conclusion:</b> Which words repeat the opinion from the intro?</li>
+<li><b>Language:</b> Underline 5 simple S + V sentences (for example: <i>Exercise reduces stress.</i>). Circle 5 linking words.</li></ul></div>
+<button type="button" class="nx" data-go="l">Next: Learn →</button></div>
+<div class="sec" data-s="l" hidden><p class="act"><b>Activity 4.</b> Study the guide. Tap a title to open or close it.</p>
+<details open><summary>Essay structure (4 paragraphs)</summary>
+<p class="fr"><span class="tg">Intro</span>Sentence 1: repeat the topic in your own words. Sentence 2: give your opinion.<br><i>Many people spend their free time on screens. I agree that outdoor activities are better.</i></p>
+<p class="fr"><span class="tg">Body 1</span>Topic sentence → explain → example.</p>
+<p class="fr"><span class="tg">Body 2</span>Topic sentence → explain → example.</p>
+<p class="fr"><span class="tg">Conclusion</span>In conclusion, + opinion again + (short advice).</p>
+<h4>Keep it simple: S + V (+ O)</h4>
+<p class="eg">Sports keep people healthy. <i>(S + V + O + adj)</i><br>Exercise reduces stress. <i>(S + V + O)</i><br>People feel happy. <i>(S + V + adj)</i><br>Join with <b>and / but / so / because</b>: <i>I play football because it keeps me fit.</i></p>
+<h4>Sentence frames</h4>
+<p class="fr"><b>Opinion:</b> I agree that + S + V. / In my opinion, S + V. / I strongly believe that S + V.</p>
+<p class="fr"><b>Reason:</b> The first reason is that S + V. / Another reason is that S + V.</p>
+<p class="fr"><b>Explain:</b> This is because S + V. / This means that S + V. / As a result, S + V.</p>
+<p class="fr"><b>Example:</b> For example, S + V. / For instance, S + V.</p>
+<p class="fr"><b>Contrast:</b> Although S + V, S + V. / However, S + V.</p>
+<p class="fr"><b>Conclusion:</b> In conclusion, S + V. / To sum up, I believe that S + V.</p></details>
+<details><summary>Useful vocabulary</summary>
+<h4>Words and phrases</h4><ul class="vl">
+<li><b>free time / spare time</b> <i>thời gian rảnh</i></li><li><b>leisure activity</b> <i>hoạt động giải trí</i></li><li><b>outdoor / indoor activity</b> <i>hoạt động ngoài trời / trong nhà</i></li><li><b>screen time</b> <i>thời gian dùng màn hình</i></li><li><b>stay active</b> <i>giữ cơ thể năng động</i></li><li><b>fresh air</b> <i>không khí trong lành</i></li><li><b>physical / mental health</b> <i>sức khỏe thể chất / tinh thần</i></li><li><b>obesity</b> <i>béo phì</i></li><li><b>energetic</b> <i>tràn đầy năng lượng</i></li></ul>
+<h4>Collocations</h4><ul class="vl">
+<li>spend time + V-ing / spend time with family</li><li>improve health · reduce stress · lose / gain weight</li><li>make friends · build friendships · work as a team</li><li>take a break · clear your mind · enjoy nature</li><li>lead a healthy lifestyle · have a bad / good effect on</li><li>waste time · sit in front of a screen all day</li></ul>
+<h4>Idioms (few, for variety)</h4><ul class="vl">
+<li><b>couch potato</b>: a person who sits and watches TV all the time <i>người lười vận động</i></li>
+<li><b>glued to the screen</b>: looking at a screen without stopping <i>dán mắt vào màn hình</i></li>
+<li><b>a breath of fresh air</b>: something new and refreshing <i>làn gió mới</i></li></ul>
+<h4>Linking words</h4>
+<p class="eg">Order: Firstly · Secondly · Finally<br>Adding: In addition · Moreover<br>Result: As a result · Therefore · so<br>Contrast: However · Although · but<br>Example: For example · For instance<br>End: In conclusion · To sum up</p></details>
+<button type="button" class="nx" data-go="w">Next: Write →</button></div>
+<div class="sec" data-s="w" hidden><div class="cue"><p><b>Do you agree or disagree?</b> Sports and outdoor activities are a better way to use free time than looking at screens.</p></div>
+<p class="act">Plan first, then write at least 250 words.</p>
+<label class="lb" for="p1">My opinion (agree / disagree)</label><textarea class="nt" id="p1" data-k="p1"></textarea>
+<label class="lb" for="p2">Reason 1 + example</label><textarea class="nt" id="p2" data-k="p2"></textarea>
+<label class="lb" for="p3">Reason 2 + example</label><textarea class="nt" id="p3" data-k="p3"></textarea>
+<label class="lb" for="essay">My essay</label><textarea class="nt" id="essay" data-k="essay" style="min-height:340px"></textarea></div>
+</div></main>
+<div class="ab"><span class="stt">Your words: <span class="wc" id="wc">0</span> / 250</span><button type="button" id="clr4">Clear</button></div>
+</div>
+<script>
+(function(){
+var T=["a1","a2","a3","a4"];
+function show(){var h=location.hash.slice(1);if(T.indexOf(h)<0)h="a1";
+ T.forEach(function(t,i){document.getElementById("app"+(i+1)).hidden=h!==t});
+ [].forEach.call(document.querySelectorAll(".tabs a"),function(a){var on=a.getAttribute("data-t")===h;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ window.scrollTo(0,0)}
+addEventListener("hashchange",show);show();
+})();
+(function(){
+/* Activity 2: a new reading article of the same level and type */
+var TEXT=[
+"Maya Torres was born in Spain, but she moved to Scotland with her family when she was eight. She started climbing at a small indoor centre near her school because it rained nearly every day and she couldn’t play outside. At first she was afraid of high walls, but her teacher showed her how to climb safely, and soon she loved it.",
+"Maya joined a local climbing club at the age of ten, and she met her coach there. She entered her first competition when she was eleven and came second. Now she is thirteen and one of the best young climbers in the country. She hopes to take part in the World Youth Championships next year.",
+"Maya trains at the climbing centre three evenings a week and goes running on Saturday mornings. She says that eating well and sleeping enough are important because they give her energy for difficult climbs. In her free time she enjoys drawing, and she often sits on her bed with her sketchbook after training. Her advice to new climbers is to be patient and never give up."];
+var OPT=[["A","True"],["B","False"],["C","Not Given"]];
+var EX={s:"Maya spent the first years of her life in Spain.",a:"A"};
+var TF=[
+ {s:"Maya started climbing at an indoor centre.",a:"A",e:"small indoor centre"},
+ {s:"It was often sunny where Maya lived in Scotland.",a:"B",e:"rained nearly every day"},
+ {s:"Maya’s parents come to watch her competitions.",a:"C",e:""},
+ {s:"Maya won her first competition.",a:"B",e:"came second"},
+ {s:"Maya thinks that good food and enough sleep help her to climb well.",a:"A",e:"eating well and sleeping enough"},
+ {s:"Maya trains at the climbing centre every evening.",a:"B",e:"three evenings a week"},
+ {s:"In her free time, Maya prefers drawing to running.",a:"C",e:""}];
+var W=[
+ {d:"This describes something that is inside a building.",a:"indoor"},
+ {d:"This is a group of people who meet to do the same hobby or sport.",a:"club"},
+ {d:"You feel this when something seems dangerous or scary.",a:"afraid"},
+ {d:"You need this to move and do things. Food and sleep give you this.",a:"energy"},
+ {d:"When you are this, you can wait calmly and you do not get angry.",a:"patient"}];
+var TOTAL=TF.length+W.length,SK="s9-a2-v1",saved={};
+try{saved=JSON.parse(localStorage.getItem(SK)||"{}")||{}}catch(e){}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function save(){try{localStorage.setItem(SK,JSON.stringify(saved))}catch(e){}}
+var tx=document.getElementById("tx2"),exs=document.getElementById("exs2"),st=document.getElementById("st2"),checked=false;
+function renderText(marks){tx.textContent="";TEXT.forEach(function(txt){var p=el("p"),r=[];
+ (marks||[]).forEach(function(m){var i=txt.indexOf(m.t);if(i>=0)r.push([i,i+m.t.length,m.n])});
+ r.sort(function(a,b){return a[0]-b[0]});var pos=0;
+ r.forEach(function(x){if(x[0]<pos)return;p.appendChild(document.createTextNode(txt.slice(pos,x[0])));var mk=el("mark",null,txt.slice(x[0],x[1]));mk.setAttribute("data-q",x[2]);p.appendChild(mk);pos=x[1]});
+ p.appendChild(document.createTextNode(txt.slice(pos)));tx.appendChild(p)})}
+renderText();
+function exBox(title,ins){var d=el("div","ex"),h=el("h3",null,title),sc=el("span","sc");sc.hidden=true;h.appendChild(sc);d.appendChild(h);d.appendChild(el("p","ins",ins));exs.appendChild(d);return{d:d,sc:sc}}
+var e1=exBox("Exercise 1","Read the article again and choose the correct answer, A, B or C.");
+var ex=el("p","ex-ex");ex.appendChild(el("b",null,"Example: "));ex.appendChild(document.createTextNode(EX.s+" "));ex.appendChild(el("b",null,"Answer: A (True)"));e1.d.appendChild(ex);
+TF.forEach(function(t,i){var k="t"+i,it=el("div","it"+(i?"":" first"));it.id="it2-"+k;var q=el("div","q");q.appendChild(el("span","n",i+1));q.appendChild(el("span",null,t.s));it.appendChild(q);
+ var o=el("div","opts");o.setAttribute("role","radiogroup");o.setAttribute("aria-label","Question "+(i+1));
+ OPT.forEach(function(L){var lb=el("label","pill"),r=document.createElement("input");r.type="radio";r.name="b"+k;r.value=L[0];r.checked=saved[k]===L[0];
+  r.addEventListener("change",function(){saved[k]=L[0];save();changed()});var sp=el("span");sp.appendChild(el("b",null,L[0]));sp.appendChild(document.createTextNode(L[1]));lb.appendChild(r);lb.appendChild(sp);o.appendChild(lb)});
+ it.appendChild(o);it.appendChild(el("div","ev"));e1.d.appendChild(it)});
+var e2=exBox("Exercise 2","Complete the words from the article to match the descriptions.");
+W.forEach(function(w,i){var k="w"+i,it=el("div","it"+(i?"":" first"));it.id="it2-"+k;var q=el("div","q");q.appendChild(el("span","n",i+1));q.appendChild(el("span",null,w.d));it.appendChild(q);
+ it.appendChild(el("div","hint",w.a.length+" letters, starts with “"+w.a.charAt(0)+"”"));
+ var inp=document.createElement("input");inp.type="text";inp.id="b"+k;inp.maxLength=w.a.length+2;inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;inp.setAttribute("aria-label","Word "+(i+1));
+ inp.value=saved[k]||"";inp.addEventListener("input",function(){saved[k]=inp.value;save();changed()});it.appendChild(inp);it.appendChild(el("div","ev"));e2.d.appendChild(it)});
+function pickV(i){var c=document.querySelector('input[name="bt'+i+'"]:checked');return c?c.value:""}
+function ans(){var c=0;TF.forEach(function(t,i){if(pickV(i))c++});W.forEach(function(w,i){if(document.getElementById("bw"+i).value.trim())c++});return c}
+function prog(){document.getElementById("pt2").textContent=ans()+" / "+TOTAL}
+function clearMarks(){checked=false;[].forEach.call(exs.querySelectorAll(".it"),function(i){i.className="it"+(i.classList.contains("first")?" first":"");i.querySelector(".ev").textContent=""});
+ [e1,e2].forEach(function(e){e.sc.hidden=true});renderText();st.className="";st.textContent="Do the exercises, then press Check."}
+function changed(){prog();if(checked)clearMarks()}
+function mark(it,ok){it.classList.remove("ok","bad");it.classList.add(ok?"ok":"bad")}
+document.getElementById("chk2").onclick=function(){
+ if(!ans()){st.className="b";st.textContent="Answer at least one question first.";return}
+ var s1=0,s2=0,marks=[];
+ TF.forEach(function(t,i){var it=document.getElementById("it2-t"+i),got=pickV(i),ok=got===t.a;if(ok)s1++;mark(it,ok);
+  var lab=OPT.filter(function(o){return o[0]===t.a})[0];
+  it.querySelector(".ev").textContent=(ok?"✓ ":"✗ "+(got?"":"No answer. ")+"Answer: "+t.a+" ("+lab[1]+"). ")+(t.a==="C"?"The text does not say this.":"“"+t.e+"”");if(t.e)marks.push({t:t.e,n:i+1})});
+ W.forEach(function(w,i){var it=document.getElementById("it2-w"+i),v=document.getElementById("bw"+i).value.trim().toLowerCase(),ok=v===w.a;if(ok)s2++;mark(it,ok);
+  it.querySelector(".ev").textContent=ok?"✓ Correct":"✗ "+(v?"":"No answer. ")+"Answer: "+w.a;marks.push({t:w.a,n:"w"+(i+1)})});
+ [[e1,s1,TF.length],[e2,s2,W.length]].forEach(function(x){x[0].sc.textContent=x[1]+" / "+x[2];x[0].sc.hidden=false});
+ checked=true;renderText(marks);var tot=s1+s2;st.className=tot===TOTAL?"g":"";
+ st.textContent="Score: "+tot+" / "+TOTAL+" (Ex 1: "+s1+", Ex 2: "+s2+"). Yellow marks in the text show the evidence."};
+document.getElementById("rst2").onclick=function(){saved={};try{localStorage.removeItem(SK)}catch(e){}
+ [].forEach.call(exs.querySelectorAll("input[type=radio]"),function(r){r.checked=false});[].forEach.call(exs.querySelectorAll("input[type=text]"),function(r){r.value=""});
+ clearMarks();prog();document.getElementById("pa2").scrollTop=0;document.getElementById("pr2").scrollTop=0};
+prog();
+})();
+</script>
+<script>
+(function(){
+var SK="s9-a34-v1",sv={};try{sv=JSON.parse(localStorage.getItem(SK)||"{}")||{}}catch(e){}
+var f=[].slice.call(document.querySelectorAll("[data-k]"));
+function cnt(s){return(s.match(/\S+/g)||[]).length}
+function wc(){var n=cnt(document.getElementById("essay").value),e=document.getElementById("wc");e.textContent=n;e.style.color=n>=250?"var(--ok)":""}
+f.forEach(function(x){x.value=sv[x.getAttribute("data-k")]||"";x.addEventListener("input",function(){sv[x.getAttribute("data-k")]=x.value;try{localStorage.setItem(SK,JSON.stringify(sv))}catch(e){}wc()})});
+function clr(pre){if(!confirm)return;f.forEach(function(x){if(pre.test(x.getAttribute("data-k"))){x.value="";delete sv[x.getAttribute("data-k")]}});try{localStorage.setItem(SK,JSON.stringify(sv))}catch(e){}wc()}
+document.getElementById("clr3").onclick=function(){clr(/^n/)};
+document.getElementById("clr4").onclick=function(){clr(/^(p|essay)/)};
+document.getElementById("swc").textContent="Sample length: "+cnt(document.getElementById("samp").textContent.replace(/Intro|Body 1|Body 2|Conclusion/g,""))+" words.";
+wc();
+})();
+</script>
+<script>
+(function(){var a=document.getElementById("app4"),sc=document.getElementById("pa4");
+function go(s){[].forEach.call(a.querySelectorAll(".sec"),function(x){x.hidden=x.getAttribute("data-s")!==s});[].forEach.call(a.querySelectorAll(".sub button"),function(b){b.classList.toggle("on",b.getAttribute("data-s")===s)});sc.scrollTop=0}
+[].forEach.call(a.querySelectorAll("[data-s]"),function(b){if(b.tagName==="BUTTON")b.onclick=function(){go(b.getAttribute("data-s"))}});
+[].forEach.call(a.querySelectorAll("[data-go]"),function(b){b.onclick=function(){go(b.getAttribute("data-go"))}});go("r")})();
+</script>
+</body>
+</html>
