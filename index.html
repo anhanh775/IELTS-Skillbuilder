@@ -3,96 +3,291 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IELTS Skill Builder (4.0+)</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.11.0/dist/tabler-icons.min.css">
+<title>Sport Science in Australia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Lexend:wght@400;500&display=swap">
 <style>
-:root{--bg:#f8fafc;--ink:#0f172a;--mu:#64748b;--cd:#fff;--ln:#e2e8f0;--ln2:#cbd5e1;--br:#1d4ed8;--lr:#c2410c;--wr:#4338ca;--sp:#0e7490;--ex:#7e22ce;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--ink:#f1f5f9;--mu:#94a3b8;--cd:#111a2e;--ln:#1f2a44;--ln2:#33415f;--br:#60a5fa;--lr:#fb923c;--wr:#a5b4fc;--sp:#22d3ee;--ex:#c4a1ff;color-scheme:dark}}
+:root{--bg:#f1f5f4;--ink:#16231f;--mut:#566761;--card:#fff;--line:#d3e0dc;--acc:#0f766e;--on:#fff;--ok:#0b7d4a;--okbg:#e2f6ea;--bad:#b8344a;--badbg:#fdeaee;--hl:#fff0b8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1816;--ink:#e6f1ee;--mut:#97aba5;--card:#16231f;--line:#2a3d38;--acc:#2dd4bf;--on:#0e1816;--ok:#5fd99a;--okbg:#12342a;--bad:#ff8a9b;--badbg:#3b1b23;--hl:#4a4217;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Inter,system-ui,sans-serif}
-.bar{background:var(--cd);border-bottom:1px solid var(--ln)}
-.bar div{display:flex;align-items:center;gap:.65rem;max-width:1040px;margin:0 auto;padding:.9rem 1.2rem}
-.lg{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:8px;background:var(--br);color:#fff;font-size:1.1rem}
-.bn{font-size:.95rem;font-weight:700;letter-spacing:-.01em}
-.bd{margin-left:auto;font-size:.78rem;font-weight:600;color:var(--br);border:1px solid var(--br);border-radius:99px;padding:.1rem .7rem}
-main{max-width:1040px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
-.ey{margin:0 0 .6rem;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--br)}
-h1{margin:0 0 1.8rem;font:700 clamp(1.9rem,6vw,2.6rem)/1.1 Inter,system-ui,sans-serif;letter-spacing:-.025em}
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.8rem}
-.t{--c:var(--mu);position:relative;display:flex;flex-direction:column;gap:.4rem;min-height:9.6rem;padding:1rem;border:1px solid var(--ln);border-radius:12px;background:var(--cd)}
-.t.lr{--c:var(--lr)}.t.wr{--c:var(--wr)}.t.sp{--c:var(--sp)}.t.ex{--c:var(--ex)}
-.sk{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:1.5rem;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
-.lb{display:flex;align-items:center;gap:.45rem}
-.lb i{width:.5rem;height:.5rem;border-radius:50%;background:var(--c);display:inline-block}
-.n{margin-top:.1rem;font-size:1.9rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
-.nm{font-size:.85rem;font-weight:500;line-height:1.4}
-.nm a{color:inherit;text-decoration:none}
-.nm a::after{content:"";position:absolute;inset:0;border-radius:12px}
-.chip{position:relative;z-index:2;display:inline-flex;align-items:center;gap:.25rem;padding:.12rem .55rem;border:1px solid var(--c);border-radius:99px;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c);text-decoration:none;background:var(--cd)}
-.chip:hover{background:var(--c);color:var(--cd)}
-.chip:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-.chip .ti{font-size:.9rem}
-.ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:.78rem;font-weight:600;color:var(--mu);}
-.ft .ti{font-size:1rem}
-.t.ok{border-color:var(--ln2)}
-.t.ok .ft{color:var(--c)}
-.t.ok:hover,.t.ok:focus-within{border-color:var(--c)}
-.nm a:focus-visible{outline:none}
-.t.ok:has(.nm a:focus-visible){outline:3px solid var(--c);outline-offset:2px}
-.t.soon .n{color:var(--ln2)}
-.t.soon.named .n{opacity:.4;color:var(--ink)}
-.t.soon:not(.named){background:transparent;border-style:dashed}
-.t.soon:not(.named) .nm{color:var(--mu);font-weight:400}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 Lexend,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,select,input{font-family:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:1180px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column}
+.hd{flex:none;display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px}
+.bk{flex:none;color:var(--mut);text-decoration:none;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:.78rem;white-space:nowrap}
+.tt{margin:0;font:800 1rem "Bricolage Grotesque",Lexend,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{flex:none;display:flex;gap:6px;padding:0 12px 8px;border-bottom:1px solid var(--line)}
+.tabs a{flex:1;text-align:center;color:var(--mut);text-decoration:none;padding:9px 4px;border:1.5px solid var(--line);border-radius:11px;font-size:.84rem;font-weight:500;background:var(--card)}
+.tabs a.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#m{flex:1;min-height:0;display:flex;flex-direction:column}
+.pg{overflow:auto;padding:12px 12px 90px;flex:1}
+.pg>*{max-width:760px;margin-left:auto;margin-right:auto}
+.note{font-size:.84rem;color:var(--mut);margin:0 0 12px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px}
+.ex h3{margin:0 0 2px;font:600 1.02rem "Bricolage Grotesque",Lexend,sans-serif}
+.ins{margin:0 0 8px;font-size:.8rem;color:var(--mut)}
+.sc{margin-left:6px;font-size:.75rem;color:var(--on);background:var(--acc);border-radius:99px;padding:0 9px}
+.sc[hidden]{display:none}
+.vw{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--line);align-items:flex-start}
+.vw:first-of-type{border-top:0}
+.vw b{color:var(--acc)}.vw i{color:var(--mut);font-style:normal;font-size:.78rem}
+.vw .e{display:block;margin-top:2px;padding-left:9px;border-left:3px solid var(--line);font-style:italic;font-size:.84rem}
+.sp{flex:none;width:36px;height:36px;border:1.5px solid var(--line);border-radius:50%;background:var(--bg);cursor:pointer;font-size:.95rem}
+.hide .vn{visibility:hidden}
+.tg{margin:0 0 10px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font-size:.84rem;cursor:pointer}
+.it{padding:9px 6px;border-top:1px solid var(--line);border-radius:10px}
+.it.first{border-top:0}
+.q{display:flex;gap:8px;font-size:.9rem;line-height:1.5}
+.n{flex:none;width:1.6rem;height:1.6rem;border-radius:6px;background:var(--hl);color:var(--ink);display:grid;place-items:center;font-size:.72rem;font-weight:600;margin-top:1px}
+.it select,.it input[type=text]{display:block;width:100%;margin-top:6px;min-height:44px;font-size:1rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px}
+.it.ok{background:var(--okbg)}.it.bad{background:var(--badbg)}
+.it.ok select,.it.ok input{border-color:var(--ok)}.it.bad select,.it.bad input{border-color:var(--bad)}
+.ev{margin:6px 0 0 2.2rem;font-size:.76rem;font-weight:500}.ev:empty{display:none}
+.it.ok .ev{color:var(--ok)}.it.bad .ev{color:var(--bad)}
+.opts{display:flex;gap:6px;margin-top:7px}
+.pill{position:relative;flex:1 1 0}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}
+.pill span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--line);border-radius:10px;font-size:.82rem;cursor:pointer;background:var(--card)}
+.pill input:checked+span{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.pill input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.box{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.box span{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:.84rem;background:var(--bg)}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns button{min-height:44px;padding:6px 16px;font-size:.88rem;font-weight:500;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;cursor:pointer}
+.btns .pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.rd{flex:1;min-height:0;display:flex;flex-direction:column}
+.rd>div{overflow:auto;padding:10px 12px 90px}
+.rp{flex:1}
+.rd[data-v=p] .rq,.rd[data-v=q] .rp{display:none}
+.sw{flex:none;display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.sw button{flex:1;min-height:44px;font-size:.86rem;font-weight:500;color:var(--mut);background:var(--card);border:1.5px solid var(--line);border-radius:11px;cursor:pointer}
+.sw button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.pt{background:var(--bg);border:1px dashed var(--acc);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:.92rem;line-height:1.85}
+.tp2{font-size:.8rem;margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--acc);background:var(--bg)}
+.rq{flex:1}
+.rp h2{margin:0 0 6px;font:800 1.05rem "Bricolage Grotesque",Lexend,sans-serif}
+.rp p{margin:0 0 .7rem;font-size:.9rem;line-height:1.8}
+.rp .pn{display:inline-block;margin-right:6px;font:600 .7rem Lexend,sans-serif;color:var(--on);background:var(--acc);border-radius:5px;padding:0 6px}
+.w{cursor:pointer;border-radius:3px}
+.w:hover{background:var(--hl)}
+.w.v{border-bottom:2px solid var(--acc)}
+.w.sel{background:var(--hl);outline:1px solid var(--acc)}
+.fl{border-left:3px solid var(--acc);padding-left:8px}
+#tp{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--acc);font-size:.92rem}
+#tp[hidden]{display:none}
+#tp div{flex:1;min-width:0}
+#tp b{color:var(--acc);font-size:1.05rem}
+#tp a{color:var(--acc);font-size:.8rem}
+#tp .x{flex:none;width:36px;height:36px;border:1.5px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer}
+@media (min-width:860px){
+ .sw.r{display:none}.rd .rp,.rd .rq{display:block!important}.rd{flex-direction:row}.rp{flex:1;border-bottom:0;border-right:1px solid var(--line);padding:18px 22px}.rq{flex:1.1;padding:16px 22px}
+ .rp p{font-size:1rem}.tt{font-size:1.2rem}
+}
 </style>
 </head>
 <body>
-<header class="bar"><div><span class="lg"><i class="ti ti-school" aria-hidden="true"></i></span><span class="bn">IELTS Skill Builder</span><span class="bd">4.0+</span></div></header>
-<main>
-<p class="ey">30-session programme</p>
-<h1>IELTS Skill Builder (4.0+)</h1>
-<ol class="grid" id="grid"></ol>
-<noscript><p>Please turn on JavaScript to see the sessions.</p></noscript>
-</main>
+<div class="app">
+<header class="hd"><a href="../" class="bk">← All sessions</a><h1 class="tt">Sport Science in Australia</h1></header>
+<nav class="tabs" id="tabs"></nav>
+<main id="m"></main>
+</div>
+<div id="tp" hidden></div>
 <script>
-// To add a session: put its page in session-NN/index.html, then set href and title here.
-// skill: lr = listening/reading, wr = writing, sp = speaking (sets the colour and label); ex = extra practice.
-// extras: small buttons at the top-right corner of the tile, e.g. {label:"Game",href:"https://...",icon:"device-gamepad-2",external:true} (external opens a new tab).
-// An entry with no href is shown as “Coming soon”.
 (function(){
-var K={lr:"Listening & Reading",wr:"Writing",sp:"Speaking",ex:"Practice"};
-var S=[
- {title:"IELTS Short Listening & Reading Practice",skill:"lr"},
- {title:"IELTS Short Writing Practice",skill:"wr",href:"session-02/"},
- {title:"IELTS Short Speaking Practice",skill:"sp",href:"session-03/",extras:[{label:"Game",href:"session-03/game/",icon:"device-gamepad-2"}]},
- {title:"Extra Practice",skill:"ex",href:"session-04/",extras:[{label:"Game",href:"https://wayground.com/admin/assessment/6b0d42b3b53dd2c0ceeb91b5?source=lesson_share",icon:"device-gamepad-2",external:true}]},
- {title:"Listening Practice 1–3",skill:"lr",href:"session-05/",extras:[{label:"Game",href:"https://wayground.com/activity/admin/quiz/6b0fedf090c766d257b6a181",icon:"device-gamepad-2",external:true}]},
- {title:"Listening 09 – Vocabulary & Transcript",skill:"lr",href:"session-06/"},
- {title:"Listening Practice – House and Home",skill:"lr",href:"session-07/"},
- {title:"Free Time and Activities",skill:"sp",href:"session-08/"},
- {title:"Snowboarding Star",skill:"lr",href:"session-09/"},
- {title:"Sport Science in Australia",skill:"lr",href:"session-10/"}
+var SK="s10-v1",sv={};
+try{sv=JSON.parse(localStorage.getItem(SK)||"{}")||{}}catch(e){}
+function save(){try{localStorage.setItem(SK,JSON.stringify(sv))}catch(e){}}
+
+/* ---------- Glossary: click any word in the passage / questions ---------- */
+var G={};
+("career=sự nghiệp, nghề nghiệp;path=con đường;graduate=sinh viên tốt nghiệp / tốt nghiệp;course=khóa học;diverse=đa dạng;imagination=trí tưởng tượng;undergraduate=(thuộc) đại học (chưa tốt nghiệp);originally=ban đầu;design=thiết kế;preparation=sự chuẩn bị;programme=chương trình;teacher=giáo viên;initial=ban đầu;commence=bắt đầu;soon=sớm, ngay sau;conclusion=sự kết thúc;motive=động cơ;effort=nỗ lực;assess=đánh giá;military=quân đội;duty=nghĩa vụ;declare=tuyên bố;unfit=không đủ sức khỏe;solution=giải pháp;provide=cung cấp;deliver=thực hiện, đưa ra (chương trình);specifically=một cách cụ thể, chuyên biệt;educate=giáo dục, đào tạo;later=sau đó;surplus=sự dư thừa;oblige=bắt buộc;institution=tổ chức, trường học;qualification=bằng cấp;identify=xác định, tìm ra;employment=việc làm;opportunity=cơ hội;appearance=sự xuất hiện;cater=phục vụ, đáp ứng;recreation=giải trí, thư giãn;professional=chuyên nghiệp / người làm nghề;instance=trường hợp;diversity=sự đa dạng;side-line=việc phụ;sideline=việc phụ;activity=hoạt động;whilst=trong khi;remain=vẫn còn;significant=quan trọng, đáng kể;social=thuộc xã hội;society=xã hội;demand=nhu cầu / đòi hỏi;availability=sự có sẵn;leisure=thời gian rảnh;citizen=công dân;option=lựa chọn;domain=lĩnh vực;develop=phát triển;developed=phát triển;evident=rõ ràng;growth=sự tăng trưởng;lifestyle=lối sống;community=cộng đồng;unprecedented=chưa từng có;business=kinh doanh, doanh nghiệp;businessman=doanh nhân;perspective=góc nhìn;potential=tiềm năng;return=lợi nhuận / sự quay lại;broaden=mở rộng;base=nền tảng;media=truyền thông;purchase=mua;baseball=bóng chày;competition=giải đấu, cuộc thi;seek=tìm kiếm;invest=đầu tư;stature=tầm vóc, uy tín;satisfied=hài lòng, tin chắc;sound=hợp lý, vững chắc;venture=dự án kinh doanh;ideal=lý tưởng;revenue=doanh thu;generate=tạo ra;confirm=xác nhận, khẳng định;structure=cấu trúc;management=quản lý;marketing=tiếp thị;strategy=chiến lược;indicate=chỉ ra;visualise=hình dung;extend=kéo dài, mở rộng;policy=chính sách;pertain=liên quan đến;pertaining=liên quan đến;journalism=nghề báo;psychology=tâm lý học;coach=huấn luyện viên / huấn luyện;coaching=việc huấn luyện;enthusiasm=sự nhiệt tình;astute=tinh ý, khôn ngoan;properly=đúng cách;forthcoming=sắp có, sẽ có;respond=đáp lại;challenge=thách thức;successful=thành công;expenditure=chi tiêu;budget=ngân sách;unable=không thể;function=hoạt động, vận hành;manner=cách thức;constituent=cử tri, người dân;satisfy=làm hài lòng;primary=chính, chủ yếu;unhelpful=không có ích;emphasis=sự nhấn mạnh;treatment=sự điều trị;medical=thuộc y tế;traditionally=theo truyền thống;senior=cấp cao;official=quan chức;title=chức danh;minister=bộ trưởng;sickness=bệnh tật;construction=việc xây dựng;hospital=bệnh viện;focus=trọng tâm;philosophical=thuộc triết lý;naturally=một cách tự nhiên;insufficient=không đủ;funding=nguồn tài trợ;address=giải quyết;cost=chi phí;increasing=ngày càng tăng;increase=tăng;support=sự hỗ trợ;major=chính, lớn;shift=sự thay đổi, chuyển dịch;skill=kỹ năng;knowledge=kiến thức;understanding=sự hiểu biết;initiate=khởi xướng;reduce=giảm;cardio-vascular=(thuộc) tim mạch;disease=bệnh;dependency=sự phụ thuộc;diabetes=bệnh tiểu đường;workplace=nơi làm việc;productivity=năng suất;promote=thúc đẩy, quảng bá;elderly=người cao tuổi;unemployed=thất nghiệp;disadvantaged=thiệt thòi;decade=thập kỷ;pace=tốc độ;contribution=sự đóng góp;recognition=sự công nhận;continue=tiếp tục;enthusiastic=nhiệt tình;astute=tinh ý;education=giáo dục;graduating=tốt nghiệp;physical=thuộc thể chất;sport=thể thao;human=con người;movement=sự vận động;health=sức khỏe;government=chính phủ;money=tiền;war=chiến tranh;school=trường học;men=đàn ông;need=nhu cầu / cần;quality=chất lượng;industry=ngành công nghiệp;rate=tốc độ, tỉ lệ;team=đội;rugby=bóng bầu dục;league=liên đoàn;club=câu lạc bộ;financial=thuộc tài chính;appropriate=phù hợp;universities=các trường đại học;university=trường đại học;prevent=ngăn ngừa;preventative=phòng ngừa;gym=phòng tập;fitness=thể lực;part-time=bán thời gian;offer=đề nghị, mời làm việc;earn=kiếm được;hope=hy vọng;centre=trung tâm;training=huấn luyện;ticket=vé;expensive=đắt;council=hội đồng thành phố;lower=hạ thấp;price=giá;class=lớp học;visitor=khách tham quan;double=tăng gấp đôi;income=thu nhập;equipment=thiết bị;few=ít;pay=trả tiền;study=học;job=công việc;young=trẻ;player=cầu thủ;learn=học;own=riêng của mình;open=mở;older=lớn tuổi hơn;studied=đã học;employment=việc làm;institution=tổ chức, cơ sở (vd: cơ sở giáo dục);indicate=chỉ ra, cho thấy;delivery=việc thực hiện, cung cấp (chương trình);educator=nhà giáo dục;production=việc đào tạo, sản xuất;produce=đào tạo ra, sản xuất;initiative=sáng kiến, chương trình mới;development=sự phát triển;process=quy trình, hoạt động;event=sự kiện;facility=cơ sở vật chất;athletic=thuộc thể thao, điền kinh;leader=người lãnh đạo;receive=nhận được;associate=liên quan;reach=đạt đến;stage=giai đoạn;simply=đơn giản là;reason=lý do;officer=quan chức;occur=xảy ra;ever-increasing=ngày càng tăng;become=trở thành;improve=cải thiện;maintain=duy trì;active=năng động, tích cực;profession=nghề nghiệp;indication=dấu hiệu;grow=tăng trưởng;relate=liên quan đến;available=có sẵn;content=nội dung;western=thuộc phương Tây;prepare=chuẩn bị;early=sớm, đầu;result=dẫn đến, kết quả;merely=chỉ là;led=đã dẫn đến;role=vai trò;area=lĩnh vực, khu vực;quite=khá;seen=được xem là;see=xem / (see fit) thấy phù hợp;fit=phù hợp / khỏe mạnh;unless=trừ khi;international=quốc tế;revenue-generating=tạo ra doanh thu;place=nơi / (in place) đã có sẵn;upon=trên, khi;ahead=phía trước, sắp tới;brought=đã mang lại / (brought about) gây ra;care=chăm sóc;change=thay đổi, sự thay đổi;problem=vấn đề;group=nhóm;healthy=lành mạnh;call=kêu gọi;already=đã, sẵn có;pe=giáo dục thể chất (Physical Education);degree=bằng cấp (đại học);world=thế giới;century=thế kỷ;exercise=tập thể dục;football=bóng đá;program=chương trình;lead=dẫn đến, dẫn đầu;give=đưa ra, trao;fact=sự thật, thực tế;within=trong vòng, bên trong;during=trong suốt;better=tốt hơn, tốt hơn trước;high=cao;still=vẫn;person=người;second=thứ hai;however=tuy nhiên;make=làm, tạo ra;type=loại;country=quốc gia;science=khoa học;mid=giữa;the=(mạo từ) cái, những;to=đến, để;from=từ;and=và;are=thì, là (số nhiều);as=như, với tư cách là;with=với;this=này;of=của;in=trong, ở;well=tốt (as well as = cũng như);most=hầu hết;other=khác;were=đã là, đã bị (quá khứ số nhiều);for=cho, vì;after=sau khi;one=một;these=những cái này;was=đã là, đã bị;that=rằng, đó;so=vì vậy, rất;many=nhiều;who=người mà;had=đã có;been=đã (được/bị);saw=nhìn nhận, xem là;by=bởi, bằng;australia=nước Úc;australians=người Úc;australian=thuộc Úc / người Úc;american=thuộc Mỹ;english=thuộc Anh;a=một;an=một;new=mới;their=của họ;first=đầu tiên;two=hai;is=thì, là;at=tại, ở;now=bây giờ;it=nó;rupert=Rupert (tên người);murdoch=Murdoch (tỷ phú truyền thông);his=của anh ấy;having=đã (mua); có;no=không, không có;such=như vậy;would=sẽ, có thể;he=anh ấy;have=có;they=họ;can=có thể;into=vào trong;or=hoặc;will=sẽ;only=chỉ, duy nhất;if=nếu;be=thì, là, được;those=những cái đó;where=nơi mà;on=trên, về;given=được đưa ra;when=khi;has=có;not=không;about=về;all=tất cả;complete=hoàn thành, điền vào;flow=dòng chảy, quy trình;chart=sơ đồ;below=bên dưới;do=làm;following=sau đây;statements=các câu phát biểu;statement=câu phát biểu;agree=đồng ý, khớp với;information=thông tin;reading=bài đọc;passage=đoạn văn;write=viết;generally=nói chung;regarded=được xem là;profitable=sinh lợi, có lãi;investment=sự đầu tư;personal=cá nhân;interest=sự quan tâm, lợi ích;interests=sở thích, lợi ích;range=phạm vi, nhiều loại;linked=có liên quan;too=quá, cũng;much=nhiều;attention=sự chú ý;medicine=y học, thuốc;inevitable=không thể tránh khỏi;priorities=những ưu tiên;spending=việc chi tiêu;existing=hiện có;unsuitable=không phù hợp;considerably=đáng kể;lot=nhiều (a lot of = rất nhiều);people=mọi người;being=là, được;introduction=sự đưa vào, giới thiệu;special=đặc biệt;identification=sự xác định;alternative=thay thế, khác;sports=thể thao;degrees=bằng cấp;societies=các xã hội;governments=các chính phủ;leaders=các nhà lãnh đạo;professionals=người làm chuyên môn;programs=chương trình;associated=liên quan;reaching=đạt tới;reasons=lý do;changed=đã thay đổi;ever=từng, bao giờ;costs=chi phí;groups=các nhóm;calling=kêu gọi;designed=được thiết kế;commenced=đã bắt đầu;initiatives=các sáng kiến;providing=việc cung cấp;prepared=được chuẩn bị;remains=vẫn còn;developing=đang phát triển;options=các lựa chọn;domains=các lĩnh vực;broadened=đã mở rộng;opportunities=các cơ hội;confirmed=đã khẳng định;processes=các quy trình;strategies=các chiến lược;paths=các con đường;extending=mở rộng;delivering=thực hiện;responded=đã đáp lại;satisfying=làm hài lòng;functioned=đã vận hành;functioning=đang vận hành;hospitals=bệnh viện;really=thực sự;addressed=được giải quyết;players=người tham gia chủ chốt;skills=kỹ năng;leading=dẫn đến;increased=được tăng lên;decades=các thập kỷ;professions=các nghề;preventive=phòng ngừa;profit=lợi nhuận;suitable=phù hợp;general=chung;spend=chi tiêu;exist=tồn tại;priority=sự ưu tiên;introduce=đưa vào, giới thiệu;identified=được xác định;provides=cung cấp;graduate's=của sinh viên tốt nghiệp;ii=thứ hai (World War II = Thế chiến thứ hai);s=’s: sở hữu cách hoặc viết tắt của is;st=viết tắt (street / saint);maria=Maria (tên người);costa=Costa (họ);brisbane=Brisbane (thành phố ở Úc);she=cô ấy;her=của cô ấy;classmates=bạn cùng lớp;classmate=bạn cùng lớp;applied=đã nộp đơn;apply=nộp đơn, xin việc;teaching=việc giảng dạy;positions=vị trí công việc;position=vị trí công việc;but=nhưng;felt=cảm thấy;instead=thay vào đó;took=đã nhận, đã lấy;temporary=tạm thời;while=trong khi;short=ngắn;nutrition=dinh dưỡng;eighteen=mười tám;months=tháng;local=địa phương;hired=thuê, tuyển;run=điều hành, tổ chức;patients=bệnh nhân;although=mặc dù;salary=lương;than=hơn (so sánh);friends=bạn bè;became=đã trở thành;says=nói;work=công việc;far=xa, hơn nhiều;more=hơn, nhiều hơn;rewarding=đáng giá, mang lại thỏa mãn;plans=có kế hoạch;plan=kế hoạch;expand=mở rộng;next=tiếp theo;year=năm;which=điều đó, cái mà;may=có thể;create=tạo ra;certain=chắc chắn;managerial=thuộc quản lý;riverside=Riverside (tên chương trình, ven sông);youth=thanh thiếu niên;began=đã bắt đầu;survey=cuộc khảo sát;found=đã phát hiện;nearly=gần như;three=ba;children=trẻ em;overweight=thừa cân;volunteers=tình nguyện viên;volunteer=tình nguyện viên;borrowed=mượn;halls=hội trường, sảnh;rising=đang tăng;numbers=số lượng;participants=người tham gia;participation=sự tham gia;meant=có nghĩa là;means=có nghĩa là;hire=thuê, tuyển;qualified=có trình độ, đủ tiêu chuẩn;instructors=người hướng dẫn;instructor=người hướng dẫn;grant=khoản tài trợ;bank=ngân hàng;then=sau đó;paid=đã trả;purpose-built=được xây dựng chuyên dụng;since=kể từ;formed=đã hình thành;partnerships=quan hệ hợp tác;doctors=bác sĩ;refer=giới thiệu, chuyển đến;directly=trực tiếp;recently=gần đây;organisers=người tổ chức;online=trực tuyến;booking=việc đặt chỗ;system=hệ thống;rural=nông thôn;using=bằng cách sử dụng;mobile=di động;van=xe tải nhỏ;maria's=của Maria;wanted=muốn;left=đã rời bỏ;order=mục đích (in order to = để);less=ít hơn;years=năm;runs=điều hành;heart=tim;unhappy=không hài lòng;definitely=chắc chắn;like=muốn, thích;director=giám đốc;shows=cho thấy;employs=thuê, tuyển dụng;employ=thuê, tuyển dụng;finished=đã hoàn thành;there=có, ở đó;them=họ, chúng;hard=khó;carefully=cẩn thận;practical=thực tế, thiết thực;gained=đạt được;extra=thêm, bổ sung;aim=mục đích;believes=tin rằng;real=thật sự;past=quá khứ;suffered=đã chịu, gặp phải;yet=tuy vậy;small=nhỏ;families=các gia đình;adult=người lớn;also=cũng;helps=giúp;habits=thói quen;starting=việc bắt đầu;always=luôn luôn;enough=đủ;bring=mang lại (bring in = tạo ra thu nhập);because=bởi vì").split(";").forEach(function(s){var i=s.indexOf("=");G[s.slice(0,i).trim()]=s.slice(i+1)});
+function find(w){w=w.toLowerCase().replace(/’/g,"'");
+ var c=[w,w.replace(/'s$/,""),w.replace(/ies$/,"y"),w.replace(/ied$/,"y"),w.replace(/es$/,""),w.replace(/s$/,""),w.replace(/ed$/,""),w.replace(/d$/,""),w.replace(/ing$/,""),w.replace(/ing$/,"e"),w.replace(/([a-z])\1ing$/,"$1"),w.replace(/ly$/,"")];
+ for(var i=0;i<c.length;i++)if(G[c[i]])return[c[i],G[c[i]]];return null}
+
+/* ---------- Data ---------- */
+// [word, pos, Vietnamese, example]
+var V=[
+["graduate","n/v","sinh viên tốt nghiệp; tốt nghiệp","She is a graduate of Sydney University."],
+["career","n","sự nghiệp, nghề nghiệp","He wants a career in sport."],
+["diverse","adj","đa dạng","The city has a diverse population."],
+["unfit","adj","không đủ sức khỏe, thể lực","Many men were unfit for the army."],
+["surplus","n","sự dư thừa","There is a surplus of teachers this year."],
+["qualification","n","bằng cấp, chứng chỉ","A degree is a useful qualification."],
+["identify","v","xác định, tìm ra","Doctors identify the problem early."],
+["employment","n","việc làm (nói chung)","Many graduates look for employment abroad."],
+["opportunity","n","cơ hội","This job is a great opportunity."],
+["invest","v","đầu tư","They invest money in new clubs."],
+["revenue","n","doanh thu","The club's revenue grew last year."],
+["demand","n/v","nhu cầu; đòi hỏi","There is a high demand for coaches."],
+["policy","n","chính sách","The government has a new health policy."],
+["expenditure","n","chi tiêu","Government expenditure on health is rising."],
+["treatment","n","sự điều trị","The treatment took two weeks."],
+["community","n","cộng đồng","The community built a new sports centre."],
+["potential","n","tiềm năng","The young player has great potential."],
+["dependency","n","sự phụ thuộc","We want to reduce dependency on medicine."],
+["productivity","n","năng suất","Exercise can improve productivity at work."],
+["promote","v","thúc đẩy, quảng bá","Schools promote a healthy lifestyle."],
+["motive","n","động cơ, lý do","His motive was to help the team."],
+["assess","v","đánh giá","Teachers assess students every term."],
+["oblige","v","buộc phải, bắt buộc","The law obliges schools to teach PE."],
+["institution","n","tổ chức, cơ sở (vd: cơ sở giáo dục)","Schools and universities are educational institutions."],
+["recreation","n","giải trí, thư giãn","Swimming is a popular recreation."],
+["unprecedented","adj","chưa từng có","The city had unprecedented growth."],
+["perspective","n","góc nhìn, quan điểm","From my perspective, sport is important."],
+["venture","n","dự án, thương vụ kinh doanh","The new venture made a profit."],
+["indicate","v","chỉ ra, cho thấy","Research indicates that exercise helps."],
+["challenge","n","thách thức","Climbing the mountain was a challenge."],
+["insufficient","adj","không đủ","The food on the table was insufficient."],
+["funding","n","nguồn tài trợ","The club needs more funding."],
+["initiate","v","khởi xướng","She initiated a health programme."],
+["reduce","v","giảm","Exercise can reduce stress."],
+["disadvantaged","adj","thiệt thòi","Free classes help disadvantaged children."],
+["contribution","n","sự đóng góp","His contribution to the team is great."]
 ];
-function icon(name){var i=document.createElement("i");i.className="ti ti-"+name;i.setAttribute("aria-hidden","true");return i}
-var g=document.getElementById("grid");
-for(var i=0;i<30;i++){
- var s=S[i]||{},li=document.createElement("li"),a=document.createElement("div");
- a.className="t"+(s.skill?" "+s.skill:"")+(s.href?" ok":" soon")+(s.title?" named":"");
- var sk=document.createElement("div");sk.className="sk";
- var lb0=document.createElement("span");lb0.className="lb";
- if(s.skill){lb0.appendChild(document.createElement("i"));lb0.appendChild(document.createTextNode(K[s.skill]))}else{lb0.textContent="Session"}
- sk.appendChild(lb0);
- (s.extras||[]).forEach(function(e){var c=document.createElement("a");c.className="chip";c.href=e.href;if(e.external){c.target="_blank";c.rel="noopener noreferrer"}if(e.icon)c.appendChild(icon(e.icon));c.appendChild(document.createTextNode(e.label));sk.appendChild(c)});
- var n=document.createElement("div");n.className="n";n.textContent=String(i+1).padStart(2,"0");
- var nm=document.createElement("div");nm.className="nm";
- var title=s.title||"To be announced";
- if(s.href){var l=document.createElement("a");l.href=s.href;l.textContent=title;nm.appendChild(l)}else{nm.textContent=title}
- a.append(sk,n,nm);
- var ft=document.createElement("div");ft.className="ft";
- var lb=document.createElement("span");lb.textContent=s.href?"Open session":"Coming soon";ft.appendChild(lb);
- if(s.href)ft.appendChild(icon("arrow-right"));
- a.appendChild(ft);li.appendChild(a);g.appendChild(li);
-}
+var VS={};V.forEach(function(v){VS[v[0]]=1;G[v[0]]=v[2].replace("; "," / ")}); // glossary always matches the vocab tab
+var E3=[20,22,25,26,28,32,33,34],E1=[0,3,4,5,7,10,14,18], // exercise 1 words (index in V)
+    E2=[ // [sentence with ___, answer]
+["Many young people leave university without a job, so they look for ___.","employment"],
+["A new sports company wants to ___ millions of dollars in football.","invest"],
+["The government spends too much money on hospitals. Health ___ is rising every year.","expenditure"],
+["There are too many teachers and not enough jobs. This is a ___ of teachers.","surplus"],
+["She finished her degree last year. She is now a ___ of the University of Sydney.","graduate"],
+["Doctors need to ___ the cause of the illness first.","identify"],
+["Walking every day can ___ a healthy lifestyle in the whole community.","promote"],
+["There is a big ___ for good coaches in Australia.","demand"]];
+var E4=[
+["Teachers ___ students' work every month.","assess"],
+["A university is an ___ where people study for a degree.","institution"],
+["Swimming and cycling are popular ___ activities.","recreation"],
+["He started a new business ___ with his brother.","venture"],
+["Learning to drive was a big ___ for her.","challenge"],
+["We cannot finish the project because we have ___ money.","insufficient"],
+["The sports club needs more ___ to build a new pool.","funding"],
+["Her ___ to the team helped them win the match.","contribution"]];
+var PT="Maria Costa is a graduate of a university in Brisbane. When she finished her studies in 2016, there was a surplus of sport science graduates, and many of them found it hard to identify a suitable career. Maria assessed her options carefully. Her motive was practical: she needed an income while she gained an extra qualification in nutrition, so she took a temporary job in a gym. Eighteen months later, a local hospital offered her employment running exercise classes for patients with diabetes, with the aim of reducing their dependency on medicine. Her salary is lower than that of her friends who became teachers, but she believes the work is a real contribution to the community. In the past, the hospital has suffered from insufficient funding, yet it hopes to invest in more classes next year, which may create new opportunities, although Maria is not certain that she will apply for a managerial role.";
+var PTQ=[
+["There were more sport science graduates than jobs when Maria finished university.","T","“a surplus of sport science graduates” = nhiều sinh viên hơn số việc làm."],
+["Maria left her gym job in order to study nutrition.","F","Bài nói cô ấy làm ở gym trong khi học thêm (“while she gained an extra qualification”)."],
+["Maria received the hospital job offer within two years of starting at the gym.","T","“Eighteen months later” = 1,5 năm, ít hơn hai năm."],
+["The hospital classes Maria runs are for people with heart disease.","F","Bài nói bệnh nhân bị diabetes (tiểu đường), không phải bệnh tim."],
+["Maria earns less than her friends who became teachers.","T","“her salary is lower than that of her friends who became teachers”."],
+["Maria's friends who became teachers are unhappy with their jobs.","NG","Bài chỉ so sánh lương, không nói bạn bè có hài lòng hay không."],
+["The hospital has always had enough money for its programmes.","F","“has suffered from insufficient funding” = từng thiếu kinh phí."],
+["Maria would like to become the hospital's director.","NG","Bài chỉ nhắc vai trò quản lý và Maria chưa chắc sẽ nộp đơn, không nhắc vị trí giám đốc."]];
+var PF="The Riverside Youth Sports Programme began in 2008 after a survey indicated that nearly one in three local children were unfit. At first, it was a small venture run by volunteers in borrowed school halls. By 2012, unprecedented demand from families obliged the council to hire qualified instructors. A grant then provided the funding for a purpose-built centre, which opened in 2015. Since then, the programme has formed partnerships with three hospitals, and doctors now refer children to it directly. Adult classes at the centre also generate revenue, which helps to reduce its dependency on council money. Organisers hope to promote healthy habits in rural areas by using a mobile van, and they see this as a major challenge for the community.";
+var PFQ=[
+["A survey shows that many local children are","","unfit","“were unfit”."],
+["Classes are led by","in borrowed school halls","volunteers|volunteer","“run by volunteers in borrowed school halls”."],
+["Unprecedented demand obliges the council to employ","","qualified instructors|instructors|instructor","“obliged the council to hire qualified instructors”."],
+["Funding from a grant pays for a","","purpose-built centre|purpose built centre|purpose-built center|purpose built center|centre|center","“provided the funding for a purpose-built centre”. Từ có gạch nối tính là 1 từ."],
+["Partnerships are formed with","so doctors can refer children","three hospitals|hospitals","“partnerships with three hospitals”."],
+["Adult classes bring in","for the centre","revenue","“generate revenue”."],
+["Plan to reach rural areas using a","","mobile van|van","“by using a mobile van”."]];
+var P=[
+"The professional career paths available to graduates from courses relating to human movement and sport science are as diverse as the graduate’s imagination. However, undergraduate courses with this type of content, in Australia as well as in most other Western countries, were originally designed as preparation programmes for Physical Education (PE) teachers.",
+"The initial programmes commenced soon after the conclusion of World War II in the mid-1940s. One of the primary motives for these initiatives was the fact that, during the war effort, so many of the men who were assessed for military duty had been declared unfit. The government saw the solution in the providing of Physical Education programmes in schools, delivered by better prepared and specifically educated PE teachers.",
+"Later, in the 1970s and early 1980s, the surplus of Australians graduating with a PE degree obliged institutions delivering this qualification to identify new employment opportunities for their graduates, resulting in the first appearance of degrees catering for recreation professionals. In many instances, this diversity of programme delivery merely led to degrees, delivered by physical educators, as a sideline activity to the production of PE teachers.",
+"Whilst the need to produce Physical Education teachers remains a significant social need, and most developed societies demand the availability of quality leisure programmes for their citizens, the career options of graduates within this domain are still developing. The two most evident growth domains are in the area of the professional delivery of sport, and the role of a physical lifestyle for community health.",
+"The sports industry is developing at an unprecedented rate of growth. From a business perspective, sport is now seen as an area with the potential for high returns. It is quite significant that the businessman Rupert Murdoch broadened his business base from media to sport, having purchased an American baseball team and an Australian Rugby League competition, as well as seeking opportunities to invest in an English football club. No business person of such international stature would see fit to invest in sport unless he was satisfied that this was a sound business venture with ideal revenue-generating opportunities.",
+"These developments have confirmed sport as a business with professional management structures, marketing processes, and development strategies in place. They have indicated new and developing career paths for graduates of human movement science, sport science, exercise science and related degrees. Graduates can now visualise career paths extending into such diverse domains as sport management, sport marketing, event and facility management, government policy development pertaining to sport, sport journalism, sport psychology, and sport or athletic coaching.",
+"Business leaders will only continue their enthusiasm for sport if they receive returns for their money. Such returns will only be forthcoming if astute, enthusiastic and properly educated professionals are delivering the programs that earn appropriate financial returns. The successful universities of the 21st century will be those that have responded to this challenge by delivering such degrees.",
+"A second professional growth area for this group of graduates is associated with community health. The increasing demand for government expenditure within health budgets is reaching the stage where most governments are simply unable to function in a manner that is satisfying their constituents. One of the primary reasons for this problem is the unhelpful emphasis on treatment in medical care programmes. Governments have traditionally given their senior health official the title of ‘Minister for Health’, when in fact this officer has functioned as ‘Minister for Sickness and the Construction of Hospitals’. Government focus simply has to change. If the change is not brought about for philosophical reasons, it will occur naturally, because insufficient funding will be available to address the ever-increasing costs of medical support.",
+"Graduates of human movement, exercise science and sport science have the potential to become major players in this shift in policy focus. It is these graduates who already have the skills, knowledge and understanding to initiate community health education programmes to reduce cardio-vascular disease, to reduce medical dependency upon diabetes, to improve workplace health leading to increased productivity, to initiate and promote programmes of activity for the elderly that reduce medical dependency, and to maintain an active lifestyle for the unemployed and disadvantaged groups in society. This is the graduate that governments will be calling upon to shift the community focus from medical dependency to healthy lifestyles in the decades ahead.",
+"The career paths of these graduates are developing at a pace that is not evident in other professions. The contribution that these graduates can make to society, and the recognition of this contribution is at an unprecedented high, and all indications are that it will continue to grow."];
+// flow chart: [before, after, accepted answers, evidence]
+var FL=[
+["A lot of people identified as being","","unfit","Đoạn 2: “…declared unfit.”"],
+["Introduction of PE to","","schools|school","Đoạn 2: PE programmes in schools."],
+["Special training programmes for","","teachers|pe teachers","Đoạn 2: “…specifically educated PE teachers.”"],
+["","of PE graduates","surplus","Đoạn 3: “the surplus of Australians graduating with a PE degree”."],
+["Identification of alternative","","employment opportunities|employment opportunity","Đoạn 3: “identify new employment opportunities”."]];
+// T/F/NG: [statement, answer, evidence]
+var TF=[
+["Sport is generally regarded as a profitable area for investment.","T","Đoạn 5: sport has “potential for high returns”, a “sound business venture”."],
+["Rupert Murdoch has a personal as well as a business interest in sport.","NG","Đoạn 5 chỉ nói về lý do kinh doanh, không nói về sở thích cá nhân."],
+["The range of career opportunities available to sport graduates is increasing.","T","Đoạn 6: “new and developing career paths”."],
+["The interests of business and the interests of universities are linked.","T","Đoạn 7: business needs educated professionals, so universities must respond."],
+["Governments have been focusing too much attention on preventative medicine.","F","Đoạn 8: họ tập trung quá nhiều vào treatment (chữa bệnh), không phải phòng bệnh."],
+["It is inevitable that government priorities for health spending will change.","T","Đoạn 8: “it will occur naturally” (vì thiếu tiền)."],
+["Existing degree courses are unsuitable for careers in community health.","F","Đoạn 9: graduates “already have the skills, knowledge and understanding”."],
+["Funding for sport science and related degrees has been increased considerably.","NG","Bài không nói gì về tiền tài trợ cho các khóa học này."]];
+
+/* ---------- Helpers ---------- */
+function $(s,r){return(r||document).querySelector(s)}
+function wrap(s){return s.replace(/[A-Za-z]+(?:[-’'][A-Za-z]+)*/g,function(m){var f=find(m);return'<span class="w'+(f&&VS[f[0]]?" v":"")+'">'+m+'</span>'})}
+function opt(a,sel){return a.map(function(x){return'<option value="'+x+'">'+x+'</option>'}).join("")}
+function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function norm(s){return(s||"").toLowerCase().replace(/\s+/g," ").trim()}
+
+/* ---------- Tab 1: vocabulary ---------- */
+function vrow(v){return'<div class="vw"><button class="sp" data-s="'+v[0]+'" aria-label="Nghe '+v[0]+'">🔊</button><div><b>'+v[0]+'</b> <i>('+v[1]+')</i> <span class="vn">– '+v[2]+'</span><span class="e">'+v[3]+'</span></div></div>'}
+function tabVocab(){
+ return'<div class="pg"><p class="note">'+V.length+' từ cần biết trước khi đọc, chia 2 phần. Bấm 🔊 để nghe (British English). Trong bài đọc, các từ này được gạch chân xanh.</p><button class="tg" id="hv">Ẩn nghĩa để tự kiểm tra</button><div id="vl"><div class="ex"><h3>Phần 1 (1–20)</h3>'+V.slice(0,20).map(vrow).join("")+'</div><div class="ex"><h3>Phần 2 (21–'+V.length+')</h3>'+V.slice(20).map(vrow).join("")+'</div></div></div>'}
+
+/* ---------- Tab 2: practice ---------- */
+var sub=1,pane="p";
+function item(id,n,q,ctl,ans,ev){return'<div class="it" data-k="'+id+'" data-a="'+ans+'"><div class="q"><span class="n">'+n+'</span><span>'+q+'</span></div>'+ctl+'<div class="ev" data-e="'+(ev||"")+'"></div></div>'}
+function card(id,h,ins,body,extra){return'<section class="ex" id="'+id+'"><h3>'+h+'<span class="sc" hidden></span></h3><p class="ins">'+ins+'</p>'+(extra||"")+body+'<div class="btns"><button class="pri" data-c="'+id+'">Check</button><button data-r="'+id+'">Try again</button></div></section>'}
+function seg(att,cur,vals,labels){return'<nav class="sw'+(att=="data-pane"?" r":"")+'">'+labels.map(function(l,i){return'<button '+att+'="'+vals[i]+'"'+(vals[i]==cur?' class="on"':"")+'>'+l+'</button>'}).join("")+'</nav>'}
+function sel(ph,o){return'<select><option value="">'+ph+'</option>'+opt(o)+'</select>'}
+var TXI='<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer">';
+function pills(k){return'<div class="opts">'+["T|TRUE","F|FALSE","NG|NOT GIVEN"].map(function(o){var q=o.split("|");return'<label class="pill"><input type="radio" name="'+k+'" value="'+q[0]+'"><span>'+q[1]+'</span></label>'}).join("")+'</div>'}
+function matchCard(id,pf,idx,h){var ms=idx.map(function(i){return V[i][2]}).sort();return card(id,h,"Chọn nghĩa tiếng Việt đúng cho mỗi từ.",idx.map(function(i,j){return item(pf+j,j+1,"<b>"+V[i][0]+"</b>",sel("– chọn nghĩa –",ms),V[i][2])}).join(""))}
+function gapCard(id,pf,arr,h){var w=arr.map(function(x){return x[1]}).sort();return card(id,h,"Chọn từ phù hợp để điền vào chỗ trống. Mỗi từ dùng một lần.",arr.map(function(x,j){return item(pf+j,j+1,x[0].replace("___","<b>_____</b>"),sel("– chọn từ –",w),x[1])}).join(""),'<div class="box">'+w.map(function(x){return"<span>"+x+"</span>"}).join("")+'</div>')}
+function tabPractice(){
+ var h=seg("data-sub",sub,[1,2,3],["Từ vựng","Dạng T/F/NG","Dạng Flowchart"]),b;
+ if(sub==1)b=matchCard("e1","a",E1,"Exercise 1: Match (Part 1)")+gapCard("e2","b",E2,"Exercise 2: Complete the sentences (Part 1)")+matchCard("e3","c",E3,"Exercise 3: Match (Part 2)")+gapCard("e4","d",E4,"Exercise 4: Complete the sentences (Part 2)");
+ else if(sub==2)b=card("e5","Exercise 5: TRUE / FALSE / NOT GIVEN","Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN.",PTQ.map(function(x,j){return item("g"+j,j+1,wrap(x[0]),pills("g"+j),x[1],x[2])}).join(""),'<div class="pt">'+wrap(PT)+'</div>');
+ else b=card("e6","Exercise 6: Flowchart completion","Choose NO MORE THAN TWO WORDS from the text.",'<div class="fl">'+PFQ.map(function(x,j){return item("h"+j,j+1,wrap(x[0])+" <b>……</b> "+wrap(x[1]),TXI,x[2],x[3])}).join("")+'</div>','<div class="pt">'+wrap(PF)+'</div>');
+ return h+'<div class="pg">'+b+'</div>'}
+
+/* ---------- Tab 3: reading ---------- */
+function tabRead(){
+ var p=P.map(function(t,i){return'<p><span class="pn">'+(i+1)+'</span>'+wrap(t)+'</p>'}).join("");
+ var f=FL.map(function(x,i){return item("f"+i,i+1,"<b>STEP "+(i+1)+":</b> "+wrap(x[0])+" "+"<b>……</b> "+wrap(x[1]),'<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+(i+1)+'">',x[2],x[3])}).join("");
+ var t=TF.map(function(x,i){var k="t"+i,n=i+6;return item(k,n,wrap(x[0]),'<div class="opts">'+["T|TRUE","F|FALSE","NG|NOT GIVEN"].map(function(o){var q=o.split("|");return'<label class="pill"><input type="radio" name="'+k+'" value="'+q[0]+'"><span>'+q[1]+'</span></label>'}).join("")+'</div>',x[1],x[2])}).join("");
+ return seg("data-pane",pane,["p","q"],["Bài đọc","Câu hỏi 1–13"])+'<div class="rd" data-v="'+pane+'"><div class="rp"><h2>Sport Science in Australia</h2><p class="note">Bấm vào bất kỳ từ nào để xem nghĩa. Từ gạch chân xanh là từ đã học ở tab 1.</p>'+p+'</div><div class="rq">'+
+ card("q1","Questions 1–5: Flowchart completion","Complete the flow chart below.<br>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",'<p class="note">The history of sport and physical science in Australia</p><div class="fl">'+f+'</div>')+
+ card("q2","Questions 6–13: TRUE / FALSE / NOT GIVEN","Do the following statements agree with the information given in The Reading Passage? Write:<br><b>TRUE</b> if the statement agrees with the information<br><b>FALSE</b> if the statement contradicts the information<br><b>NOT GIVEN</b> if there is no information on this",t)+'</div></div>'}
+
+/* ---------- Render + state ---------- */
+var tabs=[["Từ vựng",tabVocab],["Bài tập",tabPractice],["Reading",tabRead]];
+function show(){
+ var n=Math.min(Math.max(parseInt(location.hash.slice(1))||1,1),3);
+ $("#tabs").innerHTML=tabs.map(function(t,i){return'<a href="#'+(i+1)+'"'+(i+1==n?' class="on" aria-current="page"':"")+">"+(i+1)+". "+t[0]+"</a>"}).join("");
+ $("#m").innerHTML=tabs[n-1][1]();tip();
+ document.querySelectorAll(".it").forEach(function(it){var v=sv[it.dataset.k];if(v==null)return;var c=$("select,input[type=text]",it);if(c)c.value=v;else{var r=$('input[value="'+v+'"]',it);if(r)r.checked=true}});
+ document.querySelectorAll(".ex").forEach(function(c){if(sv["done-"+c.id])check(c)})}
+function val(it){var c=$("select,input[type=text]",it);if(c)return c.value;var r=$("input:checked",it);return r?r.value:""}
+function check(c){var ok=0,all=c.querySelectorAll(".it");
+ all.forEach(function(it){var v=norm(val(it)),good=it.dataset.a.split("|").indexOf(v)>-1||(it.dataset.a.toLowerCase()===v);
+  if(!v){it.className="it";$(".ev",it).textContent="";return}
+  it.className="it "+(good?"ok":"bad");if(good)ok++;
+  var e=$(".ev",it);e.textContent=(good?"✓ ":"✗ Đáp án: "+it.dataset.a.split("|")[0]+". ")+(it.querySelector(".ev").dataset.e||"")});
+ var s=$(".sc",c);s.hidden=false;s.textContent=ok+"/"+all.length;sv["done-"+c.id]=1;save()}
+function reset(c){c.querySelectorAll(".it").forEach(function(it){it.className="it";$(".ev",it).textContent="";var x=$("select,input[type=text]",it);if(x)x.value="";it.querySelectorAll("input:checked").forEach(function(r){r.checked=false});delete sv[it.dataset.k]});
+ $(".sc",c).hidden=true;delete sv["done-"+c.id];save()}
+
+/* ---------- Word tip ---------- */
+function tip(w,m){var t=$("#tp");document.querySelectorAll(".w.sel").forEach(function(x){x.classList.remove("sel")});
+ if(!w){t.hidden=true;return}
+ t.hidden=false;
+ t.innerHTML='<div><b>'+w+'</b> – '+(m?m[1]:'chưa có trong từ điển bài này. <a target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english-vietnamese/'+encodeURIComponent(w.toLowerCase())+'">Tra Cambridge</a>')+'</div><button class="x" aria-label="Đóng">✕</button>'}
+document.addEventListener("click",function(e){var t=e.target,w=t.closest&&t.closest(".w"),b;
+ if(w){document.querySelectorAll(".w.sel").forEach(function(x){x.classList.remove("sel")});w.classList.add("sel");var f=find(w.textContent);tip(w.textContent,f);w.classList.add("sel");return}
+ if(b=t.closest(".sp")){speak(b.dataset.s);return}
+ if(t.closest(".x")){tip();return}
+ if(b=t.closest("[data-c]")){check($("#"+b.dataset.c));return}
+ if(b=t.closest("[data-r]")){reset($("#"+b.dataset.r));return}
+ if(b=t.closest("[data-sub]")){sub=+b.dataset.sub;show();return}
+ if(b=t.closest("[data-pane]")){pane=b.dataset.pane;show();return}
+ if(t.id==="hv"){var l=$("#vl");l.classList.toggle("hide");t.textContent=l.classList.contains("hide")?"Hiện nghĩa":"Ẩn nghĩa để tự kiểm tra"}});
+document.addEventListener("change",function(e){var it=e.target.closest(".it");if(it){sv[it.dataset.k]=val(it);save()}});
+document.addEventListener("input",function(e){var it=e.target.closest(".it");if(it&&e.target.type==="text"){sv[it.dataset.k]=e.target.value;save()}});
+window.addEventListener("hashchange",show);
+show();
 })();
 </script>
 </body>
