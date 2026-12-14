@@ -139,6 +139,21 @@ mark::after{content:attr(data-q);font-size:9px;font-weight:600;background:var(--
 @media (min-width:760px){.tm{grid-template-columns:repeat(3,1fr)}}
 .tm.wide{grid-template-columns:1fr}
 @media (min-width:760px){.tm.wide{grid-template-columns:1fr 1fr}}
+.wr{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--ln2)}
+.wr label{display:block;margin:0 0 5px;font-size:.78rem;font-weight:600;color:var(--mut)}
+.wr textarea{display:block;width:100%;min-height:96px;padding:9px 11px;font:400 1rem/1.55 inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;resize:vertical}
+.wf{display:flex;align-items:center;gap:8px;margin-top:6px}
+.wf .wc{flex:1;font-size:.76rem;color:var(--mut)}
+.wf .sp{width:40px;height:40px}
+.wf .cl{min-height:40px;padding:4px 14px;font:500 .84rem inherit;color:var(--mut);background:var(--card);border:1.5px solid var(--line);border-radius:9px;cursor:pointer}
+.cpw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 16px}
+.cpy{min-height:44px;padding:6px 16px;font:500 .88rem inherit;color:var(--on);background:var(--acc);border:0;border-radius:11px;cursor:pointer}
+.cpm{font-size:.78rem;color:var(--mut)}
+.qv{margin:10px 0 4px;background:var(--card)}
+.qv .vgh{margin:12px 0 6px;font:600 .82rem "Bricolage Grotesque",Lexend,sans-serif;color:var(--mut)}
+.qv .vgh:first-child{margin-top:2px}
+.qv .vw .vn,.qv .vw .sline{margin-left:0}
+.vip.k{color:var(--acc);font-weight:600}
 </style>
 </head>
 <body>
@@ -354,6 +369,8 @@ var PR=[
  {
   "speak": true,
   "tab": "Speaking 2",
+  "sk": "s7-speaking2-v1",
+  "write": true,
   "q": "Speaking 2: which accommodation would you prefer?",
   "tt": "Mẫu câu nêu ý kiến",
   "wide": true,
@@ -498,6 +515,72 @@ var PR=[
     "ˈmesi",
     "bừa bộn",
     "The shared kitchen can get messy."
+   ],
+   [
+    "reliable",
+    "rɪˈlaɪəbl",
+    "đáng tin cậy, ổn định",
+    "I need a reliable internet connection."
+   ],
+   [
+    "commute",
+    "kəˈmjuːt",
+    "đi lại hằng ngày (đến trường/chỗ làm)",
+    "My commute to the university takes an hour."
+   ],
+   [
+    "suitcase",
+    "ˈsuːtkeɪs",
+    "va li",
+    "I arrived with only one suitcase."
+   ],
+   [
+    "security",
+    "sɪˈkjʊərəti",
+    "an ninh, sự an toàn",
+    "The building has good security."
+   ],
+   [
+    "corridor",
+    "ˈkɒrɪdɔː",
+    "hành lang",
+    "The corridor is long and quiet."
+   ],
+   [
+    "view",
+    "vjuː",
+    "tầm nhìn, cảnh",
+    "My room has a nice view of the park."
+   ],
+   [
+    "dirty",
+    "ˈdɜːti",
+    "bẩn",
+    "The bathroom was dirty."
+   ],
+   [
+    "menu",
+    "ˈmenjuː",
+    "thực đơn",
+    "The menu changes every week."
+   ],
+   [
+    "boring",
+    "ˈbɔːrɪŋ",
+    "nhàm chán",
+    "The same food every day is boring."
+   ],
+   [
+    "lonely",
+    "ˈləʊnli",
+    "cô đơn",
+    "He felt lonely in the new city."
+   ],
+   [
+    "focus",
+    "ˈfəʊkəs",
+    "tập trung",
+    "It is hard to focus when it's noisy."
    ]
   ],
   "time": [
@@ -544,6 +627,45 @@ var PR=[
     "sm": [
      "In my opinion, a short walk to lectures is more important. I don't want to get up early and travel for an hour every day. I can always use the library if the Wi-Fi is slow.",
      "For me, superfast Wi-Fi is more important. I study online a lot and I often join video classes. I don't mind a longer walk if the internet is reliable."
+    ],
+    "v": [
+     0,
+     1,
+     2,
+     3,
+     14,
+     22,
+     23,
+     16
+    ],
+    "c": [
+     [
+      "within walking distance",
+      "trong khoảng cách đi bộ",
+      "The library is within walking distance."
+     ],
+     [
+      "a reliable connection",
+      "kết nối ổn định",
+      "I need a reliable connection for video calls."
+     ],
+     [
+      "save time",
+      "tiết kiệm thời gian",
+      "A short walk saves time every day."
+     ]
+    ],
+    "i": [
+     [
+      "time is money",
+      "thời gian là vàng bạc",
+      "I live near the campus because time is money."
+     ],
+     [
+      "a stone's throw from",
+      "rất gần (chỉ cách một quãng ngắn)",
+      "My room is a stone's throw from the lecture hall."
+     ]
     ]
    },
    {
@@ -555,6 +677,42 @@ var PR=[
     "sm": [
      "I prefer to have them provided. It's easier when you arrive in a new city with only a suitcase. I won't have to buy them or carry them from home.",
      "I'd rather bring my own. I sleep better with my own pillow, and I know it's clean. It's also cheaper than paying extra for the room."
+    ],
+    "v": [
+     4,
+     5,
+     6,
+     17,
+     24
+    ],
+    "c": [
+     [
+      "pay extra",
+      "trả thêm tiền",
+      "I don't want to pay extra for sheets."
+     ],
+     [
+      "bring your own",
+      "tự mang theo",
+      "I'd rather bring my own pillow."
+     ],
+     [
+      "make life easier",
+      "làm cuộc sống dễ dàng hơn",
+      "Having sheets provided makes life easier."
+     ]
+    ],
+    "i": [
+     [
+      "travel light",
+      "đi đồ gọn nhẹ",
+      "I like to travel light, so I buy things when I arrive."
+     ],
+     [
+      "a home away from home",
+      "nơi thoải mái như ở nhà",
+      "My own pillow makes the room feel like a home away from home."
+     ]
     ]
    },
    {
@@ -566,6 +724,42 @@ var PR=[
     "sm": [
      "I like the idea. It's easy to carry heavy bags in and out, and I don't have to use the stairs every day. But it might be noisy because people walk past the window.",
      "I'm not very keen on it. I'd worry about security and about noise from the corridor. I'd prefer a room on a higher floor with a nice view."
+    ],
+    "v": [
+     7,
+     13,
+     25,
+     26,
+     27
+    ],
+    "c": [
+     [
+      "carry heavy bags",
+      "xách đồ nặng",
+      "It is easy to carry heavy bags to a ground-floor room."
+     ],
+     [
+      "worry about security",
+      "lo lắng về an ninh",
+      "I'd worry about security on the ground floor."
+     ],
+     [
+      "have a nice view",
+      "có tầm nhìn đẹp",
+      "I'd like a room that has a nice view."
+     ]
+    ],
+    "i": [
+     [
+      "keep an eye on",
+      "trông chừng",
+      "It's hard to keep an eye on my things on the ground floor."
+     ],
+     [
+      "to be on the safe side",
+      "cho chắc ăn",
+      "I'd choose a higher floor to be on the safe side."
+     ]
     ]
    },
    {
@@ -577,6 +771,41 @@ var PR=[
     "sm": [
      "To be honest, it doesn't matter much to me. I only use the bathroom for a short time each day. Sharing is cheaper too, and it's part of student life.",
      "Yes, I'd be unhappy about it. I like my privacy, and I'd worry about the bathroom being dirty or busy in the morning. I'd pay a bit more to have my own."
+    ],
+    "v": [
+     8,
+     18,
+     12,
+     28
+    ],
+    "c": [
+     [
+      "share a bathroom with",
+      "dùng chung phòng tắm với",
+      "I share a bathroom with three students."
+     ],
+     [
+      "have your own bathroom",
+      "có phòng tắm riêng",
+      "I'd pay more to have my own bathroom."
+     ],
+     [
+      "keep the bathroom clean",
+      "giữ phòng tắm sạch sẽ",
+      "It's hard to keep the bathroom clean when many people use it."
+     ]
+    ],
+    "i": [
+     [
+      "it's not a big deal",
+      "không có gì to tát",
+      "Sharing is not a big deal for me."
+     ],
+     [
+      "not my cup of tea",
+      "không phải sở thích của tôi",
+      "Sharing a bathroom is not my cup of tea."
+     ]
     ]
    },
    {
@@ -588,6 +817,42 @@ var PR=[
     "sm": [
      "I think it's a great idea. I'm not a good cook, and I don't have much time during the week. It also helps me plan my budget.",
      "I'm not sure about it. I like to choose what I eat, and I enjoy cooking for myself. The food can also get boring if the menu is the same every week."
+    ],
+    "v": [
+     9,
+     19,
+     20,
+     29,
+     30
+    ],
+    "c": [
+     [
+      "stick to a budget",
+      "giữ đúng ngân sách",
+      "Meals included help me stick to a budget."
+     ],
+     [
+      "save money",
+      "tiết kiệm tiền",
+      "Cooking for myself saves money."
+     ],
+     [
+      "eat out",
+      "ăn ngoài",
+      "I can't afford to eat out every day."
+     ]
+    ],
+    "i": [
+     [
+      "a piece of cake",
+      "dễ như ăn bánh",
+      "Cooking is not a piece of cake for me."
+     ],
+     [
+      "cost an arm and a leg",
+      "rất đắt",
+      "Eating out costs an arm and a leg."
+     ]
     ]
    },
    {
@@ -599,6 +864,44 @@ var PR=[
     "sm": [
      "The main advantage is that it's easy to make friends. You can study together and share ideas. The disadvantage is that it can be noisy, especially at night.",
      "It's fun and you never feel lonely. On the other hand, you have less privacy, and the kitchen can get messy. It can also be hard to focus before exams."
+    ],
+    "v": [
+     10,
+     11,
+     15,
+     21,
+     31,
+     32,
+     12
+    ],
+    "c": [
+     [
+      "share ideas",
+      "chia sẻ ý tưởng",
+      "Students share ideas when they study together."
+     ],
+     [
+      "feel lonely",
+      "cảm thấy cô đơn",
+      "You never feel lonely in a big student house."
+     ],
+     [
+      "peace and quiet",
+      "sự yên tĩnh",
+      "I need peace and quiet before exams."
+     ]
+    ],
+    "i": [
+     [
+      "the more, the merrier",
+      "càng đông càng vui",
+      "I like a big house: the more, the merrier."
+     ],
+     [
+      "have the best of both worlds",
+      "tận hưởng cả hai điều tốt",
+      "With a private room and a shared kitchen, you have the best of both worlds."
+     ]
     ]
    }
   ]
@@ -2645,9 +2948,30 @@ var mn=document.getElementById("mn"),st=document.getElementById("st"),ab=documen
 var cur=null;
 
 function speakBtn(txt,lab){var b=el("button","sp","🔊");b.type="button";b.setAttribute("aria-label",lab);
- b.onclick=function(){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt.replace(/\([^)]*\)/g,"").replace(/\s+/g," ").trim());u.lang="en-GB";u.rate=.9;
+ b.onclick=function(){if(!window.speechSynthesis)return;speechSynthesis.cancel();var tx=String(typeof txt==="function"?txt():txt);if(!tx.trim())return;var u=new SpeechSynthesisUtterance(tx.replace(/\([^)]*\)/g,"").replace(/\s+/g," ").trim());u.lang="en-GB";u.rate=.9;
   var vs=speechSynthesis.getVoices().filter(function(v){return /^en[-_]GB/i.test(v.lang)});if(vs.length)u.voice=vs[0];speechSynthesis.speak(u)};return b}
 function sline(t){var d=el("div","vex sline");d.appendChild(el("span",null,t));d.appendChild(speakBtn(t,"Nghe câu"));return d}
+function vcard(w,kind){var c=el("div","vw"),top=el("div","vt");top.appendChild(el("b","vwd",w[0]));
+ var ip=el("span",kind?"vip k":"vip",kind||"/"+w[1]+"/");top.appendChild(ip);
+ var s1=speakBtn(w[0],"Nghe "+w[0]);s1.className+=" vs1";top.appendChild(s1);c.appendChild(top);c.appendChild(el("div","vn",w[2]));c.appendChild(sline(w[3]));return c}
+function qvocab(p,x){
+ var d=el("details","voc qv");d.open=true;
+ d.appendChild(el("summary",null,"Từ vựng bổ trợ · "+x.v.length+" từ · "+x.c.length+" collocations · "+x.i.length+" idioms"));
+ var b=el("div","vbody");
+ function grp(t,arr,kind){var h=el("h4","vgh",t);b.appendChild(h);var l=el("div","vlist");arr.forEach(function(w){l.appendChild(vcard(w,kind))});b.appendChild(l)}
+ grp("Từ vựng",x.v.map(function(i){return p.vocab[i]}));
+ grp("Collocations",x.c.map(function(w){return[w[0],"",w[1],w[2]]}),"collocation");
+ grp("Idioms",x.i.map(function(w){return[w[0],"",w[1],w[2]]}),"idiom");
+ d.appendChild(b);return d}
+function answerBox(p,k){
+ var w=el("div","wr"),lb=el("label",null,"Your answer (write 2–3 sentences, use the phrases above)"),ta=el("textarea");
+ ta.id="wa"+k;ta.rows=4;ta.placeholder="Write your answer here…";ta.spellcheck=false;ta.setAttribute("autocomplete","off");ta.setAttribute("autocapitalize","sentences");lb.htmlFor=ta.id;
+ ta.value=(p.saved&&p.saved["w"+k])||"";
+ var ft=el("div","wf"),wc=el("span","wc"),ls=speakBtn(function(){return ta.value},"Listen to your answer"),cl=el("button","cl","Clear");cl.type="button";
+ function cnt(){var n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+(n==1?" word":" words")}
+ function sv(){p.saved["w"+k]=ta.value;try{localStorage.setItem(p.sk,JSON.stringify(p.saved))}catch(e){}cnt()}
+ ta.addEventListener("input",sv);cl.onclick=function(){ta.value="";sv();ta.focus()};
+ ft.appendChild(wc);ft.appendChild(ls);ft.appendChild(cl);w.appendChild(lb);w.appendChild(ta);w.appendChild(ft);cnt();return w}
 function buildSpeak(p,idx){
  p.f=[];p.cls="";p.msg="";p.dur=0;
  var pn=el("div","panel");pn.id="pn"+(idx+1);pn.setAttribute("role","tabpanel");pn.setAttribute("aria-labelledby","tab"+(idx+1));
@@ -2658,13 +2982,20 @@ function buildSpeak(p,idx){
   top.appendChild(el("span","vn0",String(k+1)));top.appendChild(el("b","vwd",w[0]));top.appendChild(el("span","vip","/"+w[1]+"/"));
   var s1=speakBtn(w[0],"Nghe từ "+w[0]);s1.className+=" vs1";top.appendChild(s1);c.appendChild(top);
   c.appendChild(el("div","vn",w[2]));c.appendChild(sline(w[3]));vl.appendChild(c)});
- vb.appendChild(vl);vd.appendChild(vb);pn.appendChild(vd);
+ vb.appendChild(vl);vd.appendChild(vb);if(!p.qa[0].v)pn.appendChild(vd);
  pn.appendChild(el("h3","sh3",p.tt||"Cách nói giờ"));
  var tm=el("div","tm"+(p.wide?" wide":""));p.time.forEach(function(t){var c=el("div","tc"),sp=el("span",null,t[0]);c.appendChild(sp);c.appendChild(el("small",null,t[1]));c.appendChild(speakBtn(t[0],"Nghe "+t[0]));tm.appendChild(c)});pn.appendChild(tm);
  pn.appendChild(el("h3","sh3","Câu mẫu cho từng câu hỏi"));
  p.qa.forEach(function(x,k){var bx=el("div","qb"),qq=el("div","qq");qq.appendChild(el("span","vn0",String(k+1)));qq.appendChild(el("span",null,x.q));bx.appendChild(qq);
   var fr=el("div","frs");fr.appendChild(el("small",null,"Mẫu câu: "));x.fr.forEach(function(t){fr.appendChild(el("span","fr",t))});bx.appendChild(fr);
-  x.sm.forEach(function(t){bx.appendChild(sline(t))});pn.appendChild(bx)});
+  if(x.v)bx.appendChild(qvocab(p,x));
+  x.sm.forEach(function(t){bx.appendChild(sline(t))});
+  if(p.write)bx.appendChild(answerBox(p,k));pn.appendChild(bx)});
+ if(p.write){var cb=el("button","cpy","📋 Copy all my answers");cb.type="button";var cm=el("span","cpm");
+  cb.onclick=function(){var t=p.qa.map(function(x,k){return(k+1)+". "+x.q+"\n"+((p.saved["w"+k]||"").trim()||"(not written yet)")}).join("\n\n");
+   var ok=function(){cm.textContent="Copied."},no=function(){cm.textContent="Could not copy. Please select the text and copy it yourself."};
+   try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}};
+  var cw=el("div","cpw");cw.appendChild(cb);cw.appendChild(cm);pn.appendChild(cw)}
  mn.appendChild(pn);
  var tb=el("button",null,p.tab);tb.type="button";tb.id="tab"+(idx+1);tb.setAttribute("role","tab");tb.setAttribute("aria-controls",pn.id);
  tb.onclick=function(){select(idx,true)};tabs.appendChild(tb);p.tb=tb;p.pn=pn}
