@@ -105,13 +105,38 @@ button,.op,.co,.ni{touch-action:manipulation;-webkit-tap-highlight-color:transpa
 .hero h1{font-size:1.35rem}.hero.big h1{font-size:2.2rem}
 @media (max-width:360px){.q{gap:8px;padding:10px}.nb{width:26px;height:26px}.kb{font-size:1rem}}
 .back{flex:none;color:var(--mut);text-decoration:none;padding:4px 12px;border:1px solid var(--bd);border-radius:99px;font-size:.8rem;white-space:nowrap;background:var(--soft)}.back:hover{border-color:#6366f1}
+
+/* ===== phone-first layout ===== */
+html,body{height:100%;margin:0;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;width:100%;max-width:720px;margin:0 auto;grid-template-columns:none;background:var(--bg);box-shadow:none;border-left:1px solid var(--bd);border-right:1px solid var(--bd);min-width:0}
+.hd{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card)}
+.hd .ttl{flex:1;min-width:0;font-weight:800;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .pc{flex:none;font-size:.8rem;color:var(--mut);font-weight:700}
+.hd .ib{flex:none;padding:4px 10px;font-size:.95rem}
+.back{flex:none}
+#nav{flex:none;display:flex;flex-direction:row;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 12px 8px;background:var(--card);scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+#nav::-webkit-scrollbar{display:none}
+.ni{flex:none;padding:6px 12px;border:1.5px solid var(--bd);border-radius:99px;border-bottom:1.5px solid var(--bd);gap:6px;font-size:.82rem;background:var(--bg);white-space:nowrap}
+.ni.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.ni .cnt{font-size:.66rem;background:rgba(0,0,0,.08);color:inherit;padding:0 6px}.ni.on .cnt{background:rgba(255,255,255,.25)}.ni .cnt.full{background:#10b981;color:#fff}
+.prog{flex:none;height:3px;background:var(--soft);border-bottom:1px solid var(--bd)}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6366f1,#ec4899);transition:width .4s}
+main{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column}
+#view{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.wrap{padding:12px 12px calc(32px + env(safe-area-inset-bottom,0px))}
+.hero{padding:14px 16px;border-radius:14px}.hero h1{font-size:1.2rem;line-height:1.25}.hero p{font-size:.88rem;margin-top:4px}
+.hero.big{padding:28px 16px}.hero.big h1{font-size:2.1rem}.hero.big p{font-size:.95rem}
+.bh{margin:18px 0 6px}.bh h2{font-size:1rem;min-width:0}
 </style>
 </head>
 <body>
 <div id="app">
-<aside><div class="brand">🔎 ERROR HUNT<small>HIU · Skill Builder 2602</small></div><nav id="nav"></nav><div class="sf">Tiến độ toàn bài: <b id="pt">0%</b><div class="bar"><i id="pb"></i></div></div></aside>
-<main><div class="top"><a href="../" class="back">← All sessions</a><div class="tt" id="tt"></div><button class="ib" id="th">🌓</button></div><div id="view"></div></main>
+<header class="hd"><a href="../" class="back">← All sessions</a><div class="ttl">🔎 Error Hunt</div><b class="pc" id="pt">0%</b><button class="ib" id="th" aria-label="Sáng / tối">🌓</button></header>
+<nav id="nav"></nav>
+<div class="prog"><i id="pb"></i></div>
+<span id="tt" hidden></span>
+<main><div id="view"></div></main>
 </div>
+
 <script>
 var AL="abcdefgh";
 var D={
@@ -131,7 +156,7 @@ w:[["I very agree with this opinion.","✘ very agree → strongly agree"],["Spo
 "6b":[["Nowadays, many people spend their free time looking at screens.","These days, many people use their spare time on phones, TVs and computers."],["Some people think that doing sports or outdoor activities is a better way to use free time.","Many people believe that exercising or joining outdoor activities is a better choice for spending spare time."]],
 fc:[["Nowadays, many people spend there free time look at screens. I very agree that sports and outdoor activities is a better way. First, doing sports are good for our health. When we play badminton, our body become more strong. Also, stay away from screens help our eyes relax after study all day, they will easy feel tired if sit at home. Second, outdoor activities help us make more friend. For example, we can play football, swim or ride a bike. Beacuse it help us meet alot of peoples. In conclusion, sports is better than screens.","<ol><li>there → their</li><li>look → looking</li><li>I very agree → I strongly agree</li><li>activities is → are</li><li>doing sports are → doing sports is</li><li>our body become → our bodies become</li><li>more strong → stronger</li><li>Stay away… help → Staying away… helps</li><li>after study → after studying</li><li>comma splice sau relax → tách câu hoặc thêm liên từ</li><li>will easy feel → will easily feel</li><li>if sit at home → if they sit at home / if sitting at home</li><li>more friend → more friends</li><li>For example, we can play football, swim or ride a bike → ví dụ chung chung (liệt kê), thay bằng ví dụ cụ thể</li><li>Beacuse it help us meet alot of peoples → Because they help us meet a lot of people (thiếu mệnh đề chính, spelling, it/they, SV, a lot of, people)</li><li>(thêm) sports is → sports are; cả đoạn không chia đoạn</li></ol>"]]
 };
-var INFO='<div class="pn kb"><b class="k">🎯 Mục tiêu</b><ul><li>Nhận ra và sửa 5 nhóm lỗi ngữ pháp, từ vựng phổ biến nhất của lớp.</li><li>Viết ví dụ cụ thể, không chung chung, để chứng minh ý chính.</li><li>Paraphrase câu đề và dùng văn phong học thuật.</li><li>Tự soát lỗi bài của mình bằng bảng ký hiệu lỗi.</li></ul></div>';
+var INFO='<div class="pn kb"><b class="k">🎯 Mục tiêu</b><ul><li>Nhận ra và sửa 5 nhóm lỗi ngữ pháp, từ vựng phổ biến nhất của lớp.</li><li>Viết ví dụ cụ thể, không chung chung, để chứng minh ý chính.</li><li>Paraphrase câu đề và dùng văn phong học thuật.</li><li>Tự soát lỗi bài của mình trước khi nộp.</li></ul></div>';
 var S=[
 {id:"info",big:1,ic:"📋",t:"Thông tin",h:"ERROR HUNT",sub:"Nhận dạng và sửa lỗi trong Opinion Essay · HIU | Skill Builder 2602",c:"#6366f1",html:INFO,b:[]},
 {id:"warm",ic:"🔥",t:"Warm-up",h:"Warm-up · Which one is correct?",sub:"5 phút · Chỉ một câu đúng. Tìm câu đó và nói lỗi của 3 câu còn lại.",c:"#f97316",b:[["Bốn câu","w","l"]]},
@@ -167,7 +192,7 @@ function ansHTML(){var h='<div class="pn" style="--c:#64748b">Đối chiếu bà
    D[k].forEach(function(r,i){var mine=kind==="c"?ST[k+i]:NT[k+i],bad=/^(✘|Yếu|Fake|CS|P )/.test(r[1])&&kind!=="c";
     h+='<div class="q" style="--c:'+s.c+'"><div class="nb">'+(kind==="l"?AL[i]:i+1)+'</div><div class="qb"><div class="qt">'+r[0]+'</div><div class="an'+(bad?' bad':'')+'">'+(kind==="c"?'<b>Đáp án:</b> ':'')+r[1]+'</div>'+(mine&&mine.trim()?'<div class="mine"><b>Em đã chọn/viết:</b> '+esc(mine)+'</div>':'<div class="mine"><i>Em chưa làm câu này.</i></div>')+'</div></div>'})})});return h}
 function go(n,noHash){cur=n;var s=S[n],h='<div class="wrap" style="--c:'+s.c+'"><div class="hero'+(s.big?' big':'')+'"><h1>'+s.h+'</h1><p>'+s.sub+'</p></div>';
- if(s.kb)h+='<div class="pn kb"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><b class="k" style="flex:1">📘 Kiến thức'+(s.cz?' <small style="color:var(--mut);font-weight:500">· chạm để chọn đáp án đúng</small>':'')+'</b>'+(s.cz?'<button class="ib" data-cz>Hiện / Làm lại</button>':'')+'</div>'+clz(s)+'</div>';
+ if(s.kb)h+='<div class="pn kb"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><b class="k" style="flex:1">📘 Kiến thức'+(s.cz?'<small style="display:block;color:var(--mut);font-weight:500;font-size:.78rem;line-height:1.3">Chạm để chọn đáp án đúng</small>':'')+'</b>'+(s.cz?'<button class="ib" data-cz>Hiện / Làm lại</button>':'')+'</div>'+clz(s)+'</div>';
  if(s.html)h+=s.html;
  if(s.id==="end")h+=ansHTML();
  s.b.forEach(function(b){var k=b[1],kind=b[2];h+='<div class="bh"><h2>'+b[0]+(b[3]?' <small>· '+b[3]+'</small>':'')+'</h2></div>';D[k].forEach(function(r,i){h+=card(k,i,kind,r,s.c)})});
