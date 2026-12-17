@@ -20,13 +20,14 @@ main{max-width:1040px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
 .ey{margin:0 0 .6rem;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--br)}
 h1{margin:0 0 1.8rem;font:700 clamp(1.9rem,6vw,2.6rem)/1.1 Inter,system-ui,sans-serif;letter-spacing:-.025em}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.8rem}
-.t{--c:var(--mu);position:relative;display:flex;flex-direction:column;gap:.4rem;min-height:9.6rem;padding:1rem;border:1px solid var(--ln);border-radius:12px;background:var(--cd)}
+.grid li{display:flex}
+.t{flex:1;min-width:0;--c:var(--mu);position:relative;display:flex;flex-direction:column;gap:.4rem;min-height:9.6rem;padding:1rem;border:1px solid var(--ln);border-radius:12px;background:var(--cd)}
 .t.lr{--c:var(--lr)}.t.wr{--c:var(--wr)}.t.sp{--c:var(--sp)}.t.ex{--c:var(--ex)}
-.sk{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:1.5rem;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.sk{display:flex;align-items:flex-start;justify-content:space-between;gap:.4rem;min-height:1.5rem;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
 .lb{display:flex;align-items:center;gap:.45rem}
 .lb i{width:.5rem;height:.5rem;border-radius:50%;background:var(--c);display:inline-block}
 .n{margin-top:.1rem;font-size:1.9rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
-.nm{font-size:.85rem;font-weight:500;line-height:1.4}
+.nm{font-size:.85rem;font-weight:500;line-height:1.4;min-height:2.8em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nm a{color:inherit;text-decoration:none}
 .nm a::after{content:"";position:absolute;inset:0;border-radius:12px}
 .chip{position:relative;z-index:2;display:inline-flex;align-items:center;gap:.25rem;padding:.12rem .55rem;border:1px solid var(--c);border-radius:99px;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c);text-decoration:none;background:var(--cd)}
@@ -57,21 +58,22 @@ h1{margin:0 0 1.8rem;font:700 clamp(1.9rem,6vw,2.6rem)/1.1 Inter,system-ui,sans-
 <script>
 // To add a session: put its page in session-NN/index.html, then set href and title here.
 // skill: lr = listening/reading, wr = writing, sp = speaking (sets the colour and label); ex = extra practice.
+// label: optional text for the tag, if it differs from the skill name (e.g. "Reading, Speaking, Writing").
 // extras: small buttons at the top-right corner of the tile, e.g. {label:"Game",href:"https://...",icon:"device-gamepad-2",external:true} (external opens a new tab).
 // An entry with no href is shown as “Coming soon”.
 (function(){
 var K={lr:"Listening & Reading",wr:"Writing",sp:"Speaking",ex:"Practice"};
 var S=[
- {title:"IELTS Short Listening & Reading Practice",skill:"lr"},
- {title:"IELTS Short Writing Practice",skill:"wr",href:"session-02/"},
- {title:"IELTS Short Speaking Practice",skill:"sp",href:"session-03/",extras:[{label:"Game",href:"session-03/game/",icon:"device-gamepad-2"}]},
- {title:"Extra Practice",skill:"ex",href:"session-04/",extras:[{label:"Game",href:"https://wayground.com/admin/assessment/6b0d42b3b53dd2c0ceeb91b5?source=lesson_share",icon:"device-gamepad-2",external:true}]},
- {title:"Listening Practice 1–3",skill:"lr",href:"session-05/",extras:[{label:"Game",href:"https://wayground.com/activity/admin/quiz/6b0fedf090c766d257b6a181",icon:"device-gamepad-2",external:true}]},
- {title:"Listening 09",skill:"lr",href:"session-06/"},
- {title:"House and Home",skill:"lr",href:"session-07/"},
- {title:"Free Time and Activities",skill:"sp",href:"session-08/"},
- {title:"Snowboarding Star",skill:"lr",href:"session-09/"},
- {title:"Sport Science in Australia",skill:"lr",href:"session-10/"},
+ {title:"Short Listening & Reading",skill:"lr"},
+ {title:"Short Writing Practice",skill:"wr",href:"session-02/"},
+ {title:"Short Speaking Practice",skill:"sp",href:"session-03/",extras:[{label:"Game",href:"session-03/game/",icon:"device-gamepad-2"}]},
+ {title:"Extra Practice: Reading & Speaking",skill:"ex",href:"session-04/",extras:[{label:"Game",href:"https://wayground.com/admin/assessment/6b0d42b3b53dd2c0ceeb91b5?source=lesson_share",icon:"device-gamepad-2",external:true}]},
+ {title:"Listening Practice 1–3",skill:"lr",label:"Listening",href:"session-05/",extras:[{label:"Game",href:"https://wayground.com/activity/admin/quiz/6b0fedf090c766d257b6a181",icon:"device-gamepad-2",external:true}]},
+ {title:"Listening: Vocabulary & Transcript",skill:"lr",label:"Listening",href:"session-06/"},
+ {title:"Unit 2: Speaking & Listening",skill:"lr",label:"Listening & Speaking",href:"session-07/"},
+ {title:"Free Time & Activities",skill:"sp",label:"Speaking & Listening",href:"session-08/"},
+ {title:"Extra Reading, Speaking & Opinion Essay",skill:"lr",label:"Reading, Speaking, Writing",href:"session-09/"},
+ {title:"Reading: Sport Science in Australia",skill:"lr",label:"Reading",href:"session-10/"},
  {title:"Error Hunt: Opinion Essay",skill:"wr",href:"session-11/"}
 ];
 function icon(name){var i=document.createElement("i");i.className="ti ti-"+name;i.setAttribute("aria-hidden","true");return i}
@@ -81,7 +83,7 @@ for(var i=0;i<30;i++){
  a.className="t"+(s.skill?" "+s.skill:"")+(s.href?" ok":" soon")+(s.title?" named":"");
  var sk=document.createElement("div");sk.className="sk";
  var lb0=document.createElement("span");lb0.className="lb";
- if(s.skill){lb0.appendChild(document.createElement("i"));lb0.appendChild(document.createTextNode(K[s.skill]))}else{lb0.textContent="Session"}
+ if(s.skill){lb0.appendChild(document.createElement("i"));lb0.appendChild(document.createTextNode(s.label||K[s.skill]))}else{lb0.textContent="Session"}
  sk.appendChild(lb0);
  (s.extras||[]).forEach(function(e){var c=document.createElement("a");c.className="chip";c.href=e.href;if(e.external){c.target="_blank";c.rel="noopener noreferrer"}if(e.icon)c.appendChild(icon(e.icon));c.appendChild(document.createTextNode(e.label));sk.appendChild(c)});
  var n=document.createElement("div");n.className="n";n.textContent=String(i+1).padStart(2,"0");
