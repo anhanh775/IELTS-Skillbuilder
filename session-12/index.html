@@ -116,6 +116,13 @@ textarea{display:block;width:100%;font:inherit;font-size:.95rem;line-height:1.5;
 .box span{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:.84rem;background:var(--bg)}
 .core{color:var(--acc);font-size:.8rem}
 .lad .lx{flex-basis:100%;font-size:.86rem;font-style:italic;color:var(--mut);padding:0 4px}
+.wl .w{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.wl .w:hover,.wl .w.sel{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.wl .w:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.wtip{position:absolute;z-index:50;max-width:min(300px,calc(100vw - 16px));padding:10px 12px;background:var(--card);color:var(--ink);border:1.5px solid var(--acc);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.22);font-size:.92rem;line-height:1.5}
+.wtip .wt-w{font-size:1rem}.wtip .wt-p{opacity:.7;font-size:.85rem}
+.wtip .wt-m{display:block;margin-top:2px}
+.wtip .wt-e{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:.85rem;opacity:.8;font-style:italic}
 </style>
 </head>
 <body>
@@ -139,14 +146,35 @@ function hh(k,v){var s="s12|"+k+"|"+v,h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,c;
 var PC={r:["Từ vựng","Reading"],s:["Noun phrases","Details & reasons","Cue card"]};
 var off=[];(function(){var o=0;ACT.forEach(function(a,i){off[i]=o;o+=(a.k=="s"?3:a.k=="v"?1:2)})})();
 var V=[],VS={},G={};
-function setAct(a){V=[];ACT[a].VG.forEach(function(g){g[1].forEach(function(v){V.push(v)})});VS={};G={};if(ACT[a].k=="s"||ACT[a].k=="v")return;V.forEach(function(v){VS[v[0]]=1;G[v[0]]=1})}
+function setAct(a){CA=a;V=[];ACT[a].VG.forEach(function(g){g[1].forEach(function(v){V.push(v)})});VS={};G={};if(ACT[a].k=="s"||ACT[a].k=="v")return;V.forEach(function(v){VS[v[0]]=1;G[v[0]]=1})}
 function find(w){w=w.toLowerCase().replace(/’/g,"'");
  var c=[w,w.replace(/'s$/,""),w.replace(/ies$/,"y"),w.replace(/ied$/,"y"),w.replace(/es$/,""),w.replace(/s$/,""),w.replace(/ed$/,""),w.replace(/d$/,""),w.replace(/ing$/,""),w.replace(/ing$/,"e"),w.replace(/([a-z])\1ing$/,"$1"),w.replace(/ly$/,"")];
  for(var i=0;i<c.length;i++)if(G[c[i]])return[c[i],1];return null}
 
+/* ---------- Click-a-word dictionary (Reading 1: Country) ---------- */
+var WD={1:{"a":["det","một"],"an":["det","một"],"the":["det","(mạo từ xác định) cái, những"],"activities":["n","các hoạt động"],"add":["v","thêm vào"],"additionally":["adv","ngoài ra"],"adventure":["n","cuộc phiêu lưu, sự mạo hiểm"],"adventurers":["n","những người thích phiêu lưu"],"all":["det","tất cả"],"also":["adv","cũng"],"and":["conj","và"],"antoni":["tên riêng","Antoni Gaudí – kiến trúc sư nổi tiếng người Tây Ban Nha"],"arab":["adj","thuộc Ả Rập"],"are":["v","thì, là, ở (dạng của be)"],"arun":["tên địa danh","Wat Arun – Chùa Bình Minh nổi tiếng ở Bangkok"],"as":["prep/conj","như là; khi; vì"],"at":["prep","tại, ở"],"aussie":["n/adj","(thân mật) người Úc; thuộc nước Úc"],"australia":["tên riêng","nước Úc"],"available":["adj","có sẵn"],"background":["n","nền tảng, bối cảnh"],"bangkok":["tên riêng","Bangkok – thủ đô của Thái Lan"],"barcelona":["tên riêng","Barcelona – thành phố ở Tây Ban Nha"],"beach":["n","bãi biển"],"beaches":["n","các bãi biển"],"beautiful":["adj","đẹp"],"beauty":["n","vẻ đẹp"],"being":["v","đang là, được (dạng -ing của be)"],"best":["adj","tốt nhất"],"bike":["n","xe đạp"],"bit":["n","một chút (a bit of everything: một chút của mọi thứ)"],"blue":["adj","xanh dương (Blue Mountains: dãy núi ở Úc)"],"boast":["v","tự hào có, sở hữu"],"bondi":["tên địa danh","Bondi Beach – bãi biển nổi tiếng ở Sydney"],"burj":["tên địa danh","Burj Khalifa – tòa nhà cao nhất thế giới ở Dubai"],"khalifa":["tên địa danh","Burj Khalifa – tòa nhà cao nhất thế giới ở Dubai"],"cafecitos":["n","cà phê espresso nhỏ, đậm (kiểu Cuba)"],"calm":["adj","êm, lặng, yên bình"],"can":["modal","có thể"],"capital":["n","thủ đô"],"charm":["n","nét quyến rũ, sức hấp dẫn"],"city":["n","thành phố"],"clear":["adj","trong, rõ ràng"],"colosseum":["tên địa danh","Đấu trường La Mã (Colosseum)"],"corner":["n","góc (at every corner: ở khắp mọi nơi)"],"croissants":["n","bánh sừng bò (croissant)"],"crystal-clear":["adj","trong vắt như pha lê"],"cuban":["adj","thuộc Cuba"],"cultural":["adj","thuộc về văn hóa"],"culture":["n","văn hóa"],"daniel":["tên người","Daniel"],"department":["n","bộ phận; department store = cửa hàng bách hóa"],"desert":["n","sa mạc"],"dining":["n","việc ăn uống (fine dining: ẩm thực cao cấp)"],"display":["v","trưng bày"],"districts":["n","các khu, quận"],"diverse":["adj","đa dạng"],"drive":["n","đại lộ, con đường (Ocean Drive: đường ven biển nổi tiếng ở Miami)"],"dubai":["tên riêng","Dubai – thành phố ở UAE"],"east":["n/adj","phía đông"],"eateries":["n","quán ăn"],"eiffel":["tên địa danh","Tháp Eiffel ở Paris"],"emirates":["n","các tiểu vương quốc (United Arab Emirates = UAE)"],"emma":["tên người","Emma"],"enjoy":["v","thích, tận hưởng"],"enjoys":["v","thích, tận hưởng"],"escargot":["n","ốc sên (món ăn Pháp)"],"establishments":["n","cơ sở kinh doanh (nhà hàng, cửa hàng…)"],"every":["det","mỗi, mọi"],"everything":["pron","mọi thứ"],"evident":["adj","rõ ràng, dễ thấy"],"excellent":["adj","xuất sắc, tuyệt vời"],"experience":["n","trải nghiệm"],"experiences":["n","những trải nghiệm"],"explore":["v","khám phá"],"familia":["tên địa danh","Sagrada Familia – nhà thờ nổi tiếng của Gaudí ở Barcelona"],"sagrada":["tên địa danh","Sagrada Familia – nhà thờ nổi tiếng của Gaudí ở Barcelona"],"family-run":["adj","do gia đình điều hành"],"famous":["adj","nổi tiếng"],"fashion":["n","thời trang"],"favourites":["n","những thứ được yêu thích nhất"],"favourite":["adj/n","yêu thích"],"filled":["adj","đầy, chứa nhiều (filled with)"],"fine":["adj","tinh tế, cao cấp (fine dining)"],"florida":["tên riêng","Florida – bang của Mỹ"],"food":["n","đồ ăn, thức ăn"],"for":["prep","cho, dành cho; để"],"forum":["tên địa danh","Roman Forum – quảng trường La Mã cổ"],"french":["adj","thuộc Pháp"],"galeries":["tên địa danh","Galeries Lafayette – trung tâm thương mại nổi tiếng ở Paris"],"lafayette":["tên địa danh","Galeries Lafayette – trung tâm thương mại nổi tiếng ở Paris"],"gaudí":["tên riêng","Antoni Gaudí – kiến trúc sư người Tây Ban Nha"],"champs-élysées":["tên địa danh","Đại lộ Champs-Élysées – đại lộ nổi tiếng ở Paris"],"grand":["adj","to lớn, nguy nga (Grand Palace: Cung điện Hoàng gia ở Bangkok)"],"has":["v","có"],"he":["pron","anh ấy, ông ấy"],"heart":["n","trái tim; trung tâm"],"here":["adv","ở đây"],"historic":["adj","có ý nghĩa lịch sử, cổ kính"],"historical":["adj","thuộc về lịch sử"],"history":["n","lịch sử"],"houses":["n/v","những ngôi nhà; (v) chứa, có (Rome houses several designers: Rome có nhiều nhà thiết kế)"],"in":["prep","trong, ở"],"including":["prep","bao gồm"],"influence":["n","sự ảnh hưởng"],"interested":["adj","quan tâm, hứng thú"],"international":["adj","quốc tế"],"into":["prep","vào trong"],"introduction":["n","lời giới thiệu (needs little introduction: ai cũng biết)"],"is":["v","thì, là, ở (dạng của be)"],"italian":["adj","thuộc Ý"],"italy":["tên riêng","nước Ý"],"its":["det","của nó"],"itself":["pron","chính nó"],"japan":["tên riêng","Nhật Bản"],"japanese":["adj","thuộc Nhật Bản"],"john":["tên người","John"],"journey":["n","hành trình, chuyến đi"],"kaiseki":["n","kaiseki – bữa ăn truyền thống gồm nhiều món nhỏ của Nhật"],"known":["adj","được biết đến (known for: nổi tiếng về)"],"kyoto":["tên riêng","Kyoto – cố đô của Nhật Bản"],"laura":["tên người","Laura"],"like":["v/prep","thích; giống như"],"line":["v","xếp dọc theo, nằm san sát hai bên"],"little":["adj","ít, nhỏ"],"local":["adj","thuộc địa phương"],"located":["adj","nằm ở, tọa lạc tại"],"looking":["v","đang tìm, đang nhìn (look for: tìm kiếm)"],"lookout":["n","(on the lookout for: đang tìm kiếm)"],"louvre":["tên địa danh","Bảo tàng Louvre ở Paris"],"love":["v/n","yêu, rất thích; tình yêu"],"loves":["v","yêu, rất thích"],"lover":["n","người yêu thích (beach lover: người mê biển)"],"machiya":["n","machiya – nhà phố gỗ truyền thống ở Kyoto"],"malls":["n","trung tâm mua sắm"],"mango":["n","xoài"],"markets":["n","các khu chợ"],"matcha":["n","trà xanh matcha"],"miami":["tên riêng","Miami – thành phố ở bang Florida, Mỹ"],"mix":["n","sự pha trộn, sự kết hợp"],"modern":["adj","hiện đại"],"modernity":["n","tính hiện đại"],"mountains":["n","những ngọn núi, dãy núi"],"museum":["n","bảo tàng"],"museums":["n","các bảo tàng"],"natural":["adj","thuộc về tự nhiên"],"needs":["v","cần"],"nestled":["adj","nằm ẩn mình, nép mình"],"north-eastern":["adj","thuộc phía đông bắc"],"ocean":["n","đại dương"],"of":["prep","của"],"offer":["v","cung cấp, mang đến"],"offering":["v","đang cung cấp, mang đến"],"offers":["v","cung cấp, mang đến"],"on":["prep","trên, ở"],"or":["conj","hoặc"],"out":["adv","ra ngoài (try out: thử, trải nghiệm)"],"outdoor":["adj","ngoài trời"],"pad":["n","pad thai – món mì xào kiểu Thái"],"palace":["n","cung điện"],"paradise":["n","thiên đường"],"paris":["tên riêng","Paris – thủ đô của Pháp"],"particularly":["adv","đặc biệt là"],"past":["n","quá khứ"],"perfect":["adj","hoàn hảo, lý tưởng"],"plus":["conj","ngoài ra, thêm vào đó"],"prefer":["v","thích hơn"],"prides":["v","tự hào (prides itself on: tự hào về)"],"range":["n","hàng loạt, nhiều loại (a range of)"],"reflection":["n","sự phản ánh, hình ảnh phản chiếu"],"relax":["v","thư giãn"],"renowned":["adj","nổi tiếng"],"restaurants":["n","các nhà hàng"],"rice":["n","gạo, cơm"],"rich":["adj","phong phú; giàu có"],"roman":["adj","thuộc La Mã"],"rome":["tên riêng","Rome – thủ đô của Ý (tiếng Việt: Rô-ma)"],"sandwiches":["n","bánh mì kẹp"],"sarah":["tên người","Sarah"],"scene":["n","bối cảnh, lĩnh vực (food scene: văn hóa ẩm thực)"],"searching":["v","đang tìm kiếm"],"serving":["v","phục vụ (đồ ăn, thức uống)"],"several":["det","vài, một số"],"she":["pron","cô ấy, bà ấy"],"shopper":["n","người mua sắm"],"shopping":["n","việc mua sắm"],"sites":["n","địa điểm, di tích"],"south":["n","phía nam"],"spain":["tên riêng","Tây Ban Nha"],"spanish":["adj","thuộc Tây Ban Nha"],"sports":["n","các môn thể thao"],"state":["n","bang (sunshine state: bang đầy nắng)"],"sticky":["adj","dẻo, dính (sticky rice: xôi)"],"stores":["n","các cửa hàng"],"street":["n","đường phố"],"such":["det","(such as: ví dụ như)"],"suit":["v","phù hợp với"],"sun":["n","mặt trời, ánh nắng"],"sunny":["adj","nhiều nắng"],"sunshine":["n","ánh nắng"],"surfing":["n","môn lướt sóng"],"sydney":["tên riêng","Sydney – thành phố lớn nhất nước Úc"],"tapas":["n","tapas – các món nhỏ ăn kèm đồ uống của Tây Ban Nha"],"temples":["n","đền, chùa"],"thai":["adj","thuộc Thái Lan"],"thailand":["tên riêng","Thái Lan"],"those":["pron","những người, những thứ đó"],"times":["n","thời kỳ, thời đại (ancient times: thời cổ đại)"],"to":["prep","đến; để"],"tower":["n","tòa tháp"],"tradition":["n","truyền thống"],"traditional":["adj","truyền thống"],"travel":["v/n","đi du lịch; việc đi lại"],"travellers":["n","những du khách"],"treasures":["n","báu vật, kho tàng"],"treats":["n","món ngon, món đãi (matcha treats: đồ ngọt vị matcha)"],"try":["v","thử"],"trying":["v","đang thử"],"types":["n","các loại"],"unique":["adj","độc đáo, duy nhất"],"united":["adj","thống nhất, hợp nhất"],"variety":["n","sự đa dạng"],"vatican":["tên địa danh","Vatican – quốc gia nhỏ nhất thế giới, nằm trong Rome"],"visit":["v","thăm, tham quan"],"visiting":["v","đang thăm, đang tham quan"],"visitors":["n","khách tham quan"],"wants":["v","muốn"],"wat":["n","chùa (tiếng Thái)"],"water":["n","nước"],"waters":["n","vùng nước, mặt nước"],"waterside":["adj","ven nước, cạnh bờ nước"],"weather":["n","thời tiết"],"weekend":["n","cuối tuần"],"whether":["conj","liệu, dù… hay… (whether you prefer A or B)"],"while":["conj","trong khi"],"who":["pron","người mà, ai"],"wide":["adj","rộng"],"with":["prep","với, cùng"],"works":["n","tác phẩm (the works of Gaudí)"],"world-class":["adj","đẳng cấp thế giới"],"world-famous":["adj","nổi tiếng thế giới"],"worldwide":["adv","trên toàn thế giới"],"year-round":["adv","quanh năm"],"you":["pron","bạn"],"hiking":["n","đi bộ đường dài, leo núi nhẹ"],"from":["prep","từ; (from A to B: từ A đến B)"],"trattorias":["n","trattoria – quán ăn bình dân kiểu Ý"],"tours":["n","các chuyến tham quan"],"art-rich":["adj","giàu nghệ thuật, có nhiều tác phẩm nghệ thuật"],"champs-elysées":["tên địa danh","Đại lộ Champs-Élysées – đại lộ nổi tiếng ở Paris"]}};
+var WT=null,WS=null,CA=0;
+function wcands(w){return[w,w.replace(/'s$/,""),w.replace(/ies$/,"y"),w.replace(/ied$/,"y"),w.replace(/es$/,""),w.replace(/s$/,""),w.replace(/ed$/,""),w.replace(/d$/,""),w.replace(/ing$/,""),w.replace(/ing$/,"e"),w.replace(/([a-z])\1ing$/,"$1"),w.replace(/ly$/,"")]}
+function wlook(raw,a){var w=raw.toLowerCase().replace(/’/g,"'"),f=find(w),i,c,d=WD[a]||{};
+ if(f&&VS[f[0]]){for(i=0;i<V.length;i++)if(V[i][0]==f[0])return{w:raw,p:V[i][1],m:V[i][2],e:V[i][3]}}
+ c=wcands(w);for(i=0;i<c.length;i++)if(d[c[i]])return{w:raw,p:d[c[i]][0],m:d[c[i]][1]};
+ return{w:raw,p:"",m:"Chưa có nghĩa cho từ này. Bạn có thể tra thêm trong từ điển."}}
+function hideTip(){if(WT){WT.remove();WT=null}if(WS){WS.classList.remove("sel");WS=null}}
+function wTip(el){
+ if(WS===el){hideTip();return}
+ hideTip();var r=wlook(el.textContent,CA);
+ var t=document.createElement("div");t.className="wtip";t.setAttribute("role","tooltip");
+ t.innerHTML='<b class="wt-w">'+esc(r.w)+'</b>'+(r.p?' <i class="wt-p">('+esc(r.p)+')</i>':"")+'<span class="wt-m">'+esc(r.m)+'</span>'+(r.e?'<span class="wt-e">'+esc(r.e)+'</span>':"");
+ document.body.appendChild(t);WT=t;WS=el;el.classList.add("sel");
+ var b=el.getBoundingClientRect(),sx=window.pageXOffset,sy=window.pageYOffset,vw=document.documentElement.clientWidth,
+  tw=t.offsetWidth,th=t.offsetHeight,x=b.left+b.width/2-tw/2+sx,y=b.bottom+8+sy;
+ x=Math.max(sx+8,Math.min(x,sx+vw-tw-8));
+ if(b.bottom+8+th>window.innerHeight&&b.top-8-th>0)y=b.top-8-th+sy;
+ t.style.left=x+"px";t.style.top=y+"px"}
+
 /* ---------- Helpers ---------- */
 function $(s,r){return(r||document).querySelector(s)}
-function wrap(s){return s.replace(/[A-Za-z]+(?:[-’'][A-Za-z]+)*/g,function(m){var f=find(m);return'<span class="w'+(f&&VS[f[0]]?" v":"")+'">'+m+'</span>'})}
+function wrap(s){return s.replace(/[A-Za-z\u00C0-\u024F]+(?:[-’'][A-Za-z\u00C0-\u024F]+)*/g,function(m){var f=find(m);return'<span class="w'+(f&&VS[f[0]]?" v":"")+'">'+m+'</span>'})}
 function norm(s){return(s||"").toLowerCase().replace(/\s+/g," ").trim()}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function item(id,n,q,ctl){return'<div class="it" data-k="'+id+'"><div class="q"><span class="n">'+n+'</span><span>'+q+'</span></div>'+ctl+'<div class="ev"></div></div>'}
@@ -168,7 +196,7 @@ function tabRead(a){
  var D=ACT[a],pl=D.PL.map(function(p){return'<div class="pl"><span class="lt">'+p[0]+'</span><div><b>'+p[1]+'</b><p>'+wrap(p[2])+'</p></div></div>'}).join("");
  var op='<option value="">– chọn A–H –</option>'+D.PL.map(function(p){return'<option value="'+p[0]+'">'+p[0]+' – '+p[1]+'</option>'}).join("");
  var it=D.PP.map(function(x,i){return item("a"+a+"m"+i,i+1,"<b>"+x[0]+"</b> "+wrap(x[1]),'<select aria-label="Match for '+x[0]+'">'+op+'</select>')}).join("");
- return pills(a,1)+seg("data-pane",pane,["p","q"],[D.h+" A–H","Questions 1–5"])+'<div class="rd" data-v="'+pane+'"><div class="rp"><h2>'+D.h+'</h2><p class="note">Các từ gạch chân là từ đã học ở tab Từ vựng.</p>'+pl+'</div><div class="rq">'+
+ return pills(a,1)+seg("data-pane",pane,["p","q"],[D.h+" A–H","Questions 1–5"])+'<div class="rd'+(WD[a]?" wl":"")+'" data-v="'+pane+'"><div class="rp"><h2>'+D.h+'</h2><p class="note">Các từ gạch chân là từ đã học ở tab Từ vựng.'+(WD[a]?' <b>Bấm vào bất kỳ từ nào</b> trong bài để xem nghĩa.':"")+'</p>'+pl+'</div><div class="rq">'+
  card("q"+a,"Questions 1–5: Matching",D.ins,'<p class="tp2"><b>Strategy:</b> gạch chân 2–3 yêu cầu chính của mỗi người, rồi tìm nơi đáp ứng <b>tất cả</b> yêu cầu đó. Đáp án nhiễu thường chỉ đúng một phần.</p>'+it)+'</div></div>'}
 
 /* ---------- Speaking pill 1: noun phrases ---------- */
@@ -239,7 +267,7 @@ function unlock(pw){var S=crypto.subtle;return S.importKey("raw",new TextEncoder
 function doUnlock(){var m=$("#pwe");m.textContent="";if(!(window.crypto&&crypto.subtle)){m.textContent="Trình duyệt này không hỗ trợ giải mã (cần mở bằng HTTPS).";return}
  unlock($("#pw").value).then(function(h){UNL=h;$("#ab").innerHTML=h;$("#lk").hidden=true}).catch(function(){m.textContent="Sai mật khẩu."})}
 function show(){
- clearInterval(tmIv);tmIv=null;
+ hideTip();clearInterval(tmIv);tmIv=null;
  var last=ACT.length-1,tot=off[last]+(ACT[last].k=="s"?3:2),AN=tot+1,
  n=Math.min(Math.max(parseInt(location.hash.slice(1))||1,1),AN),a=0;
  if(n==AN)a=-1;else for(var i=0;i<ACT.length;i++)if(n>off[i])a=i;
@@ -253,6 +281,7 @@ function show(){
  document.querySelectorAll("[data-nk]").forEach(function(t){var v=sv["t-"+t.dataset.nk];if(v!=null)t.value=v});
  document.querySelectorAll("[data-ck]").forEach(function(c){c.checked=!!sv["c-"+c.dataset.ck]});
  document.querySelectorAll(".ex").forEach(function(c){if(c.id&&sv["done-"+c.id])check(c)});
+ document.querySelectorAll(".wl .w").forEach(function(w){w.tabIndex=0;w.setAttribute("role","button")});
  initTimer()}
 function check(c){var ok=0,all=c.querySelectorAll(".it");
  all.forEach(function(it){var v=norm($("select",it).value),good=H[it.dataset.k]===hh(it.dataset.k,v);
@@ -266,6 +295,9 @@ function reset(c){c.querySelectorAll(".it").forEach(function(it){it.className="i
  $(".sc",c).hidden=true;var a=$("[data-after]",c);if(a)a.hidden=true;delete sv["done-"+c.id];save()}
 
 document.addEventListener("click",function(e){var t=e.target,b;
+ if(t.closest&&t.closest(".wtip"))return;
+ if(b=t.closest&&t.closest(".wl .w")){wTip(b);return}
+ hideTip();
  if(t.id==="pwgo"){doUnlock();return}
  if(b=t.closest("[data-c]")){check($("#"+b.dataset.c));return}
  if(b=t.closest("[data-r]")){reset($("#"+b.dataset.r));return}
@@ -279,7 +311,7 @@ document.addEventListener("change",function(e){var x=e.target;
  if(x.dataset&&x.dataset.ck!==undefined){sv["c-"+x.dataset.ck]=x.checked?1:0;save();return}
  var it=x.closest(".it");if(it){sv[it.dataset.k]=x.value;save()}});
 document.addEventListener("input",function(e){var x=e.target;if(x.dataset&&x.dataset.nk!==undefined){sv["t-"+x.dataset.nk]=x.value;save()}});
-document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="pw")doUnlock()});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="pw")doUnlock();if(e.key==="Escape")hideTip();if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("w")&&e.target.closest(".wl")){e.preventDefault();wTip(e.target)}});
 window.addEventListener("hashchange",show);
 show();
 })();
