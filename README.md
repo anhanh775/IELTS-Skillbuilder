@@ -23,3 +23,5 @@
 3. In the new page, add a link back to the hub: `<a href="../" class="back">← All sessions</a>`.
 
 Use a different `localStorage` key prefix in each session (Writing uses `sw-`, Speaking uses `sp`).
+
+- `session-13/index.html` – Reading & Listening. Tab `#1` Activity 1 Reading “Origins of Bread” (vocabulary without audio, passage, Questions 1–4 True/False/Not Given; localStorage key `s13-v1`). Tab `#2` Activity 2 Reading “How to Read Food Labels” (Questions 1–6 T/F/NG, key `s13-a2`). Click-a-word meanings in `#1` and `#2` come from the `G` object. Tab `#3` Activity 3 Listening: audio `session-13/audio.mp3` and a script (Mark and Jane, food festival) shown with the “Xem script” button.

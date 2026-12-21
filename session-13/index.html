@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Session 13: Reading &amp; Listening</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Lexend:wght@400;500&display=swap">
+<style>
+:root{--bg:#f1f3f9;--ink:#1d2236;--mut:#586079;--card:#fff;--line:#d8dcee;--acc:#c2410c;--on:#fff;--ok:#0b7d68;--okbg:#e4f6f0;--bad:#b8344a;--badbg:#fdeaee;--hl:#ffe9b0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12141f;--ink:#e8eaf6;--mut:#9aa1bd;--card:#1b1e2e;--line:#2d3150;--acc:#fb923c;--on:#12141f;--ok:#5fd9bd;--okbg:#14352e;--bad:#ff8a9b;--badbg:#3b1b23;--hl:#4a3a17;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 Lexend,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,select,input{font-family:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:1180px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column}
+.hd{flex:none;display:flex;align-items:center;gap:8px;padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px}
+.bk{flex:none;color:var(--mut);text-decoration:none;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:.78rem;white-space:nowrap}
+.tt{margin:0;font:800 1rem "Bricolage Grotesque",Lexend,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{overflow-x:auto;scrollbar-width:none;flex:none;display:flex;gap:6px;padding:0 12px 8px;border-bottom:1px solid var(--line)}
+.tabs a{flex:1 0 auto;white-space:nowrap;text-align:center;color:var(--mut);text-decoration:none;padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;font-size:.84rem;font-weight:500;background:var(--card)}
+.tabs a.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#m{flex:1;min-height:0;display:flex;flex-direction:column}
+.pg{overflow:auto;padding:12px 12px 90px;flex:1}
+.pg>*{max-width:760px;margin-left:auto;margin-right:auto}
+.note{font-size:.84rem;color:var(--mut);margin:0 0 12px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px}
+.ex h3{margin:0 0 2px;font:600 1.02rem "Bricolage Grotesque",Lexend,sans-serif}
+.ins{margin:0 0 8px;font-size:.8rem;color:var(--mut)}
+.sc{margin-left:6px;font-size:.75rem;color:var(--on);background:var(--acc);border-radius:99px;padding:0 9px}
+.sc[hidden]{display:none}
+.vw{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--line);align-items:flex-start}
+.vw:first-of-type{border-top:0}
+.vw b{color:var(--acc)}.vw i{color:var(--mut);font-style:normal;font-size:.78rem}
+.vw .e{display:block;margin-top:2px;padding-left:9px;border-left:3px solid var(--line);font-style:italic;font-size:.84rem}
+.hide .vn{visibility:hidden}
+.tg{margin:0 0 10px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font-size:.84rem;cursor:pointer}
+.it{padding:9px 6px;border-top:1px solid var(--line);border-radius:10px}
+.it:first-of-type{border-top:0}
+.q{display:flex;gap:8px;font-size:.9rem;line-height:1.6}
+.n{flex:none;width:1.6rem;height:1.6rem;border-radius:6px;background:var(--hl);color:var(--ink);display:grid;place-items:center;font-size:.72rem;font-weight:600;margin-top:1px}
+.it select{display:block;width:100%;margin-top:6px;min-height:44px;font-size:1rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px}
+.it.ok{background:var(--okbg)}.it.bad{background:var(--badbg)}
+.it.ok select{border-color:var(--ok)}.it.bad select{border-color:var(--bad)}
+.ev{margin:6px 0 0 2.2rem;font-size:.76rem;font-weight:500}.ev:empty{display:none}
+.it.ok .ev{color:var(--ok)}.it.bad .ev{color:var(--bad)}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns button{min-height:44px;padding:6px 16px;font-size:.88rem;font-weight:500;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;cursor:pointer}
+.btns .pri{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.rd{flex:1;min-height:0;display:flex;flex-direction:column}
+.rd>div{overflow:auto;padding:10px 12px 90px}
+.rp{flex:1}
+.rd[data-v=p] .rq,.rd[data-v=q] .rp{display:none}
+.sw{flex:none;display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.sw button{flex:1;min-height:44px;font-size:.86rem;font-weight:500;color:var(--mut);background:var(--card);border:1.5px solid var(--line);border-radius:11px;cursor:pointer}
+.sw button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.tp2{font-size:.8rem;margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--acc);background:var(--bg)}
+.tp2[hidden]{display:none}
+.tp2 b{color:var(--acc)}
+.rq{flex:1}
+.rp h2{margin:0 0 6px;font:800 1.05rem "Bricolage Grotesque",Lexend,sans-serif}
+.pl{display:flex;gap:10px;padding:10px;margin:0 0 10px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.lt{flex:none;width:2rem;height:2rem;border-radius:8px;background:var(--acc);color:var(--on);display:grid;place-items:center;font:800 .95rem "Bricolage Grotesque",Lexend,sans-serif}
+.pl b{font:600 .95rem "Bricolage Grotesque",Lexend,sans-serif}
+.pl p{margin:2px 0 0;font-size:.9rem;line-height:1.8}
+.w.v{border-bottom:2px solid var(--acc)}
+@media (min-width:860px){
+ .sw.r{display:none}.rd .rp,.rd .rq{display:block!important}.rd{flex-direction:row}.rp{flex:1;border-bottom:0;border-right:1px solid var(--line);padding:18px 22px}.rq{flex:1.1;padding:16px 22px}
+ .pl p{font-size:1rem}.tt{font-size:1.2rem}
+}
+:root{--dt:#dbeafe;--rs:#dcfce7}
+@media (prefers-color-scheme:dark){:root{--dt:#1c3354;--rs:#14352e}}
+.lad{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;font-size:.92rem}
+.lad+.lad{border-top:1px solid var(--line)}
+.lad span{padding:2px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg)}
+.lad .ar{border:0;background:none;color:var(--mut);padding:0}
+.lad .c2{background:var(--hl);border-color:var(--acc)}
+.lad b{color:var(--acc)}
+mark.np{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+.dt{background:var(--dt);border-radius:3px;padding:0 2px}
+.rs{background:var(--rs);border-radius:3px;padding:0 2px}
+.lgd{display:flex;flex-wrap:wrap;gap:10px;font-size:.78rem;margin:0 0 10px}
+.ld{padding:8px 0;border-top:1px solid var(--line)}
+.ld h4{margin:0 0 4px;font:600 .92rem "Bricolage Grotesque",Lexend,sans-serif}
+.lv{margin:0 0 6px;font-size:.95rem;line-height:1.8}
+.lv[hidden]{display:none}
+.ld .tg{margin:4px 0 0}
+.tp2 i{color:var(--ink)}
+.wr{padding:9px 6px;border-top:1px solid var(--line)}
+.wr .q{margin-bottom:6px}
+textarea{display:block;width:100%;font:inherit;font-size:.95rem;line-height:1.5;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical}
+.wr .tg{margin:6px 0 0}
+.mdl{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--acc);background:var(--bg);font-size:.9rem}
+.mdl[hidden],#md[hidden]{display:none}
+.cue{border:2px dashed var(--acc);border-radius:14px;padding:12px 16px;background:var(--card);margin:0 0 12px}
+.cue h3{margin:0 0 6px;font:800 1.1rem "Bricolage Grotesque",Lexend,sans-serif}
+.cue p{margin:0 0 4px;font-size:.92rem}
+.cue ul{margin:2px 0 6px;padding-left:20px;font-size:.95rem}
+.tm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px}
+.tl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.84rem;color:var(--mut)}
+#tclk{font:800 1.7rem "Bricolage Grotesque",Lexend,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.tb{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.tb i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s linear}
+.tm[data-s=speak] .tb i{background:var(--ok)}
+.tm[data-s=done] .tb i{background:var(--bad)}
+.tm[data-s=speak] #tph{color:var(--ok);font-weight:500}
+.tm[data-s=done] #tph{color:var(--bad);font-weight:500}
+.btns button:disabled{opacity:.45;cursor:default}
+.pn{display:block;margin:0 0 10px;font-size:.88rem}
+.pn span{color:var(--mut);font-size:.78rem}
+.pn textarea{margin-top:4px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 2px;font-size:.9rem;min-height:44px;cursor:pointer}
+.ck input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--acc)}
+.mp{margin:0 0 .7rem;font-size:.95rem;line-height:1.9}
+.box{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.box span{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:.84rem;background:var(--bg)}
+.core{color:var(--acc);font-size:.8rem}
+.lad .lx{flex-basis:100%;font-size:.86rem;font-style:italic;color:var(--mut);padding:0 4px}
+.wl .w{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.wl .w:hover,.wl .w.sel{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.wl .w:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.wtip{position:absolute;z-index:50;max-width:min(300px,calc(100vw - 16px));padding:10px 12px;background:var(--card);color:var(--ink);border:1.5px solid var(--acc);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.22);font-size:.92rem;line-height:1.5}
+.wtip .wt-w{font-size:1rem}.wtip .wt-p{opacity:.7;font-size:.85rem}
+.wtip .wt-m{display:block;margin-top:2px}
+.wtip .wt-e{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:.85rem;opacity:.8;font-style:italic}
+.tl2{margin:0 0 .7em;line-height:1.7}.tl2 b{color:var(--acc)}
+.pg[hidden]{display:none}
+.hide .e{visibility:hidden}
+.w{cursor:pointer;border-radius:3px}.w.sel{background:var(--hl)}
+#tip{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;padding:12px 14px;background:var(--card);border:1.5px solid var(--acc);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.2);z-index:5}
+#tip[hidden]{display:none}
+.pg.spl{display:flex;flex-direction:column;overflow:hidden;padding:0;min-height:0}
+.pg.spl[hidden]{display:none}
+.pg.spl>*{max-width:none;width:100%;margin:0}
+.bar{flex:none;display:flex;gap:6px;padding:8px 10px}
+.bar button{flex:1;min-height:40px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font-size:.84rem;font-weight:500}
+.bar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.voc{flex:1;min-height:0;overflow:auto;padding:0 12px 80px}
+.split{flex:1;min-height:0;display:flex;flex-direction:column}
+.split>div{min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 12px}
+.split .top{flex:1 1 0;background:var(--card);border-block:1px solid var(--line)}
+.split .bot{flex:1 1 0;padding-bottom:60px}
+.split[data-s="p"] .top{flex-grow:3}.split[data-s="q"] .bot{flex-grow:3}
+.split .top .ex{border:0;padding:0;margin:0;background:none}
+.split .mp{font-size:1.02rem;line-height:1.8}
+.grip{flex:none;display:flex;justify-content:center;gap:8px;padding:5px;border-bottom:2px solid var(--acc)}
+.split>.grip{overflow:visible;padding:5px}
+.grip button{min-height:32px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font-size:.76rem}
+.grip button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.voc[hidden],.split[hidden]{display:none}
+#tip.up{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto}
+@media (min-width:860px){.split{flex-direction:row}.split .top,.split .bot{flex:1 1 0!important;padding:16px 22px}.split>.grip{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hd"><a href="../" class="bk">← All sessions</a><h1 class="tt">Reading &amp; Listening</h1></header>
+<nav class="tabs" id="tabs"><a href="#1">1. Reading</a><a href="#2">2. Reading</a><a href="#3">3. Listening</a></nav>
+<main id="m">
+<div class="pg" id="p1">
+<section class="ex"><h3>Vocab Builder</h3><p class="ins">Học từ trước khi đọc.</p><button class="tg hv" type="button">Ẩn nghĩa để tự kiểm tra</button><div>
+<div class="vw"><div><b>consume food</b> <i>(v phr) /kənˈsjuːm fuːd/</i> <span class="vn">– ăn, tiêu thụ thức ăn</span><span class="e">= eat food</span></div></div>
+<div class="vw"><div><b>carbohydrates</b> <i>(n) /ˌkɑːbəʊˈhaɪdreɪts/</i> <span class="vn">– chất bột đường</span><span class="e">= foods with sugars and starch (potatoes, bread, pasta etc)</span></div></div>
+<div class="vw"><div><b>gruel</b> <i>(n) /ˈɡruːəl/</i> <span class="vn">– cháo loãng</span><span class="e">= porridge</span></div></div>
+<div class="vw"><div><b>traces</b> <i>(n) /ˈtreɪsɪz/</i> <span class="vn">– dấu vết, lượng rất nhỏ</span><span class="e">= small amounts</span></div></div>
+<div class="vw"><div><b>peeled</b> <i>(adj) /piːld/</i> <span class="vn">– đã gọt vỏ, bóc vỏ</span><span class="e">= had their skins removed</span></div></div>
+<div class="vw"><div><b>ground</b> <i>(v3 của grind) /ɡraʊnd/</i> <span class="vn">– được xay, được nghiền</span><span class="e">= crushed / pounded</span></div></div>
+</div></section>
+<section class="ex"><h3>Origins of Bread</h3><p class="ins">Bấm vào một từ để xem nghĩa.</p>
+<p class="mp wl">Bread is the most widely consumed food in the world. Not only is it an important source of carbohydrates, it’s also small and easy to carry, which helps to explain why it has been part of our diet for thousands of years. In fact, recent scholarship suggests humans started baking bread around 30,000 years ago.</p>
+<p class="mp wl">Prehistoric man had already been making gruel from water and grains, so it was a small jump to starting cooking this mixture into a solid bread form by frying it on stones. A 2010 study by the National Academy of Sciences discovered traces of starch (likely from the roots of cattails and ferns) in prehistoric mortar and pestle-like rocks. The roots would have been peeled and dried before they were ground into flour and mixed with water. Finally, the paste would be cooked on heated rocks.</p>
+</section>
+<section class="ex qz" data-k="s13-v1"><h3>Questions 1–4<span class="sc" hidden></span></h3><p class="ins">Which of the following statements are true, false or not given?</p>
+<div class="it" data-a="NOT GIVEN" data-e="Bài chỉ nói bánh mì là thực phẩm được tiêu thụ rộng rãi nhất (“the most widely consumed food”), không nói nước nào cũng ăn."><div class="q"><span class="n">1</span><span class="wl">Bread is eaten in all countries in the world.</span></div><select aria-label="Question 1"><option value="">– chọn –</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select><div class="ev"></div></div>
+<div class="it" data-a="TRUE" data-e="“an important source of carbohydrates”"><div class="q"><span class="n">2</span><span class="wl">Bread contains carbohydrates.</span></div><select aria-label="Question 2"><option value="">– chọn –</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select><div class="ev"></div></div>
+<div class="it" data-a="TRUE" data-e="“humans started baking bread around 30,000 years ago”"><div class="q"><span class="n">3</span><span class="wl">The first bread was made about 30,000 years ago.</span></div><select aria-label="Question 3"><option value="">– chọn –</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select><div class="ev"></div></div>
+<div class="it" data-a="FALSE" data-e="Hỗn hợp được làm chín trên đá (“frying it on stones”), không phải trong nồi đất."><div class="q"><span class="n">4</span><span class="wl">Bread was first made from gruel cooked in clay pots.</span></div><select aria-label="Question 4"><option value="">– chọn –</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select><div class="ev"></div></div>
+<div class="btns"><button class="pri ck" type="button">Check</button><button class="rs" type="button">Try again</button></div></section>
+</div>
+<div class="pg" id="p2" hidden>
+<section class="ex"><h3>Vocab Builder</h3><p class="ins">Học từ trước khi đọc.</p><button class="tg hv" type="button">Ẩn nghĩa để tự kiểm tra</button><div>
+<div class="vw"><div><b>label</b> <i>(n) /ˈleɪbl/</i> <span class="vn">– nhãn (trên bao bì)</span><span class="e">= a printed note on a product</span></div></div>
+<div class="vw"><div><b>serving</b> <i>(n) /ˈsɜːvɪŋ/</i> <span class="vn">– khẩu phần</span><span class="e">= the amount of food for one person</span></div></div>
+<div class="vw"><div><b>calorie</b> <i>(n) /ˈkæləri/</i> <span class="vn">– calo (đơn vị năng lượng)</span><span class="e">= a unit of energy in food</span></div></div>
+<div class="vw"><div><b>ingredient</b> <i>(n) /ɪnˈɡriːdiənt/</i> <span class="vn">– thành phần, nguyên liệu</span><span class="e">= one of the things used to make a food</span></div></div>
+<div class="vw"><div><b>nutrient</b> <i>(n) /ˈnjuːtriənt/</i> <span class="vn">– chất dinh dưỡng</span><span class="e">= a substance the body needs</span></div></div>
+<div class="vw"><div><b>savoury</b> <i>(adj) /ˈseɪvəri/</i> <span class="vn">– mặn, không ngọt</span><span class="e">= not sweet</span></div></div>
+</div></section>
+<section class="ex"><h3>How to Read Food Labels</h3><p class="ins">Bấm vào một từ để xem nghĩa.</p>
+<p class="mp wl">Walk down the aisle of any supermarket and you will find that almost every packaged product carries a label full of numbers and lists. These labels can look confusing at first, but learning to read them is one of the most useful shopping skills you can develop. A few minutes spent understanding the information on a packet can help you compare products, avoid unwanted ingredients and make choices that suit your needs.</p>
+<p class="mp wl">The most detailed part of the label is usually the nutrition panel. This is the small table that lists how much energy the food provides, along with amounts of fat, sugar, salt and other nutrients. The figures are often given in two ways: per one hundred grams of the product, and per serving. The per hundred gram column is the most useful for comparing two similar products, because it puts them on an equal footing regardless of packet size.</p>
+<p class="mp wl">Energy is measured in units called calories, or sometimes in kilojoules. It is easy to assume that a low calorie figure automatically means a food is healthy, but this is not always the case. A product might be low in calories yet high in salt, or contain very little of the vitamins and fibre your body needs. The number of calories is only one piece of a much larger picture.</p>
+<p class="mp wl">The ingredients list tells its own story. By law, ingredients are written in order of weight, from the most to the least. This simple rule reveals a great deal: if sugar appears near the top of the list, the product contains a large amount of it, even if the front of the packet suggests otherwise. Reading the first few ingredients often tells you more about a food than the pictures and slogans on the front.</p>
+<p class="mp wl">Many shoppers are surprised by how much salt and sugar hide in everyday products. Foods that do not taste sweet, such as bread, sauces and ready meals, can still contain a surprising amount of sugar, while savoury snacks are often high in salt. Some labels use a colour-coded system, with red, amber and green marks, to show at a glance whether a food is high, medium or low in these nutrients. A quick look at these colours can guide a busy shopper in seconds.</p>
+<p class="mp wl">Dates on packaging are a further source of confusion. A use-by date is about safety and should be taken seriously, because eating a food after this date could make you ill. A best-before date, by contrast, is about quality rather than safety; a food may be past its best but still be perfectly safe to eat. Understanding this difference can help reduce the amount of good food that is thrown away. With a little practice, reading a label becomes second nature and puts you firmly in control of what you buy.</p>
+</section>
+<section class="ex qz" data-k="s13-a2"><h3>Questions 1–6<span class="sc" hidden></span></h3><p class="ins">Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees, FALSE if it contradicts, or NOT GIVEN if there is no information.</p>
+<div class="it" data-a="TRUE" data-e="“The per hundred gram column is the most useful for comparing two similar products”"><div class="q"><span class="n">1</span><span class="wl">The per hundred gram figures are the most useful for comparing similar products.</span></div><select aria-label="Question 1"><option value="">– chọn –</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select><div class="ev"></div></div>
+<div class="it" data-a="FALSE" data-e="“It is easy to assume that a low calorie figure automatically means a food is healthy, but this is not always the case.”"><div class="q"><span class="n">2</span><span class="wl">A low calorie figure always means a food is healthy.</span></div><select aria-label="Question 2"><option value="">– chọn –</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select><div class="ev"></div></div>
+<div class="it" data-a="TRUE" data-e="“ingredients are written in order of weight, from the most to the least”"><div class="q"><span class="n">3</span><span class="wl">Ingredients are listed in order of weight, from most to least.</span></div><select aria-label="Question 3"><option value="">– chọn –</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select><div class="ev"></div></div>
+<div class="it" data-a="NOT GIVEN" data-e="Bài nói một số nhãn dùng hệ thống màu, không nhắc đến luật bắt buộc dùng màu ở các nước."><div class="q"><span class="n">4</span><span class="wl">Colour-coded labels are required by law in every country.</span></div><select aria-label="Question 4"><option value="">– chọn –</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select><div class="ev"></div></div>
+<div class="it" data-a="FALSE" data-e="“A best-before date … is about quality rather than safety”"><div class="q"><span class="n">5</span><span class="wl">A best-before date is mainly about safety rather than quality.</span></div><select aria-label="Question 5"><option value="">– chọn –</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select><div class="ev"></div></div>
+<div class="it" data-a="TRUE" data-e="“Foods that do not taste sweet … can still contain a surprising amount of sugar”"><div class="q"><span class="n">6</span><span class="wl">Some foods that do not taste sweet can still contain a lot of sugar.</span></div><select aria-label="Question 6"><option value="">– chọn –</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select><div class="ev"></div></div>
+<div class="btns"><button class="pri ck" type="button">Check</button><button class="rs" type="button">Try again</button></div></section>
+</div>
+<div class="pg" id="p3" hidden>
+<section class="ex"><h3>Listening · The food festival</h3><p class="ins">Nghe đoạn hội thoại giữa Mark và Jane, sau đó bấm “Xem script” để đối chiếu.</p><audio id="au" controls preload="metadata" src="audio.mp3" style="width:100%"></audio></section>
+<button class="tg" id="trb" type="button" aria-controls="trs" aria-expanded="false">Xem script</button>
+<section class="ex" id="trs" hidden><h3>Listening script</h3>
+<p class="tl2"><b>Mark:</b> Hi, Jane.</p>
+<p class="tl2"><b>Jane:</b> Oh, hi Mark.</p>
+<p class="tl2"><b>Mark:</b> I’m really looking forward to the food festival. I love Chinese food and I hope our friends can come.</p>
+<p class="tl2"><b>Jane:</b> Well, I’m afraid most of them are busy.</p>
+<p class="tl2"><b>Mark:</b> What even Marco? He always says he has nothing to do and that he’s interested in trying new food.</p>
+<p class="tl2"><b>Jane:</b> Mohammed says Marco has no money. Mohammed can’t go because he is helping his flatmate decorate his room.</p>
+<p class="tl2"><b>Mark:</b> But the festival is free!</p>
+<p class="tl2"><b>Jane:</b> Yes, but we have to go there on the underground and I’m sure he’ll want to buy some food when he’s there.</p>
+<p class="tl2"><b>Mark:</b> Well, I don’t have much money either, perhaps Pierre could lend him some. He’s got a job and he is Marco’s best friend.</p>
+<p class="tl2"><b>Jane:</b> Oh, Pierre can’t come either.</p>
+<p class="tl2"><b>Mark:</b> Really? Is he at work? All he thinks about is work!</p>
+<p class="tl2"><b>Jane:</b> No, his parents are coming from France and he’s going to show them around London … you know, Big Ben, Tower Bridge …</p>
+<p class="tl2"><b>Mark:</b> OK, what about Hang Yie? Her mother owns a Chinese restaurant, she must be interested.</p>
+<p class="tl2"><b>Jane:</b> She is, but she’s going to help with the cooking for her family’s party on the day we’re going. I don’t know about Lucy and Larissa though.</p>
+<p class="tl2"><b>Mark:</b> Well, I phoned Lucy, but her flatmate said she was on holiday in Italy and won’t be back until the week after the festival.</p>
+<p class="tl2"><b>Jane:</b> I didn't even know she was on holiday. And Larissa?</p>
+<p class="tl2"><b>Mark:</b> She’s got a really important exam, so she needs to prepare for it!</p>
+<p class="tl2"><b>Jane:</b> Well, it looks like it’s just going to be you and me then. Not to worry. We’ll take lots of photos to show everyone!</p>
+</section>
+</div>
+</main>
+</div>
+<div id="tip" role="status" hidden></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function show(){var n=location.hash==="#2"?2:location.hash==="#3"?3:1;
+ [1,2,3].forEach(function(i){$("p"+i).hidden=i!==n;var a=$("tabs").children[i-1];a.className=i===n?"on":""});
+ if(n!==3)$("au").pause();$("tip").hidden=true}
+$("trb").onclick=function(){var s=$("trs");s.hidden=!s.hidden;this.textContent=s.hidden?"Xem script":"Ẩn script";this.setAttribute("aria-expanded",String(!s.hidden))};
+var G={"appears":"xuất hiện","at": "ở, tại (at first: lúc đầu)", "quality": "chất lượng", "traces": "dấu vết, lượng rất nhỏ", "understand": "hiểu", "use": "sử dụng", "a": "một", "about": "khoảng; về", "academy": "viện hàn lâm", "after": "sau", "ago": "trước đây", "agree": "khớp, đồng ý", "agrees": "khớp, đúng với", "all": "tất cả", "already": "đã, rồi", "also": "cũng", "always": "luôn luôn", "amber": "màu hổ phách, vàng cam", "amount": "lượng", "an": "một", "and": "và", "appear": "xuất hiện", "are": "thì, là", "around": "khoảng", "as": "như", "baking": "nướng", "be": "thì, là, được", "because": "vì", "been": "đã (là, được)", "before": "trước khi", "best": "tốt nhất", "best-before": "(hạn) dùng tốt nhất trước", "better": "tốt hơn", "bread": "bánh mì", "brand": "thương hiệu", "but": "nhưng", "by": "bởi; bằng cách", "calorie": "calo", "calories": "calo", "can": "có thể", "carbohydrates": "chất bột đường", "carry": "mang theo", "cattails": "cây bồn bồn (cỏ nến)", "choices": "lựa chọn", "chosen": "được chọn", "clay": "đất sét", "colour-coded": "đánh dấu bằng màu", "comparing": "so sánh", "consumed": "được tiêu thụ", "contain": "chứa", "contains": "chứa", "contradicts": "trái ngược", "cooked": "được nấu chín", "cooking": "nấu", "countries": "các quốc gia", "country": "quốc gia", "date": "ngày, hạn", "dates": "các hạn, ngày", "diet": "chế độ ăn", "differ": "khác nhau", "discovered": "phát hiện", "do": "(trợ động từ); làm", "does": "(trợ động từ)", "dried": "được phơi khô", "easy": "dễ", "eat": "ăn", "eaten": "được ăn", "even": "thậm chí (even though: mặc dù)", "every": "mỗi, mọi", "example": "ví dụ", "explain": "giải thích", "fact": "sự thật (in fact: thực tế)", "false": "sai", "ferns": "cây dương xỉ", "few": "ít", "figure": "con số", "figures": "số liệu", "finally": "cuối cùng", "first": "đầu tiên", "flavour": "hương vị", "flour": "bột mì", "following": "sau đây", "food": "thức ăn, thực phẩm", "foods": "các loại thực phẩm", "for": "cho, để; trong (khoảng)", "form": "dạng", "from": "từ", "frying": "chiên, rán", "given": "được đưa ra", "gram": "gam", "grams": "gam", "grains": "ngũ cốc", "green": "màu xanh lá", "ground": "được xay, nghiền", "gruel": "cháo loãng", "had": "đã", "hand": "tay (on the other hand: mặt khác)", "has": "có; đã", "have": "có; đã", "healthy": "lành mạnh", "heated": "được nung nóng", "help": "giúp", "helps": "giúp", "hidden": "bị ẩn, giấu", "high": "cao", "how": "cách, như thế nào", "however": "tuy nhiên", "humans": "con người", "hundred": "trăm", "if": "nếu", "important": "quan trọng", "in": "trong", "information": "thông tin", "ingredients": "thành phần", "into": "thành, vào trong", "is": "thì, là", "it": "nó", "it’s": "nó là", "jump": "bước nhảy", "know": "biết", "label": "nhãn", "labels": "nhãn mác", "largest": "lớn nhất", "law": "luật", "least": "ít nhất", "level": "mức độ", "likely": "có khả năng", "list": "danh sách", "listed": "được liệt kê", "look": "nhìn", "lose": "mất đi", "lot": "nhiều (a lot of)", "low": "thấp", "made": "được làm", "mainly": "chủ yếu", "make": "làm, đưa ra", "making": "đang làm", "man": "người, con người", "many": "nhiều", "may": "có thể", "mean": "có nghĩa là", "means": "có nghĩa là", "medium": "trung bình", "mixed": "được trộn", "mixture": "hỗn hợp", "mortar": "cối giã", "most": "nhất; hầu hết", "much": "nhiều", "national": "quốc gia", "no": "không", "not": "không", "number": "con số", "nutrients": "chất dinh dưỡng", "nutrition": "dinh dưỡng", "of": "của", "often": "thường", "on": "trên", "only": "chỉ", "or": "hoặc", "order": "thứ tự", "other": "khác", "our": "của chúng ta", "packets": "gói, bao bì", "part": "một phần", "passage": "đoạn văn", "pasta": "mì Ý", "paste": "bột nhão", "peeled": "đã gọt vỏ", "per": "mỗi", "people": "mọi người", "pestle-like": "giống cái chày", "pots": "nồi", "prehistoric": "thời tiền sử", "producer": "nhà sản xuất", "products": "sản phẩm", "rather": "(rather than: hơn là)", "read": "đọc", "reading": "việc đọc", "recent": "gần đây", "red": "màu đỏ", "required": "bắt buộc", "rocks": "đá", "roots": "rễ, củ", "safe": "an toàn", "safety": "sự an toàn", "salt": "muối", "sauces": "nước sốt", "savoury": "mặn, không ngọt", "scholarship": "công trình nghiên cứu", "sciences": "khoa học", "serving": "khẩu phần", "shoppers": "người mua hàng", "should": "nên", "show": "cho thấy, hiển thị", "similar": "tương tự", "since": "kể từ", "sizes": "kích cỡ", "small": "nhỏ", "so": "vì vậy", "solid": "đặc, rắn", "some": "một số", "soups": "súp, canh", "source": "nguồn", "starch": "tinh bột", "started": "bắt đầu", "starting": "bắt đầu", "statement": "câu nhận định", "statements": "các câu nhận định", "still": "vẫn", "stones": "hòn đá", "study": "nghiên cứu", "such": "(such as: như là)", "sugar": "đường", "suggests": "cho thấy, gợi ý", "sweet": "ngọt", "taste": "có vị", "texture": "kết cấu (độ giòn, mềm)", "than": "hơn", "that": "rằng; mà", "the": "(mạo từ xác định)", "them": "chúng", "there": "ở đó (there is: có)", "they": "họ, chúng", "this": "này", "though": "mặc dù", "thousands": "hàng nghìn", "to": "để; đến", "true": "đúng", "two": "hai", "use-by": "hạn sử dụng", "useful": "hữu ích", "very": "rất", "was": "đã là, được", "water": "nước", "ways": "cách", "weight": "trọng lượng", "were": "đã là, được", "when": "khi", "where": "trong đó, nơi", "which": "cái mà, điều này", "why": "tại sao", "widely": "rộng rãi", "with": "với", "world": "thế giới", "worth": "đáng", "would": "sẽ; thường", "write": "viết", "years": "năm", "aisle": "lối đi giữa các kệ hàng", "almost": "gần như", "along": "(along with: cùng với)", "amounts": "lượng", "any": "bất kỳ", "assume": "cho rằng", "automatically": "tự động, mặc nhiên", "avoid": "tránh", "away": "đi (throw away: vứt đi)", "becomes": "trở thành", "body": "cơ thể", "busy": "bận rộn", "buy": "mua", "called": "được gọi là", "carries": "mang, có", "case": "trường hợp", "colours": "màu sắc", "column": "cột", "compare": "so sánh", "confusing": "khó hiểu, dễ nhầm", "confusion": "sự nhầm lẫn", "contrast": "(by contrast: trái lại)", "control": "sự kiểm soát", "could": "có thể", "deal": "(a great deal: rất nhiều)", "detailed": "chi tiết", "develop": "phát triển, rèn luyện", "difference": "sự khác biệt", "down": "dọc theo, xuống", "eating": "việc ăn", "energy": "năng lượng", "equal": "ngang bằng", "everyday": "hằng ngày", "fat": "chất béo", "fibre": "chất xơ", "find": "thấy, nhận ra", "firmly": "vững vàng", "footing": "vị thế (on an equal footing: trên cùng một cơ sở)", "front": "mặt trước", "full": "đầy", "further": "thêm, khác", "glance": "cái nhìn lướt (at a glance: nhìn qua là thấy)", "good": "tốt", "great": "lớn", "guide": "hướng dẫn", "hide": "ẩn, giấu", "ill": "bị bệnh", "its": "của nó", "kilojoules": "ki-lô-jun (đơn vị năng lượng)", "large": "lớn", "larger": "lớn hơn", "learning": "việc học", "little": "ít (a little: một chút)", "lists": "danh sách; liệt kê", "marks": "dấu, ký hiệu", "meals": "bữa ăn (ready meals: món làm sẵn)", "measured": "được đo", "might": "có thể", "minutes": "phút", "more": "nhiều hơn", "nature": "bản chất (second nature: thói quen tự nhiên)", "near": "gần", "needs": "nhu cầu; cần", "numbers": "các con số", "one": "một", "otherwise": "khác đi, ngược lại", "own": "riêng", "packaged": "được đóng gói", "packaging": "bao bì", "packet": "gói, bao bì", "panel": "bảng", "past": "qua (past its best: không còn ngon nhất)", "perfectly": "hoàn toàn", "picture": "bức tranh, bức hình", "pictures": "hình ảnh", "piece": "mảnh, phần", "practice": "luyện tập", "product": "sản phẩm", "provides": "cung cấp", "puts": "đặt", "quick": "nhanh", "ready": "sẵn sàng", "reduce": "giảm", "regardless": "bất kể", "reveals": "tiết lộ, cho thấy", "rule": "quy tắc", "second": "giây; thứ hai", "seconds": "giây", "seriously": "nghiêm túc", "shopper": "người mua hàng", "shopping": "mua sắm", "simple": "đơn giản", "size": "kích cỡ", "skills": "kỹ năng", "slogans": "khẩu hiệu quảng cáo", "snacks": "đồ ăn vặt", "sometimes": "đôi khi", "spent": "(thời gian) bỏ ra", "story": "câu chuyện", "suit": "phù hợp", "supermarket": "siêu thị", "surprised": "ngạc nhiên", "surprising": "đáng ngạc nhiên", "system": "hệ thống", "table": "bảng", "taken": "được xem, được coi", "tells": "cho biết, kể", "these": "những ... này", "thrown": "bị vứt", "top": "đầu, phía trên", "understanding": "việc hiểu", "units": "đơn vị", "unwanted": "không mong muốn", "usually": "thường", "vitamins": "vi-ta-min", "walk": "đi bộ", "what": "cái gì, những gì", "whether": "liệu, có phải", "while": "trong khi", "will": "sẽ", "written": "được viết", "yet": "nhưng", "you": "bạn", "your": "của bạn"};
+function all(s,r){return[].slice.call((r||document).querySelectorAll(s))}
+all(".wl").forEach(function(e){e.innerHTML=e.textContent.replace(/[A-Za-z]+(?:[-’'][A-Za-z]+)*/g,'<span class="w" tabindex="0" role="button">$&</span>')});
+var tip=$("tip"),sel=null;
+function hide(){tip.hidden=true;if(sel)sel.classList.remove("sel");sel=null}
+function look(w){hide();var m=G[w.textContent.toLowerCase()];if(!m)return;sel=w;w.classList.add("sel");tip.innerHTML="<b></b> – <span></span>";tip.children[0].textContent=w.textContent;tip.children[1].textContent=m;tip.classList.toggle("up",w.getBoundingClientRect().top>innerHeight/2);tip.hidden=false}
+document.addEventListener("click",function(e){var w=e.target.closest(".w");if(w)look(w);else hide()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hide();if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("w")){e.preventDefault();look(e.target)}});
+all(".qz").forEach(function(qz){var k=qz.dataset.k,items=all(".it",qz),sc=qz.querySelector(".sc"),sv={};
+ try{sv=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
+ function save(){try{localStorage.setItem(k,JSON.stringify(sv))}catch(e){}}
+ function clear(it){it.className="it";it.querySelector(".ev").textContent="";sc.hidden=true}
+ items.forEach(function(it,i){var s=it.querySelector("select");s.value=sv[i]||"";s.onchange=function(){sv[i]=s.value;save();clear(it)}});
+ qz.querySelector(".ck").onclick=function(){var ok=0;items.forEach(function(it){var v=it.querySelector("select").value;if(!v){it.className="it";it.querySelector(".ev").textContent="";return}
+  var g=v===it.dataset.a;if(g)ok++;it.className="it "+(g?"ok":"bad");it.querySelector(".ev").textContent=g?"✓ Đúng. "+it.dataset.e:"✗ Chưa đúng, hãy thử lại"});sc.textContent=ok+"/"+items.length;sc.hidden=false};
+ qz.querySelector(".rs").onclick=function(){sv={};save();items.forEach(function(it){it.querySelector("select").value="";clear(it)})}});
+all(".hv").forEach(function(b){b.onclick=function(){var h=b.nextElementSibling.classList.toggle("hide");b.textContent=h?"Hiện nghĩa":"Ẩn nghĩa để tự kiểm tra"}});
+["p1","p2"].forEach(function(id){var p=$(id),s=all(":scope>section",p);p.classList.add("spl");
+ function el(c,h){var d=document.createElement("div");d.className=c;if(h)d.innerHTML=h;return d}
+ var bar=el("bar",'<button type="button">Từ vựng</button><button type="button" class="on">Bài đọc &amp; câu hỏi</button>'),voc=el("voc"),sp=el("split"),top=el("top"),grip=el("grip",'<button type="button" data-s="p">▼ Bài đọc to</button><button type="button" data-s="h" class="on">Chia đôi</button><button type="button" data-s="q">▲ Câu hỏi to</button>'),bot=el("bot");
+ voc.appendChild(s[0]);top.appendChild(s[1]);bot.appendChild(s[2]);sp.append(top,grip,bot);voc.hidden=true;p.append(bar,voc,sp);
+ all("button",bar).forEach(function(b,i,a){b.onclick=function(){voc.hidden=i!==0;sp.hidden=i!==1;a.forEach(function(x){x.classList.toggle("on",x===b)});hide()}});
+ all("button",grip).forEach(function(b){b.onclick=function(){sp.dataset.s=b.dataset.s;all("button",grip).forEach(function(x){x.classList.toggle("on",x===b)})}})});
+window.addEventListener("hashchange",show);show();
+})();
+</script>
+</body>
+</html>
