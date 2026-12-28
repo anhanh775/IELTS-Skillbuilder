@@ -75,7 +75,7 @@ function col(t,h){return '<div class="col"><h3>'+t+'</h3><div class="txt">'+h+'<
 function body(d){return '<div class="cols two">'+col('Bài gốc',html(d,'ow'))+col('Bài đã sửa',html(d,'fw'))+'</div>'}
 function nm(d){return document.getElementById('names').checked?d.name:'Học sinh '+d.n}
 function render(){
- L.innerHTML=D.map(function(d){return '<article id="b'+d.n+'"><header><h2>Bài '+d.n+(document.getElementById('names').checked?' · '+esc(d.name):'')+'</h2><span class="meta">'+d.words+' từ</span></header><div class="body">'+body(d)+'</div><p class="note"><b>Nhận xét:</b> '+esc(d.note)+'</p></article>'}).join('');
+ L.innerHTML=D.map(function(d){return '<article id="b'+d.n+'"><header><h2>Bài '+d.n+(document.getElementById('names').checked?' · '+esc(d.name):'')+'</h2><span class="meta">'+d.words+' từ</span><span class="band" title="Band ước lượng">'+d.band.toFixed(1)+'</span></header><div class="body">'+body(d)+'</div><p class="note"><b>Nhận xét:</b> '+esc(d.note)+'</p></article>'}).join('');
  document.getElementById('jump').innerHTML=D.map(function(d){return '<option value="b'+d.n+'">Bài '+d.n+(document.getElementById('names').checked?' – '+esc(d.name):'')+'</option>'}).join('');
  document.getElementById('sum').innerHTML='<tr><th>Bài</th>'+(document.getElementById('names').checked?'<th>Học sinh</th>':'')+'<th>Số từ</th></tr>'+D.map(function(d){return '<tr><td><a href="#b'+d.n+'">'+d.n+'</a></td>'+(document.getElementById('names').checked?'<td>'+esc(d.name)+'</td>':'')+'<td>'+d.words+'</td></tr>'}).join('')}
 document.getElementById('names').onchange=render;
