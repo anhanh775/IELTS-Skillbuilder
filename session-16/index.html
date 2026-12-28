@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Session 16: Vocabulary Review &amp; Writing Correction</title>
+<style>
+:root{color-scheme:light;--bg:#eaf6fd;--card:#fff;--ink:#102a43;--mute:#486581;--line:#b5def5;--a:#0369a1;--on:#fff;--ok:#0f766e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d151c;--card:#14202a;--ink:#e6f1f8;--mute:#a3bccd;--line:#2b4a5f;--a:#7dd3fc;--on:#082032;--ok:#5eead4}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+header,main{max-width:46rem;margin:auto;padding:.5rem .8rem}header a{color:var(--a)}h1{font-size:1.4rem;margin:.3rem 0;line-height:1.3}h2{font-size:1.15rem;margin:1.4rem 0 .4rem}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.4rem}button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem}
+button{cursor:pointer}nav button[aria-selected=true]{background:var(--a);color:var(--on);border-color:var(--a)}textarea{width:100%;resize:vertical}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem;margin:.6rem 0}.m{color:var(--mute);font-size:.9rem}.ans{color:var(--ok);font-weight:600}
+label{display:block;margin:.35rem 0}iframe{display:block;width:100%;max-width:46rem;margin:auto;border:0;height:calc(100dvh - 9rem);min-height:30rem}[hidden]{display:none!important}
+
+/* match each tab's own page background */
+html,body{height:100%}
+body{display:flex;flex-direction:column}
+body[data-tab="1"],body[data-tab="2"],body[data-tab="3"],body[data-tab="4"]{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body[data-tab="0"] header{background:linear-gradient(var(--bg),color-mix(in srgb,#0ea5e9 14%,var(--bg)))}
+header{width:100%;max-width:1040px;padding:.6rem 20px}
+body[data-tab="0"] header{max-width:none;padding-inline:max(.8rem,calc(50% - 20rem))}
+iframe{max-width:none;flex:1;height:auto;min-height:0}
+
+/* polish */
+header{padding-bottom:.7rem}
+header>a{display:inline-block;font-size:.9rem;text-decoration:none;padding:.1rem 0}
+header h1{font-weight:750;letter-spacing:-.015em;margin:.15rem 0 .55rem}
+nav{display:flex;gap:.25rem;padding:.3rem;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+nav button{flex:1 0 auto;border:0;background:none;border-radius:12px;font-size:.92rem;font-weight:600;white-space:nowrap;padding:.55rem .8rem}
+nav button:hover{background:color-mix(in srgb,var(--a) 12%,transparent)}
+nav button[aria-selected=true]{background:var(--a);color:var(--on)}
+nav button:focus-visible{outline:2px solid var(--a);outline-offset:-2px}
+</style></head><body>
+<header><a href="../">← All sessions</a><h1>Session 16: Vocabulary Review &amp; Writing Correction</h1>
+<nav role="tablist"><button role="tab">Vocabulary 1–5</button><button role="tab">Writing Task 1</button><button role="tab">Writing Task 2</button><button role="tab">Task 1 Practice</button><button role="tab">Task 2 Practice</button></nav></header>
+<iframe data-src="vocab.html" title="Vocabulary Review: Units 1–5" hidden></iframe><iframe data-src="task1.html" title="Writing Task 1 correction: Process" hidden></iframe><iframe data-src="task2.html" title="Writing Task 2 correction: Opinion Essay" hidden></iframe><iframe data-src="practice1.html" title="Task 1 practice: smoked fish" hidden></iframe><iframe data-src="practice2.html" title="Task 2 practice: online learning" hidden></iframe>
+<script>
+const tabs=[...document.querySelectorAll('nav button')],pages=[...document.querySelectorAll('iframe')];
+function paint(n){const r=document.documentElement.style,p=pages[n];['--bg','--card','--ink','--line'].forEach(k=>r.removeProperty(k));document.body.dataset.tab=n;try{const c=p.contentWindow.getComputedStyle(p.contentDocument.documentElement);['--bg','--card','--ink','--line'].forEach(k=>{const v=c.getPropertyValue(k);if(v)r.setProperty(k,v)})}catch(e){}}
+pages.forEach((p,i)=>p.addEventListener('load',()=>{if(!p.hidden)paint(i)}));
+function show(n){paint(n);const p=pages[n];if(p.dataset.src&&!p.src)p.src=p.dataset.src;tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i==n);pages[i].hidden=i!=n})}
+tabs.forEach((b,i)=>b.onclick=()=>{show(i);history.replaceState(null,'','#'+(i+1))});
+const h=()=>show([0,1,2,3,4][location.hash.slice(1)-1]??0);onhashchange=h;h();
+</script></body></html>

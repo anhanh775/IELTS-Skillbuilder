@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IELTS Writing Task 1: Process</title><style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1c2430;--mute:#5d6877;--line:#d9dfe7;--navy:#24408e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#141a23;--card:#1c2430;--ink:#e6ebf2;--mute:#9aa6b6;--line:#2f3a4a;--navy:#9db4ff;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:auto;padding:12px 20px 60px}h1{font-size:1.4rem;color:var(--navy)}.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;overflow:auto}img{display:block;width:100%;cursor:zoom-in}img.z{width:200%;cursor:zoom-out}
+textarea{width:100%;margin-top:14px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;resize:vertical}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute)}button{font:inherit;padding:.5rem 1.4rem;border:0;border-radius:10px;background:var(--navy);color:var(--bg);cursor:pointer}
+
+h1{letter-spacing:-.015em;margin:.4rem 0 .9rem}
+.c{padding:18px 22px;font-size:1.08rem;border-top:4px solid var(--navy);box-shadow:0 8px 24px #24408e14}.c p{margin:.3rem 0}
+figure{padding:16px;box-shadow:0 8px 24px #24408e14}
+textarea{line-height:32px;padding:8px 18px;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px) 0 8px local,var(--card);box-shadow:0 8px 24px #24408e14}
+textarea:focus,button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.r{margin-top:10px}#n{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.25rem .9rem;font-variant-numeric:tabular-nums}
+button{font-weight:600;border-radius:99px;padding:.55rem 1.8rem}
+</style></head><body><main><h1>IELTS Writing Task 1: Process</h1><div class="c">The diagram details the process of making smoked fish. Summarise the information by selecting and reporting the main features.</div><figure><img src="smoked-fish.png" alt="Process of making smoked fish (tap to zoom)" onclick="this.classList.toggle('z')"></figure>
+<textarea id="t" rows="16" aria-label="Your writing" placeholder="Write your answer here"></textarea>
+<div class="r"><span id="n"></span><button id="b">Copy</button></div></main>
+<script>
+const t=document.getElementById('t'),n=document.getElementById('n'),b=document.getElementById('b');
+try{t.value=localStorage.getItem('s16-p1')||''}catch(e){}
+function c(){n.textContent=(t.value.match(/\S+/g)||[]).length+' words (minimum 150)';try{localStorage.setItem('s16-p1',t.value)}catch(e){}}
+t.oninput=c;c();
+b.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();ok=document.execCommand('copy')}b.textContent=ok?'Copied':'Copy failed';setTimeout(()=>b.textContent='Copy',1500)};
+</script></body></html>
