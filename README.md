@@ -30,3 +30,5 @@ Use a different `localStorage` key prefix in each session (Writing uses `sw-`, S
 
 - `session-16/index.html` – Vocabulary Review & Writing Correction. Tabs `#1` vocabulary (`session-16/vocab.html`), `#2` Task 1 correction (`task1.html`, glass recycling), `#3` Task 2 correction (`task2.html`, opinion essay). Each tab is a standalone page shown in an iframe.
 - Session 16 tabs `#4`/`#5`: writing practice (`practice1.html` smoked fish, `practice2.html` online learning), saved in `localStorage` keys `s16-p1`, `s16-p2`.
+
+- `session-17/index.html` – Unit 06: Transport and places in town. Tab `#1` lesson (`lesson.html`, with its `img-*.jpg` and `audio-*.mp3`), tab `#2` game “Build Your Own City” (`game.html`; GAME button in tile 17).

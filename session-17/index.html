@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Session 17: Transport and Places in Town</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6fa;--card:#fff;--ink:#14233b;--line:#d5deea;--a:#14233b;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1a2c;--card:#1a2942;--ink:#eef3fb;--line:#2b3d5c;--a:#f2a81d;--on:#14233b}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .9rem;padding:.4rem .8rem;border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none;font-size:.9rem}h1{font-size:1.05rem;margin:0;flex:1}
+nav{display:flex;gap:.25rem;padding:.2rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
+button{font:600 .9rem system-ui,sans-serif;border:0;border-radius:9px;padding:.4rem .9rem;background:none;color:inherit;cursor:pointer}
+button[aria-selected=true]{background:var(--a);color:var(--on)}
+iframe{flex:1;width:100%;min-height:0;border:0}[hidden]{display:none!important}
+</style></head><body>
+<header><a href="../">← All sessions</a><h1>Session 17: Transport and Places in Town</h1>
+<nav role="tablist"><button role="tab">Lesson</button><button role="tab">Game: Build Your City</button></nav></header>
+<iframe data-src="lesson.html" title="Unit 06 lesson" hidden></iframe><iframe data-src="game.html" title="Build Your Own City game" hidden></iframe>
+<script>
+const tabs=[...document.querySelectorAll('button')],pages=[...document.querySelectorAll('iframe')];
+function show(n){pages.forEach(p=>{try{p.contentDocument.querySelectorAll('audio').forEach(a=>a.pause())}catch(e){}});
+const p=pages[n];p.hidden=false;if(!p.getAttribute('src'))p.src=p.dataset.src;
+tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i==n);pages[i].hidden=i!=n})}
+tabs.forEach((b,i)=>b.onclick=()=>{show(i);history.replaceState(null,'','#'+(i+1))});
+const h=()=>show(location.hash=='#2'?1:0);onhashchange=h;h();
+</script></body></html>

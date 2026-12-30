@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 06: Transport and places in town</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6fa;--card:#fff;--ink:#14233b;--soft:#526078;--accent:#f2a81d}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1a2c;--card:#1a2942;--ink:#eef3fb;--soft:#b3c0d6}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.4}
+header{background:#14233b;color:#fff;padding:20px 24px 0}
+h1{font-size:clamp(1.4rem,3vw,2.2rem);margin-bottom:14px}
+nav button{font:600 1rem inherit;font-family:inherit;border:0;border-radius:8px 8px 0 0;padding:10px 20px;cursor:pointer;background:#2b3d5c;color:#fff;margin-right:4px}
+nav button[aria-selected=true]{background:var(--accent);color:#14233b}
+main{max-width:1200px;margin:auto;padding:24px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+figure{flex:1 1 300px;max-width:370px;background:var(--card);border-radius:10px;overflow:hidden;border-bottom:5px solid var(--accent)}
+img{display:block;width:100%;height:240px;object-fit:contain;background:#fff}
+figcaption{padding:14px 18px 18px;text-align:center}
+h2{font-size:2rem}
+.n{font-size:1.15rem;font-weight:600;margin-top:12px}
+.ipa{color:var(--soft);font-size:1.1rem;font-family:"Lucida Sans Unicode","DejaVu Sans",sans-serif}
+[hidden]{display:none}
+.ex{margin-top:36px}.ex>p{font-size:1.15rem;margin-top:6px}
+.ex ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0 28px}
+.ex li{background:var(--card);border-radius:10px;padding:14px;border-left:5px solid var(--accent)}
+summary{cursor:pointer;margin-top:10px;font-weight:600}details p{margin-top:6px;font-size:1.15rem}
+.ex .frame{font-style:italic;color:var(--soft)}
+header{position:sticky;top:0;z-index:5}
+nav{display:flex;overflow-x:auto}nav button{flex:none;min-height:44px}
+h2,h3,.n,.ipa{overflow-wrap:anywhere}
+@media (max-width:600px){
+header{padding:10px 12px 0}h1{font-size:1.15rem;margin-bottom:8px}
+main{padding:12px}
+.grid{flex-direction:column;gap:14px}
+figure{flex:none;width:100%;max-width:none}
+img{height:auto}
+figcaption{padding:12px 14px 16px}
+.ex{margin-top:24px}.ex h2{font-size:1.4rem}
+.ex ul{grid-template-columns:1fr;gap:10px;margin:12px 0}
+}
+figcaption{text-align:left;padding:0}
+.word,.pair{padding:14px 18px}
+.word{background:rgba(242,168,29,.18)}
+.pair+.pair{border-top:1px solid rgba(128,140,165,.4)}
+.n{margin:0;font-size:1.25rem;line-height:1.35}
+.ipa{color:var(--ink);font-size:1.25rem;line-height:1.7;margin-top:4px}
+.word h2{font-size:2rem;line-height:1.2}
+.ex li{padding:16px 18px}.ex li h3{font-size:1.3rem}
+.loc{margin-top:8px;padding-top:8px;border-top:1px solid rgba(128,140,165,.4);font-size:1.1rem;color:var(--soft)}
+header{background:#14233b;border-bottom:4px solid var(--accent);text-align:center}
+nav{justify-content:safe center}
+.grid{gap:24px}
+figure{border:0;border-radius:18px;box-shadow:0 6px 20px rgba(20,35,59,.14)}
+img{height:auto;aspect-ratio:3/2;object-fit:contain;padding:8px 8px 0}
+figcaption{text-align:center}
+.word{background:none;padding:14px 16px 12px}
+.word h2{font-size:2.3rem}
+.word .ipa{display:inline-block;background:rgba(242,168,29,.22);border-radius:99px;padding:2px 18px;margin-top:6px}
+.pair{padding:0 16px}.pair+.pair{border:0}
+.pair .n{font-size:1.15rem}
+.pair:last-child{padding:4px 16px 18px}
+.pair:last-child .n{font-size:1rem;font-weight:400;color:var(--soft)}
+.ex{margin-top:44px;text-align:center}.ex h2{font-size:1.6rem}
+.ex ul{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.ex li{border:0;border-top:5px solid var(--accent);border-radius:14px;box-shadow:0 4px 14px rgba(20,35,59,.1)}
+.loc{border:0;margin:4px 0 0;padding:0}
+@media (max-width:600px){.ex ul{grid-template-columns:1fr}.word h2{font-size:2.1rem}}
+.voc{margin-top:0}.voc ul{text-align:left}.voc li h3{font-size:1.45rem}
+.voc .ipa{margin:0;color:var(--soft);font-size:1.15rem}
+.mean{font-size:1.15rem;font-weight:600;margin-top:8px}
+.eg{margin-top:8px;padding:8px 12px;border-radius:8px;background:rgba(242,168,29,.16);font-size:1.05rem}
+.lis h2{margin-top:28px}.lis h2:first-child{margin-top:0}
+#pick,#au{display:block;width:100%;max-width:480px;margin:12px auto 0}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin-top:12px}
+.chip{font:600 1.1rem inherit;font-family:inherit;min-height:48px;border-radius:10px;border:2px solid var(--accent);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:#14233b}
+.form{text-align:left;background:var(--card);border-radius:14px;padding:18px;max-width:640px;margin:12px auto}
+.form p{margin-top:12px;font-size:1.1rem}.form h3{margin-top:12px}
+.form input{font:inherit;width:100%;max-width:220px;border:0;border-bottom:2px solid var(--accent);background:transparent;color:var(--ink)}
+.check{font:600 1.05rem inherit;font-family:inherit;min-height:46px;padding:0 24px;margin-top:14px;border:0;border-radius:99px;background:#14233b;color:#fff;border:1px solid var(--accent);cursor:pointer}
+#r7,#r8{font-weight:600;margin-top:8px}
+.chip.ok,.chip.ok[aria-pressed=true]{background:#1f7a45;border-color:#1f7a45;color:#fff}
+.chip.bad,.chip.bad[aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff}
+.form input.ok{border-color:#1f9d55}.form input.bad{border-color:#d93025}
+.ans{color:#1f9d55;font-weight:700;margin-left:8px}
+.lis audio{display:block;width:100%;max-width:480px;margin:12px auto}
+.ex ul.dia{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));text-align:center}.ex ul.dia li{padding:10px}
+.dia img{height:auto;aspect-ratio:auto;padding:0;margin:0 auto 8px;max-width:220px}
+.mt{margin-top:12px}.map{height:auto;aspect-ratio:auto;padding:8px;max-width:640px;margin:10px auto;border-radius:12px;background:#fff}
+select{font:inherit;min-height:44px;max-width:100%;padding:0 8px;border-radius:8px;border:2px solid var(--accent);background:var(--card);color:var(--ink)}
+.dia select{width:100%}select.ok{border-color:#1f9d55}select.bad{border-color:#d93025}
+.gap{display:flex;align-items:center;gap:8px;min-height:44px}
+.form .gap input{flex:1;min-width:0;max-width:260px}
+.form .ans{margin:0}
+#q10 p{display:grid;grid-template-columns:1.2em 1fr 6.5em 1.2em;align-items:center;gap:8px}
+#q10 select{width:100%}
+.dia li{position:relative}.ex ul.dia li{padding-bottom:34px}
+.dia .ans{position:absolute;left:0;right:0;bottom:8px;margin:0}
+.res{min-height:1.6em}
+.maps{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.maps .map{flex:1 1 320px;min-width:0;width:100%;margin:0}
+.lis audio{position:sticky;top:var(--h,0px);z-index:4}
+@media (max-width:600px){nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;overflow:visible;padding-bottom:6px}
+nav button{margin:0;border-radius:8px;padding:6px;font-size:.92rem;min-height:40px}}
+.dia select{font-size:.9rem;padding:0 2px}
+.e8{padding:22px 18px}.e8 .t{text-align:center;margin:0 0 6px;padding-bottom:12px;border-bottom:2px solid var(--accent)}
+.e8 h3:not(.t){margin-top:22px}.e8 p{line-height:2.4;margin-top:6px}
+.nw{white-space:nowrap}.bl{display:inline-flex;align-items:baseline;gap:6px;margin:0 2px;white-space:nowrap}
+.e8 .bl input{width:9em;max-width:46vw;text-align:center;line-height:1.6}
+#r8{white-space:pre-line}
+</style><style>html.in h1{display:none}</style><script>if(self!==top)document.documentElement.className="in"</script></head><body>
+<header><h1>Unit 06: Transport and places in town</h1>
+<nav role="tablist"><button role="tab" aria-selected="true" data-tab="t1">1. Lead-in</button><button role="tab" aria-selected="false" data-tab="t2">2. Vocabulary</button><button role="tab" aria-selected="false" data-tab="t3">3. Listening Part 1</button><button role="tab" aria-selected="false" data-tab="t4">4. Listening Part 2</button></nav></header>
+<main>
+<section id="t1" class="panel"><div class="grid">
+<figure><img src="img-1.jpg" alt="Sydney Harbour Bridge"><figcaption>
+<div class="word"><h2>bridge</h2><p class="ipa">/brɪdʒ/</p></div>
+<div class="pair"><p class="n">Sydney Harbour Bridge</p></div>
+<div class="pair"><p class="n">Australia</p></div></figcaption></figure>
+<figure><img src="img-2.jpg" alt="Beijing National Stadium (Bird’s Nest)"><figcaption>
+<div class="word"><h2>stadium</h2><p class="ipa">/ˈsteɪdiəm/</p></div>
+<div class="pair"><p class="n">Beijing National Stadium (Bird’s Nest)</p></div>
+<div class="pair"><p class="n">China</p></div></figcaption></figure>
+<figure><img src="img-3.jpg" alt="Statue of Liberty"><figcaption>
+<div class="word"><h2>statue</h2><p class="ipa">/ˈstætʃuː/</p></div>
+<div class="pair"><p class="n">Statue of Liberty</p></div>
+<div class="pair"><p class="n">the USA</p></div></figcaption></figure>
+<figure><img src="img-4.jpg" alt="Neuschwanstein Castle"><figcaption>
+<div class="word"><h2>castle</h2><p class="ipa">/ˈkɑːsl/</p></div>
+<div class="pair"><p class="n">Neuschwanstein Castle</p></div>
+<div class="pair"><p class="n">Germany</p></div></figcaption></figure>
+<figure><img src="img-5.jpg" alt="Leaning Tower of Pisa"><figcaption>
+<div class="word"><h2>tower</h2><p class="ipa">/ˈtaʊə(r)/</p></div>
+<div class="pair"><p class="n">Leaning Tower of Pisa</p></div>
+<div class="pair"><p class="n">Italy</p></div></figcaption></figure>
+</div><div class="ex"><h2>Famous buildings or monuments</h2><ul><li><h3>Eiffel Tower</h3><p class="loc">Paris, France</p></li><li><h3>Big Ben</h3><p class="loc">London, England</p></li><li><h3>Colosseum</h3><p class="loc">Rome, Italy</p></li><li><h3>Taj Mahal</h3><p class="loc">Agra, India</p></li><li><h3>Independence Palace</h3><p class="loc">Ho Chi Minh City, Vietnam</p></li><li><h3>One Pillar Pagoda</h3><p class="loc">Hanoi, Vietnam</p></li></ul></div></section>
+<section id="t2" class="panel" hidden><div class="ex voc"><h2>1. Parking sign</h2><ul><li><h3>parking (n)</h3><p class="ipa">/ˈpɑːkɪŋ/</p><p class="mean">việc đỗ xe, chỗ đỗ xe</p><p class="eg">Parking is free on Sundays.</p></li><li><h3>supermarket (n)</h3><p class="ipa">/ˈsuːpəmɑːkɪt/</p><p class="mean">siêu thị</p><p class="eg">I buy fruit at the supermarket.</p></li><li><h3>customer (n)</h3><p class="ipa">/ˈkʌstəmə(r)/</p><p class="mean">khách hàng</p><p class="eg">The shop has many customers.</p></li><li><h3>free (adj)</h3><p class="ipa">/friː/</p><p class="mean">miễn phí</p><p class="eg">The tickets are free for children.</p></li></ul><h2>2. Harry’s message</h2><ul><li><h3>park (n)</h3><p class="ipa">/pɑːk/</p><p class="mean">công viên</p><p class="eg">We play football in the park.</p></li><li><h3>bus (n)</h3><p class="ipa">/bʌs/</p><p class="mean">xe buýt</p><p class="eg">I go to school by bus.</p></li><li><h3>town centre (n)</h3><p class="ipa">/ˌtaʊn ˈsentə(r)/</p><p class="mean">trung tâm thị trấn</p><p class="eg">The bank is in the town centre.</p></li></ul><h2>3. Train notice</h2><ul><li><h3>train (n)</h3><p class="ipa">/treɪn/</p><p class="mean">tàu hoả</p><p class="eg">The train leaves at nine o’clock.</p></li><li><h3>station (n)</h3><p class="ipa">/ˈsteɪʃn/</p><p class="mean">nhà ga</p><p class="eg">I’ll meet you at the station.</p></li><li><h3>delayed (adj)</h3><p class="ipa">/dɪˈleɪd/</p><p class="mean">bị hoãn, bị trễ</p><p class="eg">My flight is delayed because of rain.</p></li></ul><h2>4. Lee’s email</h2><ul><li><h3>available (adj)</h3><p class="ipa">/əˈveɪləbl/</p><p class="mean">còn trống, có sẵn</p><p class="eg">There are two seats available.</p></li><li><h3>flight (n)</h3><p class="ipa">/flaɪt/</p><p class="mean">chuyến bay</p><p class="eg">Our flight to Hanoi takes two hours.</p></li><li><h3>book (v)</h3><p class="ipa">/bʊk/</p><p class="mean">đặt trước</p><p class="eg">I want to book a room.</p></li></ul><h2>5. George’s postcard</h2><ul><li><h3>sightseeing (n)</h3><p class="ipa">/ˈsaɪtsiːɪŋ/</p><p class="mean">việc đi tham quan</p><p class="eg">We went sightseeing in London.</p></li><li><h3>museum (n)</h3><p class="ipa">/mjuˈziːəm/</p><p class="mean">bảo tàng</p><p class="eg">The museum opens at 8 a.m.</p></li><li><h3>castle (n)</h3><p class="ipa">/ˈkɑːsl/</p><p class="mean">lâu đài</p><p class="eg">The old castle is on a hill.</p></li><li><h3>boat trip (n)</h3><p class="ipa">/ˈbəʊt trɪp/</p><p class="mean">chuyến đi chơi bằng thuyền</p><p class="eg">We took a boat trip on the river.</p></li></ul><h2>6. Station notice</h2><ul><li><h3>bicycle (n)</h3><p class="ipa">/ˈbaɪsɪkl/</p><p class="mean">xe đạp</p><p class="eg">He rides his bicycle to work.</p></li><li><h3>member of staff</h3><p class="ipa">/ˌmembər əv ˈstɑːf/</p><p class="mean">nhân viên</p><p class="eg">Ask a member of staff for help.</p></li></ul><h2>7. Sonia’s message</h2><ul><li><h3>theatre (n)</h3><p class="ipa">/ˈθɪətə(r)/</p><p class="mean">nhà hát</p><p class="eg">We saw a play at the theatre.</p></li><li><h3>walk (v)</h3><p class="ipa">/wɔːk/</p><p class="mean">đi bộ</p><p class="eg">I walk to school every day.</p></li><li><h3>by car</h3><p class="ipa">/ˌbaɪ ˈkɑː(r)/</p><p class="mean">bằng ô tô</p><p class="eg">They travel to work by car.</p></li><li><h3>offer (v)</h3><p class="ipa">/ˈɒfə(r)/</p><p class="mean">đề nghị (giúp)</p><p class="eg">She offered to drive me home.</p></li></ul></div></section>
+<section id="t3" class="panel" hidden><div class="ex lis">
+<h2>Audio: Track 11</h2>
+<audio id="au" controls preload="metadata" src="audio-1.mp3"></audio>
+<h2>07. Tap the words and numbers you hear</h2><div class="chips"><button type="button" class="chip" aria-pressed="false">7am</button><button type="button" class="chip" aria-pressed="false">10am</button><button type="button" class="chip" aria-pressed="false">6pm</button><button type="button" class="chip" aria-pressed="false">8pm</button><button type="button" class="chip" aria-pressed="false">Tuesday</button><button type="button" class="chip" aria-pressed="false">Wednesday</button><button type="button" class="chip" aria-pressed="false">Thursday</button><button type="button" class="chip" aria-pressed="false">356</button><button type="button" class="chip" aria-pressed="false">635</button><button type="button" class="chip" aria-pressed="false">790</button><button type="button" class="chip" aria-pressed="false">729</button><button type="button" class="chip" aria-pressed="false">£2.00</button><button type="button" class="chip" aria-pressed="false">£2.50</button><button type="button" class="chip" aria-pressed="false">£3.00</button><button type="button" class="chip" aria-pressed="false">£3.50</button><button type="button" class="chip" aria-pressed="false">£15.00</button></div>
+<button type="button" class="check" id="c7">Check 07</button><p id="r7" aria-live="polite"></p><h2>08. Listen again and complete the text</h2><p>Listen again to Part 1 and fill in the missing information.</p>
+<div class="form e8"><h3 class="t">Northfields’ shopping centre information</h3>
+<p>Name of architect who designed Northfields’: <span class="nw">John <span class="bl"><b>1</b><input aria-label="Answer 1" autocomplete="off"></span></span></p>
+<p>Address and postcode: Forest Drive, <span class="bl"><b>2</b><input aria-label="Answer 2" autocomplete="off"></span>.</p>
+<p>Opening hours: 10am to 6pm</p>
+<p>Late night shopping until 8pm on <span class="bl"><b>3</b><input aria-label="Answer 3" autocomplete="off"></span>.</p>
+<h3>Transport</h3>
+<p>By car – free car park</p>
+<p>By bus – there are <span class="bl"><b>4</b><input aria-label="Answer 4" autocomplete="off"></span> buses.</p>
+<p>Underground – From the town centre it only takes <span class="bl"><b>5</b><input aria-label="Answer 5" autocomplete="off"></span>.</p></div><button type="button" class="check" id="c8">Check 08</button><p id="r8" aria-live="polite"></p></div></section>
+<section id="t4" class="panel" hidden><div class="ex lis">
+<h2>09. Match the phrases with the diagrams</h2><div id="q9"><ul class="dia"><li><img src="img-6.jpg" alt="Diagram 1"><select data-a="on the left of" aria-label="Choose an answer"><option value="">Choose…</option><option>next to</option><option>on the left of</option><option>opposite</option><option>between</option><option>on the right of</option></select></li><li><img src="img-7.jpg" alt="Diagram 2"><select data-a="on the right of" aria-label="Choose an answer"><option value="">Choose…</option><option>next to</option><option>on the left of</option><option>opposite</option><option>between</option><option>on the right of</option></select></li><li><img src="img-8.jpg" alt="Diagram 3"><select data-a="opposite" aria-label="Choose an answer"><option value="">Choose…</option><option>next to</option><option>on the left of</option><option>opposite</option><option>between</option><option>on the right of</option></select></li><li><img src="img-9.jpg" alt="Diagram 4"><select data-a="next to" aria-label="Choose an answer"><option value="">Choose…</option><option>next to</option><option>on the left of</option><option>opposite</option><option>between</option><option>on the right of</option></select></li><li><img src="img-10.jpg" alt="Diagram 5"><select data-a="between" aria-label="Choose an answer"><option value="">Choose…</option><option>next to</option><option>on the left of</option><option>opposite</option><option>between</option><option>on the right of</option></select></li></ul></div><button type="button" class="check qc" data-g="q9">Check 09</button><p class="res" aria-live="polite"></p>
+<h2>10. Listen and match the shops (Track 12)</h2>
+<audio controls preload="metadata" src="audio-2.mp3"></audio>
+<h3 class="mt">Northfields’ shopping centre map</h3>
+<div class="maps"><img class="map" src="img-11.jpg" alt="Ground floor map with spaces A to E"><img class="map" src="img-12.jpg" alt="First floor map with space F"></div>
+<div class="form" id="q10"><p><b>1</b> cinema <select data-a="F" aria-label="Choose an answer"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></p><p><b>2</b> supermarket <select data-a="C" aria-label="Choose an answer"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></p><p><b>3</b> Green’s department store <select data-a="A" aria-label="Choose an answer"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></p><p><b>4</b> pharmacy <select data-a="E" aria-label="Choose an answer"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></p><p><b>5</b> book store <select data-a="B" aria-label="Choose an answer"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></p><p><b>6</b> mobile phone shop <select data-a="D" aria-label="Choose an answer"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></p></div><button type="button" class="check qc" data-g="q10">Check 10</button><p class="res" aria-live="polite"></p></div></section>
+</main>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==b.dataset.tab);});
+
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true'));
+document.querySelector('nav').addEventListener('click',()=>document.querySelectorAll('audio').forEach(a=>a.pause()));
+
+const heard=['10am','6pm','8pm','Wednesday','Thursday','635','729','£2.00','£3.50'];
+document.getElementById('c7').onclick=()=>{let n=0,w=0;document.querySelectorAll('.chip').forEach(c=>{
+const y=heard.includes(c.textContent),s=c.getAttribute('aria-pressed')==='true';
+c.classList.toggle('ok',y);c.classList.toggle('bad',s&&!y);if(s&&y)n++;if(s&&!y)w++;});
+document.getElementById('r7').textContent=`Correct: ${n}/${heard.length}. Wrong: ${w}. Green = you hear it.`;};
+const key=[['Gadzen',['gadzen']],['WT3 5BX',['wt35bx']],['Thursday',['thursday','thursdays']],['two / 2',['2','two']],['15 minutes',['15','fifteen','15minutes','fifteenminutes','15mins']]];
+document.getElementById('c8').onclick=()=>{let n=0;document.querySelectorAll('.form input').forEach((x,i)=>{
+const y=key[i][1].includes(x.value.toLowerCase().replace(/[\s.-]/g,''));if(y)n++;
+x.classList.toggle('ok',y);x.classList.toggle('bad',!y);
+});document.getElementById('r8').textContent=`Score: ${n}/5\n`+key.map((k,i)=>`${i+1}. ${k[0]}`).join('\n');};
+
+document.querySelectorAll('.qc').forEach(b=>b.onclick=()=>{const l=document.querySelectorAll('#'+b.dataset.g+' select');let n=0;
+l.forEach(x=>{const y=x.value===x.dataset.a;if(y)n++;x.classList.toggle('ok',y);x.classList.toggle('bad',!y);
+let s=x.parentNode.querySelector('.ans');if(!s){s=document.createElement('span');s.className='ans';x.after(s);}
+s.textContent=y?'✓':x.dataset.a;});b.nextElementSibling.textContent=`Score: ${n}/${l.length}`;});
+
+const hd=document.querySelector('header'),fit=()=>document.documentElement.style.setProperty('--h',hd.offsetHeight+'px');
+addEventListener('resize',fit);fit();
+document.querySelector('nav').addEventListener('click',()=>scrollTo(0,0));
+</script></body></html>

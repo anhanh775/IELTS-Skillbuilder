@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Own City - English Vocabulary Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 45%, #dcfce7 100%);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        /* Mobile-first full-screen layout optimizations */
+        @media (max-width: 1023px) {
+            body {
+                height: 100dvh;
+                overflow: hidden;
+            }
+            .city-grid {
+                grid-template-columns: repeat(16, 44px);
+                grid-template-rows: repeat(10, 44px);
+                padding: 3px;
+                gap: 1.5px;
+                border-radius: 10px;
+            }
+            .grid-cell {
+                width: 44px;
+                height: 44px;
+                border-radius: 6px;
+            }
+            .grid-cell svg {
+                width: 28px;
+                height: 28px;
+            }
+            .item-label {
+                font-size: 6.5px;
+                padding: 0.5px 2.5px;
+                max-width: 42px;
+                bottom: 1px;
+                border-radius: 3px;
+            }
+            /* Compact horizontal scrollable palette on mobile */
+            #paletteGrid {
+                display: flex !important;
+                flex-direction: row !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                -webkit-overflow-scrolling: touch;
+                gap: 6px;
+                padding-bottom: 2px;
+                padding-right: 4px;
+            }
+            #paletteGrid .palette-btn {
+                min-width: 66px;
+                max-width: 66px;
+                flex-shrink: 0;
+                padding: 4px 2px;
+                border-radius: 12px;
+                border-width: 1.5px;
+            }
+            #paletteGrid .palette-btn svg {
+                width: 26px;
+                height: 26px;
+            }
+            #paletteGrid .palette-btn .w-12 {
+                width: 28px;
+                height: 28px;
+                margin-bottom: 2px;
+                border-radius: 8px;
+            }
+            #paletteGrid .palette-btn span.text-xs {
+                font-size: 9px;
+            }
+            #paletteGrid .palette-btn span.text-\[10px\] {
+                font-size: 8px;
+            }
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .map-wrapper {
+            overflow: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #93c5fd #f0f9ff;
+        }
+        .city-grid {
+            display: grid;
+            grid-template-columns: repeat(16, 72px);
+            grid-template-rows: repeat(10, 72px);
+            width: max-content;
+            gap: 2px;
+            background-color: rgba(255, 255, 255, 0.35);
+            padding: 8px;
+            border-radius: 20px;
+            box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.08);
+            transform-origin: top left;
+            transition: transform 0.15s ease-out;
+        }
+        .grid-cell {
+            width: 72px;
+            height: 72px;
+            border-radius: 10px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: filter 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+            overflow: visible;
+        }
+        .grid-cell:hover {
+            filter: brightness(1.06);
+            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+            z-index: 5;
+        }
+        .grid-cell.drag-over {
+            box-shadow: inset 0 0 0 3px #2563eb, 0 0 10px rgba(37, 99, 235, 0.4);
+            z-index: 10;
+        }
+        /* Terrain Textures */
+        .terrain-grass {
+            background-color: #86efac;
+            background-image: radial-gradient(#4ade80 12%, transparent 13%), radial-gradient(#bbf7d0 10%, transparent 11%);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+        .terrain-dark_grass {
+            background-color: #4ade80;
+            background-image: radial-gradient(#22c55e 14%, transparent 15%);
+            background-size: 16px 16px;
+        }
+        .terrain-dirt {
+            background-color: #d6a679;
+            background-image: radial-gradient(#b5835a 12%, transparent 13%), radial-gradient(#e5c19c 10%, transparent 11%);
+            background-size: 18px 18px;
+            background-position: 0 0, 9px 9px;
+        }
+        .terrain-sand {
+            background-color: #fde68a;
+            background-image: radial-gradient(#f59e0b33 12%, transparent 13%);
+            background-size: 16px 16px;
+        }
+        .terrain-water {
+            background-color: #38bdf8;
+            background-image: linear-gradient(135deg, rgba(255,255,255,0.28) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.28) 75%, transparent 75%, transparent);
+            background-size: 22px 22px;
+        }
+        .terrain-pavement {
+            background-color: #e2e8f0;
+            background-image: linear-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(90deg, #cbd5e1 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+        .terrain-asphalt {
+            background-color: #475569;
+            background-image: radial-gradient(#64748b 10%, transparent 11%);
+            background-size: 14px 14px;
+        }
+        .terrain-farm {
+            background-color: #92400e;
+            background-image: repeating-linear-gradient(0deg, #78350f, #78350f 6px, #a16207 6px, #a16207 12px);
+        }
+        /* Pop animation for placed items */
+        @keyframes popIn {
+            0% { transform: scale(0.4) translateY(8px); opacity: 0; }
+            70% { transform: scale(1.12) translateY(-2px); opacity: 1; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .item-pop {
+            animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .item-label {
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.85);
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 700;
+            line-height: 1.1;
+            padding: 1px 4px;
+            border-radius: 5px;
+            white-space: nowrap;
+            pointer-events: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+            z-index: 6;
+            max-width: 70px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .hide-labels .item-label {
+            display: none;
+        }
+        .palette-btn {
+            transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+        }
+        .palette-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(15, 23, 42, 0.08);
+        }
+        .palette-btn.selected {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+            transform: scale(1.03);
+        }
+        .cloud {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.55;
+            z-index: 0;
+        }
+        /* ===== Điện thoại: hiện trọn bản đồ ===== */
+        @media (max-width: 1023px) {
+            body { min-height: 0 !important; }
+            .city-grid { transition: none; }
+            #mapSizer { margin: 0 auto; overflow: hidden; }
+            #paletteGrid { min-height: 0; }
+        }
+        /* Cầm ngang: kho từ vựng là cột bên trái, bản đồ chiếm phần lớn */
+        @media (max-width: 1023px) and (orientation: landscape) {
+            body > header { padding-top: 3px !important; padding-bottom: 3px !important; flex-wrap: nowrap !important; }
+            body > header h1 { font-size: 14px !important; }
+            body > header p { display: none !important; }
+            main { flex-direction: row !important; }
+            main > aside { width: 170px !important; min-height: 0; }
+            main > aside > div:first-child { grid-template-columns: 1fr 1fr; }
+            #paletteGrid {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+                grid-auto-rows: max-content;
+                align-content: start;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                padding-top: 3px;
+            }
+            #paletteGrid .palette-btn { min-width: 0; max-width: none; }
+        }
+        /* ===== Giao diện mới ===== */
+        body { height: 100vh; height: 100dvh; min-height: 0 !important; overflow: hidden;
+               background: linear-gradient(180deg, #a5e3ff 0%, #e4f6ff 55%, #c9f2c7 100%); }
+        header h1 { color: #14532d; text-shadow: 0 2px 0 #fff; }
+        header button { border-radius: 14px !important; box-shadow: 0 3px 0 rgba(15,23,42,.18) !important; min-height: 36px; }
+        header button:active, .palette-btn:active { translate: 0 2px; box-shadow: none !important; }
+        main > aside, main > section { border: 3px solid #fff; border-radius: 24px; box-shadow: 0 6px 0 rgba(20,83,45,.12); }
+        .map-wrapper { display: flex; background: #65c466 !important; border: 4px solid #3f9e4a !important; border-radius: 18px !important; }
+        #mapSizer { flex: 0 0 auto; margin: auto; overflow: hidden; }
+        .city-grid { grid-template-columns: repeat(var(--cols), 72px); grid-template-rows: repeat(var(--rows), 72px);
+                     gap: 3px; padding: 4px; background: rgba(255,255,255,.55); box-shadow: none; transition: none; }
+        .grid-cell { width: 72px; height: 72px; border-radius: 14px; box-shadow: inset 0 -4px 0 rgba(15,23,42,.12); }
+        .grid-cell svg { width: 54px; height: 54px; filter: drop-shadow(0 3px 2px rgba(15,23,42,.25)); }
+        .item-label { font-size: 11px; max-width: 70px; bottom: 1px; padding: 1px 4px; border-radius: 8px; }
+        .palette-btn { box-shadow: 0 4px 0 #cbd5e1; }
+        .palette-btn:nth-child(4n+1) { background: #fff7ed; }
+        .palette-btn:nth-child(4n+2) { background: #eff6ff; }
+        .palette-btn:nth-child(4n+3) { background: #f0fdf4; }
+        .palette-btn:nth-child(4n) { background: #fdf4ff; }
+        .palette-btn.selected { background: #fef08a; border-color: #f59e0b; box-shadow: 0 4px 0 #d97706; transform: none; }
+        #paletteGrid { min-height: 0; padding: 3px 3px 6px; }
+        @media (max-width: 1023px) and (orientation: portrait) {
+            #paletteGrid .palette-btn { min-width: 78px; max-width: 78px; }
+            #paletteGrid .palette-btn svg { width: 36px; height: 36px; }
+            #paletteGrid .palette-btn span.text-xs { font-size: 11px; }
+            #paletteGrid .palette-btn span.text-\[10px\] { font-size: 9.5px; }
+        }
+        /* iPad dọc: kho từ vựng 2 hàng */
+        @media (max-width: 1023px) and (orientation: portrait) and (min-height: 900px) {
+            #paletteGrid { display: grid !important; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: 92px; }
+            #paletteGrid .palette-btn { min-width: 0; max-width: none; }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col">
+    <!-- Decorative Clouds -->
+    <div class="cloud top-6 left-10 text-white hidden md:block">
+        <svg width="110" height="50" viewBox="0 0 110 50" fill="currentColor">
+            <path d="M25 45h60a18 18 0 0 0 4-35.5A24 24 0 0 0 44 12a16 16 0 0 0-19 33z"/>
+        </svg>
+    </div>
+    <div class="cloud top-14 right-16 text-white hidden md:block">
+        <svg width="90" height="42" viewBox="0 0 110 50" fill="currentColor">
+            <path d="M25 45h60a18 18 0 0 0 4-35.5A24 24 0 0 0 44 12a16 16 0 0 0-19 33z"/>
+        </svg>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 max-w-[1440px] w-full mx-auto px-2 py-1.5 lg:px-4 lg:pt-4 lg:pb-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 lg:gap-3">
+            <div class="w-9 h-9 lg:w-12 lg:h-12 rounded-xl lg:rounded-2xl bg-gradient-to-br from-sky-500 to-emerald-500 text-white flex items-center justify-center shadow-lg text-lg lg:text-2xl">
+                🏙️
+            </div>
+            <div>
+                <h1 class="font-display text-lg sm:text-2xl lg:text-3xl font-bold text-slate-800 leading-tight">
+                    Build Your Own City
+                </h1>
+                <p class="hidden sm:block text-xs lg:text-sm font-semibold text-slate-600">
+                    Kéo thả hoặc chọn từ vựng tiếng Anh để xây dựng thành phố của bạn!
+                </p>
+            </div>
+        </div>
+
+        <!-- Toolbar Controls -->
+        <div class="flex items-center gap-1.5 lg:gap-2 overflow-x-auto max-w-full pb-0.5">
+            <!-- Zoom Controls -->
+            <div class="flex items-center bg-white/90 rounded-lg lg:rounded-xl border border-slate-200 shadow-sm p-0.5 lg:p-1 shrink-0">
+                <button onclick="changeZoom(-0.1)" class="px-2 py-1 rounded-md hover:bg-slate-100 font-bold text-slate-700 text-xs lg:text-sm" title="Thu nhỏ">−</button>
+                <span id="zoomLabel" class="px-1.5 text-[11px] lg:text-xs font-extrabold text-slate-600 min-w-[38px] lg:min-w-[46px] text-center">100%</span>
+                <button onclick="changeZoom(0.1)" class="px-2 py-1 rounded-md hover:bg-slate-100 font-bold text-slate-700 text-xs lg:text-sm" title="Phóng to">+</button>
+            </div>
+
+            <!-- Toggle Labels -->
+            <button id="toggleLabelsBtn" onclick="toggleLabels()" class="px-2.5 py-1.5 lg:px-3 lg:py-2 rounded-lg lg:rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs lg:text-sm shadow-sm flex items-center gap-1 shrink-0 transition">
+                <span>🏷️</span> <span id="labelsStatusText" class="hidden sm:inline">Labels: ON</span>
+            </button>
+
+            <!-- Undo -->
+            <button onclick="undoAction()" class="px-2.5 py-1.5 lg:px-3 lg:py-2 rounded-lg lg:rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs lg:text-sm shadow-sm flex items-center gap-1 shrink-0 transition" title="Undo">
+                <span>↩️</span> <span class="hidden sm:inline">Undo</span>
+            </button>
+
+            <!-- Eraser -->
+            <button id="eraserBtn" onclick="selectEraser()" class="px-2.5 py-1.5 lg:px-3 lg:py-2 rounded-lg lg:rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-rose-600 font-bold text-xs lg:text-sm shadow-sm flex items-center gap-1 shrink-0 transition" title="Eraser">
+                <span>🧽</span> <span class="hidden sm:inline">Eraser</span>
+            </button>
+
+            <!-- Clear Map -->
+            <button onclick="openClearModal()" class="px-2.5 py-1.5 lg:px-3 lg:py-2 rounded-lg lg:rounded-xl bg-white hover:bg-amber-50 border border-slate-200 text-amber-700 font-bold text-xs lg:text-sm shadow-sm flex items-center gap-1 shrink-0 transition" title="Clear">
+                <span>🗑️</span> <span class="hidden sm:inline">Clear</span>
+            </button>
+
+            <!-- Capture Screenshot -->
+            <button id="screenshotBtn" onclick="captureCityScreenshot()" class="px-2.5 py-1.5 lg:px-4 lg:py-2 rounded-lg lg:rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold text-xs lg:text-sm shadow-md flex items-center gap-1 shrink-0 transition">
+                <span>📸</span> <span id="screenshotBtnText">Save</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-1.5 pb-1.5 lg:px-4 lg:py-2 flex flex-col-reverse lg:flex-row gap-2 lg:gap-4 min-h-0 overflow-hidden">
+        <!-- Left Palette Panel (Bottom Dock on Mobile) -->
+        <aside class="w-full lg:w-80 shrink-0 bg-white/95 backdrop-blur-md rounded-2xl lg:rounded-3xl shadow-lg border border-white p-2 lg:p-3 flex flex-col lg:max-h-[calc(100vh-120px)]">
+            <!-- Category Tabs -->
+            <div class="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl lg:rounded-2xl mb-1.5 lg:mb-3">
+                <button onclick="switchTab('buildings')" id="tab-buildings" class="tab-btn py-1.5 lg:py-2 px-1 rounded-lg lg:rounded-xl text-[10px] lg:text-[11px] font-extrabold bg-white text-sky-700 shadow-sm transition">
+                    🏢<span class="hidden sm:inline"><br></span> Buildings
+                </button>
+                <button onclick="switchTab('nature')" id="tab-nature" class="tab-btn py-1.5 lg:py-2 px-1 rounded-lg lg:rounded-xl text-[10px] lg:text-[11px] font-extrabold text-slate-500 hover:text-slate-700 transition">
+                    🌳<span class="hidden sm:inline"><br></span> Nature
+                </button>
+                <button onclick="switchTab('roads')" id="tab-roads" class="tab-btn py-1.5 lg:py-2 px-1 rounded-lg lg:rounded-xl text-[10px] lg:text-[11px] font-extrabold text-slate-500 hover:text-slate-700 transition">
+                    🚗<span class="hidden sm:inline"><br></span> Roads
+                </button>
+                <button onclick="switchTab('ground')" id="tab-ground" class="tab-btn py-1.5 lg:py-2 px-1 rounded-lg lg:rounded-xl text-[10px] lg:text-[11px] font-extrabold text-slate-500 hover:text-slate-700 transition">
+                    🎨<span class="hidden sm:inline"><br></span> Ground
+                </button>
+            </div>
+
+            <!-- Palette Tip (Hidden on small phone to save space) -->
+            <div id="paletteTip" class="hidden lg:flex text-[11px] font-bold text-slate-500 bg-sky-50 border border-sky-100 rounded-xl px-2.5 py-1.5 mb-2 items-center gap-1.5">
+                <span>💡</span>
+                <span>Bấm vào từ để nghe phát âm &amp; đặt vào map.</span>
+            </div>
+
+            <!-- Palette Grid (Horizontal scroll on mobile, 2-col grid on desktop) -->
+            <div id="paletteGrid" class="flex flex-row lg:grid lg:grid-cols-2 gap-2 overflow-x-auto lg:overflow-y-auto pr-1 pb-1 flex-1">
+                <!-- Populated by JS -->
+            </div>
+        </aside>
+
+        <!-- Right Map Area (Takes full remaining height on mobile) -->
+        <section class="flex-1 flex flex-col min-w-0 min-h-0 bg-white/80 backdrop-blur-md rounded-2xl lg:rounded-3xl shadow-lg border border-white p-1.5 lg:p-3">
+            <!-- Status Banner -->
+            <div class="flex items-stretch gap-1.5 mb-1.5 lg:mb-2 shrink-0">
+            <div id="statusBanner" class="flex-1 min-w-0 px-2.5 py-1 lg:px-3 lg:py-1.5 rounded-lg lg:rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] lg:text-sm font-bold text-slate-700 flex items-center gap-2 shrink-0">
+                <span class="inline-block w-2 h-2 lg:w-2.5 lg:h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                <span class="truncate">Chọn một món đồ hoặc loại nền để bắt đầu xây thành phố!</span>
+            </div>
+                <button id="deselectBtn" onclick="deselectTool()" class="hidden shrink-0 px-3 py-1.5 rounded-lg lg:rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-xs lg:text-sm shadow-sm">✋ Bỏ chọn</button>
+            </div>
+
+            <!-- Scrollable Map Container -->
+            <div class="map-wrapper flex-1 rounded-xl lg:rounded-2xl bg-sky-100/60 border border-sky-200/70 p-1 lg:p-2 min-h-0">
+                <div id="mapSizer">
+                    <div id="cityGrid" class="city-grid">
+                        <!-- 16x10 Grid Cells generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Clear Confirmation Modal -->
+    <div id="clearModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center">
+            <div class="text-5xl mb-3">🧹</div>
+            <h3 class="font-display text-xl font-bold text-slate-800 mb-2">Xóa toàn bộ bản đồ?</h3>
+            <p class="text-sm text-slate-600 mb-5">Tất cả công trình và nền bạn đã vẽ sẽ được đặt lại như ban đầu.</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeClearModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Hủy</button>
+                <button onclick="confirmClearMap()" class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow-md">Xóa ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // CONFIGURATION & DATA
+        // ==========================================
+        // Màn hình dọc: 9 x 10. Màn hình ngang: 10 x 9 (cùng 90 ô, tự xoay theo máy)
+        const isWide = () => window.innerWidth > window.innerHeight;
+        let COLS = isWide() ? 10 : 9;
+        let ROWS = isWide() ? 9 : 10;
+
+        let currentTab = 'buildings';
+        let selectedTool = null; // { mode: 'item' | 'terrain' | 'eraser', id: string }
+        let showLabels = true;
+        let zoomLevel = 1;
+        let isPainting = false;
+        let historyStack = [];
+
+        // State arrays
+        let terrainMap = []; // ROWS x COLS string terrain id
+        let itemMap = [];    // ROWS x COLS string item id or null
+
+        // Terrain Types (Ground Layer)
+        const TERRAIN_TYPES = [
+            { id: 'grass', name: 'Grass', vi: 'Cỏ xanh', swatch: 'terrain-grass' },
+            { id: 'dark_grass', name: 'Dark Grass', vi: 'Cỏ đậm', swatch: 'terrain-dark_grass' },
+            { id: 'dirt', name: 'Dirt', vi: 'Đất nâu', swatch: 'terrain-dirt' },
+            { id: 'sand', name: 'Sand', vi: 'Cát vàng', swatch: 'terrain-sand' },
+            { id: 'water', name: 'Water', vi: 'Mặt nước', swatch: 'terrain-water' },
+            { id: 'pavement', name: 'Pavement', vi: 'Vỉa hè', swatch: 'terrain-pavement' },
+            { id: 'asphalt', name: 'Asphalt', vi: 'Nhựa đường', swatch: 'terrain-asphalt' },
+            { id: 'farm', name: 'Farm Soil', vi: 'Đất ruộng', swatch: 'terrain-farm' }
+        ];
+
+        // City Items (Object Layer)
+        const CITY_ITEMS = {
+            buildings: [
+                { id: 'house', name: 'House', vi: 'Ngôi nhà', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><polygon points="32,8 8,28 56,28" fill="#ef4444"/><rect x="14" y="28" width="36" height="28" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><rect x="27" y="40" width="10" height="16" rx="2" fill="#92400e"/><rect x="18" y="34" width="7" height="7" rx="1" fill="#38bdf8"/><rect x="39" y="34" width="7" height="7" rx="1" fill="#38bdf8"/></svg>' },
+                { id: 'school', name: 'School', vi: 'Trường học', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="8" y="24" width="48" height="32" rx="3" fill="#fde68a" stroke="#d97706" stroke-width="2"/><polygon points="32,8 6,24 58,24" fill="#f59e0b"/><circle cx="32" cy="18" r="5" fill="#fff" stroke="#b45309" stroke-width="1.5"/><rect x="27" y="40" width="10" height="16" fill="#b45309"/><rect x="14" y="30" width="8" height="8" fill="#60a5fa"/><rect x="42" y="30" width="8" height="8" fill="#60a5fa"/></svg>' },
+                { id: 'hospital', name: 'Hospital', vi: 'Bệnh viện', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="10" y="16" width="44" height="40" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><rect x="28" y="22" width="8" height="18" rx="1" fill="#ef4444"/><rect x="23" y="27" width="18" height="8" rx="1" fill="#ef4444"/><rect x="26" y="44" width="12" height="12" fill="#38bdf8"/></svg>' },
+                { id: 'library', name: 'Library', vi: 'Thư viện', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><polygon points="32,10 8,24 56,24" fill="#6366f1"/><rect x="12" y="24" width="40" height="30" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/><rect x="18" y="28" width="5" height="22" fill="#fff"/><rect x="29.5" y="28" width="5" height="22" fill="#fff"/><rect x="41" y="28" width="5" height="22" fill="#fff"/><rect x="10" y="52" width="44" height="4" fill="#4f46e5"/></svg>' },
+                { id: 'police', name: 'Police Station', vi: 'Đồn cảnh sát', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="10" y="20" width="44" height="36" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><rect x="10" y="16" width="44" height="8" rx="2" fill="#1d4ed8"/><polygon points="32,26 35,33 42,33 36,37 38,44 32,40 26,44 28,37 22,33 29,33" fill="#facc15"/><rect x="27" y="46" width="10" height="10" fill="#1e3a8a"/></svg>' },
+                { id: 'fire', name: 'Fire Station', vi: 'Trạm cứu hỏa', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="10" y="18" width="44" height="38" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><rect x="10" y="14" width="44" height="8" rx="2" fill="#dc2626"/><rect x="18" y="34" width="28" height="22" rx="2" fill="#991b1b"/><line x1="18" y1="41" x2="46" y2="41" stroke="#fecaca" stroke-width="2"/><line x1="18" y1="48" x2="46" y2="48" stroke="#fecaca" stroke-width="2"/></svg>' },
+                { id: 'supermarket', name: 'Supermarket', vi: 'Siêu thị', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="8" y="24" width="48" height="32" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><path d="M8 24 L16 14 L48 14 L56 24 Z" fill="#10b981"/><rect x="14" y="32" width="16" height="14" fill="#6ee7b7"/><rect x="36" y="36" width="12" height="20" fill="#047857"/></svg>' },
+                { id: 'bakery', name: 'Bakery', vi: 'Tiệm bánh', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="12" y="24" width="40" height="32" rx="3" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><path d="M10 24 Q20 14 32 24 Q44 14 54 24 Z" fill="#fb923c"/><circle cx="32" cy="34" r="6" fill="#f59e0b"/><rect x="26" y="44" width="12" height="12" fill="#9a3412"/></svg>' },
+                { id: 'cafe', name: 'Cafe', vi: 'Quán cà phê', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="12" y="24" width="40" height="32" rx="3" fill="#fef3c7" stroke="#92400e" stroke-width="2"/><rect x="10" y="18" width="44" height="8" rx="3" fill="#78350f"/><rect x="22" y="34" width="16" height="12" rx="3" fill="#b45309"/><path d="M38 36 h4 a3 3 0 0 1 0 6 h-4" fill="none" stroke="#b45309" stroke-width="2.5"/></svg>' },
+                { id: 'museum', name: 'Museum', vi: 'Bảo tàng', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><polygon points="32,10 6,24 58,24" fill="#64748b"/><rect x="10" y="24" width="44" height="28" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><rect x="16" y="26" width="6" height="24" fill="#cbd5e1"/><rect x="29" y="26" width="6" height="24" fill="#cbd5e1"/><rect x="42" y="26" width="6" height="24" fill="#cbd5e1"/><rect x="8" y="52" width="48" height="4" fill="#475569"/></svg>' },
+                { id: 'cinema', name: 'Cinema', vi: 'Rạp phim', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="10" y="18" width="44" height="38" rx="3" fill="#fae8ff" stroke="#9333ea" stroke-width="2"/><rect x="8" y="14" width="48" height="10" rx="2" fill="#a855f7"/><circle cx="16" cy="19" r="2" fill="#fef08a"/><circle cx="32" cy="19" r="2" fill="#fef08a"/><circle cx="48" cy="19" r="2" fill="#fef08a"/><rect x="24" y="36" width="16" height="20" fill="#581c87"/></svg>' },
+                { id: 'bank', name: 'Bank', vi: 'Ngân hàng', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><polygon points="32,10 8,24 56,24" fill="#0d9488"/><rect x="12" y="24" width="40" height="30" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/><text x="32" y="45" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f766e">$</text></svg>' }
+            ],
+            nature: [
+                { id: 'tree', name: 'Tree', vi: 'Cây xanh', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="27" y="38" width="10" height="18" rx="2" fill="#78350f"/><circle cx="32" cy="28" r="16" fill="#22c55e"/><circle cx="22" cy="30" r="10" fill="#4ade80"/><circle cx="42" cy="30" r="10" fill="#16a34a"/></svg>' },
+                { id: 'pine', name: 'Pine Tree', vi: 'Cây thông', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="28" y="46" width="8" height="12" rx="1" fill="#78350f"/><polygon points="32,8 14,30 50,30" fill="#15803d"/><polygon points="32,20 12,42 52,42" fill="#16a34a"/><polygon points="32,32 10,50 54,50" fill="#22c55e"/></svg>' },
+                { id: 'park', name: 'Park', vi: 'Công viên', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="8" y="38" width="48" height="10" rx="2" fill="#92400e"/><rect x="12" y="48" width="5" height="8" fill="#78350f"/><rect x="47" y="48" width="5" height="8" fill="#78350f"/><circle cx="22" cy="22" r="10" fill="#22c55e"/><circle cx="42" cy="22" r="10" fill="#4ade80"/></svg>' },
+                { id: 'flowers', name: 'Flower Garden', vi: 'Vườn hoa', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><line x1="20" y1="32" x2="20" y2="54" stroke="#16a34a" stroke-width="3"/><circle cx="20" cy="26" r="8" fill="#f43f5e"/><circle cx="20" cy="26" r="3" fill="#fde047"/><line x1="42" y1="36" x2="42" y2="54" stroke="#16a34a" stroke-width="3"/><circle cx="42" cy="30" r="8" fill="#a855f7"/><circle cx="42" cy="30" r="3" fill="#fde047"/></svg>' },
+                { id: 'fountain', name: 'Fountain', vi: 'Đài phun nước', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><ellipse cx="32" cy="46" rx="22" ry="10" fill="#94a3b8"/><ellipse cx="32" cy="44" rx="17" ry="7" fill="#38bdf8"/><rect x="28" y="26" width="8" height="18" fill="#cbd5e1"/><path d="M32 14 Q22 22 20 34 M32 14 Q42 22 44 34" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/></svg>' },
+                { id: 'pond', name: 'Pond', vi: 'Ao nước', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><ellipse cx="32" cy="36" rx="24" ry="16" fill="#0ea5e9" stroke="#7dd3fc" stroke-width="3"/><ellipse cx="26" cy="34" rx="8" ry="4" fill="#22c55e"/><circle cx="42" cy="38" r="3" fill="#f472b6"/></svg>' },
+                { id: 'campfire', name: 'Campfire', vi: 'Lửa trại', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="14" y="44" width="36" height="7" rx="3" fill="#78350f" transform="rotate(-12 32 48)"/><rect x="14" y="44" width="36" height="7" rx="3" fill="#92400e" transform="rotate(12 32 48)"/><path d="M32 12 C20 26 18 38 32 46 C46 38 44 26 32 12 Z" fill="#f97316"/><path d="M32 24 C26 32 26 39 32 44 C38 39 38 32 32 24 Z" fill="#fde047"/></svg>' },
+                { id: 'zoo', name: 'Zoo', vi: 'Sở thú', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><circle cx="32" cy="32" r="18" fill="#fbbf24"/><circle cx="18" cy="18" r="6" fill="#d97706"/><circle cx="46" cy="18" r="6" fill="#d97706"/><circle cx="25" cy="29" r="3" fill="#1e293b"/><circle cx="39" cy="29" r="3" fill="#1e293b"/><polygon points="32,33 28,38 36,38" fill="#78350f"/></svg>' }
+            ],
+            roads: [
+                { id: 'car', name: 'Car', vi: 'Ô tô', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="10" y="28" width="44" height="16" rx="5" fill="#ef4444"/><path d="M18 28 L24 16 L40 16 L46 28 Z" fill="#93c5fd"/><circle cx="20" cy="46" r="6" fill="#1e293b"/><circle cx="44" cy="46" r="6" fill="#1e293b"/></svg>' },
+                { id: 'bus', name: 'Bus', vi: 'Xe buýt', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="8" y="18" width="48" height="26" rx="5" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><rect x="14" y="23" width="10" height="9" rx="1" fill="#bae6fd"/><rect x="28" y="23" width="10" height="9" rx="1" fill="#bae6fd"/><rect x="42" y="23" width="10" height="9" rx="1" fill="#bae6fd"/><circle cx="19" cy="46" r="6" fill="#1e293b"/><circle cx="45" cy="46" r="6" fill="#1e293b"/></svg>' },
+                { id: 'bicycle', name: 'Bicycle', vi: 'Xe đạp', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><circle cx="18" cy="42" r="10" fill="none" stroke="#0284c7" stroke-width="4"/><circle cx="46" cy="42" r="10" fill="none" stroke="#0284c7" stroke-width="4"/><path d="M18 42 L30 26 L46 42 M30 26 L36 26 M26 26 L22 26" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/></svg>' },
+                { id: 'bridge', name: 'Bridge', vi: 'Cây cầu', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><path d="M6 44 Q32 16 58 44" fill="none" stroke="#b45309" stroke-width="6"/><rect x="6" y="42" width="52" height="8" rx="2" fill="#d97706"/></svg>' },
+                { id: 'traffic_light', name: 'Traffic Light', vi: 'Đèn giao thông', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="29" y="46" width="6" height="12" fill="#475569"/><rect x="21" y="10" width="22" height="38" rx="6" fill="#1e293b"/><circle cx="32" cy="20" r="4.5" fill="#ef4444"/><circle cx="32" cy="30" r="4.5" fill="#facc15"/><circle cx="32" cy="40" r="4.5" fill="#22c55e"/></svg>' },
+                { id: 'bus_stop', name: 'Bus Stop', vi: 'Trạm xe buýt', svg: '<svg viewBox="0 0 64 64" width="46" height="46"><rect x="30" y="24" width="4" height="32" fill="#475569"/><rect x="18" y="10" width="28" height="18" rx="4" fill="#2563eb"/><text x="32" y="23" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">BUS</text></svg>' }
+            ]
+        };
+
+        // Helper to find item by id
+        function findItemById(id) {
+            const cats = ['buildings', 'nature', 'roads'];
+            for (let c = 0; c < cats.length; c++) {
+                const list = CITY_ITEMS[cats[c]];
+                for (let i = 0; i < list.length; i++) {
+                    if (list[i].id === id) return list[i];
+                }
+            }
+            return null;
+        }
+
+        function findTerrainById(id) {
+            for (let i = 0; i < TERRAIN_TYPES.length; i++) {
+                if (TERRAIN_TYPES[i].id === id) return TERRAIN_TYPES[i];
+            }
+            return TERRAIN_TYPES[0];
+        }
+
+        // Speech Synthesis (High-quality English voice selection)
+        let preferredEnglishVoice = null;
+
+        function loadEnglishVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices || voices.length === 0) return;
+
+            // Prioritize natural/clear en-US voices
+            const priorities = [
+                function(v) { return v.lang === 'en-US' && /google us english/i.test(v.name); },
+                function(v) { return v.lang === 'en-US' && /natural|neural|aria|jenny|guy|samantha/i.test(v.name); },
+                function(v) { return v.lang === 'en-US' && v.localService; },
+                function(v) { return v.lang === 'en-US'; },
+                function(v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; }
+            ];
+
+            for (let p = 0; p < priorities.length; p++) {
+                const match = voices.find(priorities[p]);
+                if (match) {
+                    preferredEnglishVoice = match;
+                    break;
+                }
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            loadEnglishVoices();
+            window.speechSynthesis.onvoiceschanged = loadEnglishVoices;
+        }
+
+        function speakEnglish(text) {
+            try {
+                if (!('speechSynthesis' in window) || !text) return;
+                window.speechSynthesis.cancel();
+
+                const cleanText = String(text).trim();
+                const utter = new SpeechSynthesisUtterance(cleanText);
+                utter.lang = 'en-US';
+                if (preferredEnglishVoice) {
+                    utter.voice = preferredEnglishVoice;
+                }
+                utter.rate = 0.88;  // Clear, slightly slower pace for students
+                utter.pitch = 1.0;
+                utter.volume = 1.0;
+
+                // Small timeout helps prevent Chrome from clipping the first syllable
+                setTimeout(function() {
+                    window.speechSynthesis.speak(utter);
+                }, 40);
+            } catch (e) {
+                // Ignore speech errors if browser blocks audio
+            }
+        }
+
+        // Status Banner
+        function setStatusBanner(htmlText, dotColorClass) {
+            const banner = document.getElementById('statusBanner');
+            if (!banner) return;
+            banner.innerHTML =
+                '<span class="inline-block w-2.5 h-2.5 rounded-full ' + dotColorClass + ' shrink-0"></span>' +
+                '<span class="truncate">' + htmlText + '</span>';
+        }
+
+        // History Undo
+        function pushHistory() {
+            const snapshot = {
+                terrain: terrainMap.map(function(row) { return row.slice(); }),
+                items: itemMap.map(function(row) { return row.slice(); })
+            };
+            historyStack.push(snapshot);
+            if (historyStack.length > 25) historyStack.shift();
+        }
+
+        function undoAction() {
+            if (historyStack.length === 0) {
+                setStatusBanner('Không còn bước nào để hoàn tác!', 'bg-amber-500');
+                return;
+            }
+            const prev = historyStack.pop();
+            terrainMap = prev.terrain;
+            itemMap = prev.items;
+            renderGrid();
+            setStatusBanner('Đã hoàn tác bước vừa rồi!', 'bg-sky-500');
+        }
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        const flip = m => m[0].map((_, c) => m.map(row => row[c]));
+
+        function initDefaultTerrain() {
+            const t = [], it = [];
+            for (let r = 0; r < 10; r++) {
+                t.push([]); it.push([]);
+                for (let c = 0; c < 9; c++) {
+                    let terrain = 'grass';
+                    if (c === 7 || (c === 8 && r >= 2 && r <= 3)) terrain = 'water';
+                    else if (c === 6) terrain = 'sand';
+                    else if (r === 5) terrain = 'asphalt';
+                    t[r].push(terrain);
+                    it[r].push(null);
+                }
+            }
+            it[5][7] = 'bridge';
+            terrainMap = COLS === 9 ? t : flip(t);
+            itemMap = COLS === 9 ? it : flip(it);
+        }
+
+        function syncOrientation() {
+            if ((isWide() ? 10 : 9) === COLS) return;
+            [COLS, ROWS] = [ROWS, COLS];
+            terrainMap = flip(terrainMap);
+            itemMap = flip(itemMap);
+            historyStack = historyStack.map(h => ({ terrain: flip(h.terrain), items: flip(h.items) }));
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const gridEl = document.getElementById('cityGrid');
+            if (!gridEl) return;
+            gridEl.innerHTML = '';
+            gridEl.style.setProperty('--cols', COLS);
+            gridEl.style.setProperty('--rows', ROWS);
+
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'grid-cell terrain-' + terrainMap[r][c];
+                    cell.dataset.row = r;
+                    cell.dataset.col = c;
+
+                    const itemId = itemMap[r][c];
+                    if (itemId) {
+                        const item = findItemById(itemId);
+                        if (item) {
+                            const wrap = document.createElement('div');
+                            wrap.className = 'item-pop flex items-center justify-center w-full h-full pb-2';
+                            wrap.innerHTML = item.svg;
+                            cell.appendChild(wrap);
+
+                            const label = document.createElement('span');
+                            label.className = 'item-label';
+                            label.textContent = item.name;
+                            cell.appendChild(label);
+                        }
+                    }
+
+                    // Pointer events for painting terrain & clicking items
+                    cell.addEventListener('mousedown', function() {
+                        isPainting = true;
+                        handleCellAction(r, c, true);
+                    });
+                    cell.addEventListener('mouseenter', function() {
+                        if (isPainting && selectedTool && (selectedTool.mode === 'terrain' || selectedTool.mode === 'eraser')) {
+                            handleCellAction(r, c, false);
+                        }
+                    });
+
+                    // Touch support for phone & iPad
+                    cell.addEventListener('touchstart', function(e) {
+                        if (selectedTool && (selectedTool.mode === 'terrain' || selectedTool.mode === 'eraser')) {
+                            if (e.touches.length > 1) return;
+                            isPainting = true;
+                            e.preventDefault();
+                            handleCellAction(r, c, true);
+                        }
+                    }, { passive: false });
+
+                    cell.addEventListener('touchmove', function(e) {
+                        if (!isPainting || !selectedTool || (selectedTool.mode !== 'terrain' && selectedTool.mode !== 'eraser')) return;
+                        e.preventDefault();
+                        const touch = e.touches[0];
+                        const target = document.elementFromPoint(touch.clientX, touch.clientY);
+                        const targetCell = target && target.closest ? target.closest('.grid-cell') : null;
+                        if (targetCell && targetCell.dataset.row !== undefined && targetCell.dataset.col !== undefined) {
+                            handleCellAction(parseInt(targetCell.dataset.row, 10), parseInt(targetCell.dataset.col, 10), false);
+                        }
+                    }, { passive: false });
+
+                    // Drag & Drop from palette
+                    cell.addEventListener('dragover', function(e) {
+                        e.preventDefault();
+                        cell.classList.add('drag-over');
+                    });
+                    cell.addEventListener('dragleave', function() {
+                        cell.classList.remove('drag-over');
+                    });
+                    cell.addEventListener('drop', function(e) {
+                        e.preventDefault();
+                        cell.classList.remove('drag-over');
+                        const mode = e.dataTransfer.getData('text/mode');
+                        const id = e.dataTransfer.getData('text/id');
+                        if (mode && id) {
+                            pushHistory();
+                            if (mode === 'terrain') {
+                                terrainMap[r][c] = id;
+                                const t = findTerrainById(id);
+                                speakEnglish(t.name);
+                                setStatusBanner('Đã tô nền <b>' + t.name + '</b> (' + t.vi + ')', 'bg-emerald-500');
+                            } else if (mode === 'item') {
+                                itemMap[r][c] = id;
+                                const it = findItemById(id);
+                                if (it) {
+                                    speakEnglish(it.name);
+                                    setStatusBanner('Đã đặt <b>' + it.name + '</b> (' + it.vi + ') vào bản đồ!', 'bg-sky-500');
+                                }
+                            }
+                            renderGrid();
+                        }
+                    });
+
+                    gridEl.appendChild(cell);
+                }
+            }
+        }
+
+        function handleCellAction(r, c, recordHistory) {
+            if (!selectedTool) {
+                const existingId = itemMap[r][c];
+                if (existingId) {
+                    const it = findItemById(existingId);
+                    if (it) {
+                        speakEnglish(it.name);
+                        setStatusBanner('Đây là <b>' + it.name + '</b> (' + it.vi + ')', 'bg-indigo-500');
+                    }
+                }
+                return;
+            }
+
+            if (recordHistory) pushHistory();
+
+            if (selectedTool.mode === 'eraser') {
+                itemMap[r][c] = null;
+                renderCellOnly(r, c);
+                setStatusBanner('Đã xóa công trình tại ô này.', 'bg-rose-500');
+            } else if (selectedTool.mode === 'terrain') {
+                terrainMap[r][c] = selectedTool.id;
+                renderCellOnly(r, c);
+                const t = findTerrainById(selectedTool.id);
+                setStatusBanner('Đang tô nền: <b>' + t.name + '</b> (' + t.vi + ')', 'bg-emerald-500');
+            } else if (selectedTool.mode === 'item') {
+                itemMap[r][c] = selectedTool.id;
+                renderCellOnly(r, c);
+                const it = findItemById(selectedTool.id);
+                if (it) {
+                    speakEnglish(it.name);
+                    setStatusBanner('Đã đặt <b>' + it.name + '</b> (' + it.vi + ')', 'bg-sky-500');
+                }
+            }
+        }
+
+        function renderCellOnly(r, c) {
+            const gridEl = document.getElementById('cityGrid');
+            if (!gridEl) return;
+            const index = r * COLS + c;
+            const cell = gridEl.children[index];
+            if (!cell) return;
+
+            cell.className = 'grid-cell terrain-' + terrainMap[r][c];
+            cell.innerHTML = '';
+
+            const itemId = itemMap[r][c];
+            if (itemId) {
+                const item = findItemById(itemId);
+                if (item) {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'item-pop flex items-center justify-center w-full h-full pb-2';
+                    wrap.innerHTML = item.svg;
+                    cell.appendChild(wrap);
+
+                    const label = document.createElement('span');
+                    label.className = 'item-label';
+                    label.textContent = item.name;
+                    cell.appendChild(label);
+                }
+            }
+        }
+
+        // ==========================================
+        // PALETTE & TABS
+        // ==========================================
+        function switchTab(tab) {
+            currentTab = tab;
+            const tabs = ['buildings', 'nature', 'roads', 'ground'];
+            for (let i = 0; i < tabs.length; i++) {
+                const btn = document.getElementById('tab-' + tabs[i]);
+                if (!btn) continue;
+                if (tabs[i] === tab) {
+                    btn.className = 'tab-btn py-2 px-1 rounded-xl text-[11px] font-extrabold bg-white text-sky-700 shadow-sm transition';
+                } else {
+                    btn.className = 'tab-btn py-2 px-1 rounded-xl text-[11px] font-extrabold text-slate-500 hover:text-slate-700 transition';
+                }
+            }
+            const tip = document.getElementById('paletteTip');
+            if (tip) {
+                if (tab === 'ground') {
+                    tip.innerHTML = '<span>🎨</span><span>Chọn nền rồi nhấn giữ chuột kéo trên map để tô!</span>';
+                } else {
+                    tip.innerHTML = '<span>💡</span><span>Bấm vào từ để nghe phát âm &amp; đặt vào map.</span>';
+                }
+            }
+            renderPalette();
+        }
+
+        function renderPalette() {
+            const container = document.getElementById('paletteGrid');
+            if (!container) return;
+            container.innerHTML = '';
+            const deselectBtn = document.getElementById('deselectBtn');
+            if (deselectBtn) deselectBtn.classList.toggle('hidden', !selectedTool);
+
+            if (currentTab === 'ground') {
+                for (let i = 0; i < TERRAIN_TYPES.length; i++) {
+                    const t = TERRAIN_TYPES[i];
+                    const btn = document.createElement('button');
+                    const isSelected = selectedTool && selectedTool.mode === 'terrain' && selectedTool.id === t.id;
+                    btn.className = 'palette-btn flex flex-col items-center justify-center p-2 rounded-2xl border-2 border-slate-200 bg-white ' + (isSelected ? 'selected' : '');
+                    btn.draggable = true;
+
+                    btn.innerHTML =
+                        '<div class="w-12 h-12 rounded-xl border border-slate-300 shadow-inner mb-1.5 ' + t.swatch + '"></div>' +
+                        '<span class="font-bold text-xs text-slate-800 leading-tight">' + t.name + '</span>' +
+                        '<span class="text-[10px] font-semibold text-slate-500">' + t.vi + '</span>';
+
+                    btn.addEventListener('click', function() {
+                        if (selectedTool && selectedTool.mode === 'terrain' && selectedTool.id === t.id) return deselectTool();
+                        selectedTool = { mode: 'terrain', id: t.id };
+                        updateEraserBtn();
+                        speakEnglish(t.name);
+                        setStatusBanner('Cọ tô nền: <b>' + t.name + '</b> (' + t.vi + ') — Kéo trên bản đồ để tô!', 'bg-emerald-500');
+                        renderPalette();
+                    });
+
+                    btn.addEventListener('dragstart', function(e) {
+                        e.dataTransfer.setData('text/mode', 'terrain');
+                        e.dataTransfer.setData('text/id', t.id);
+                    });
+
+                    container.appendChild(btn);
+                }
+            } else {
+                const items = CITY_ITEMS[currentTab] || [];
+                for (let i = 0; i < items.length; i++) {
+                    const it = items[i];
+                    const btn = document.createElement('button');
+                    const isSelected = selectedTool && selectedTool.mode === 'item' && selectedTool.id === it.id;
+                    btn.className = 'palette-btn flex flex-col items-center justify-center p-2 rounded-2xl border-2 border-slate-200 bg-white ' + (isSelected ? 'selected' : '');
+                    btn.draggable = true;
+
+                    btn.innerHTML =
+                        '<div class="mb-1 flex items-center justify-center">' + it.svg + '</div>' +
+                        '<span class="font-bold text-xs text-slate-800 leading-tight text-center">' + it.name + '</span>' +
+                        '<span class="text-[10px] font-semibold text-slate-500 text-center">' + it.vi + '</span>';
+
+                    btn.addEventListener('click', function() {
+                        if (selectedTool && selectedTool.mode === 'item' && selectedTool.id === it.id) return deselectTool();
+                        selectedTool = { mode: 'item', id: it.id };
+                        updateEraserBtn();
+                        speakEnglish(it.name);
+                        setStatusBanner('Đang chọn: <b>' + it.name + '</b> (' + it.vi + ') — Bấm ô trên bản đồ để đặt!', 'bg-sky-500');
+                        renderPalette();
+                    });
+
+                    btn.addEventListener('dragstart', function(e) {
+                        e.dataTransfer.setData('text/mode', 'item');
+                        e.dataTransfer.setData('text/id', it.id);
+                    });
+
+                    container.appendChild(btn);
+                }
+            }
+        }
+
+        // ==========================================
+        // TOOLBAR ACTIONS
+        // ==========================================
+        function selectEraser() {
+            selectedTool = { mode: 'eraser', id: 'eraser' };
+            updateEraserBtn();
+            renderPalette();
+            setStatusBanner('Chế độ tẩy: Bấm hoặc kéo trên bản đồ để xóa công trình.', 'bg-rose-500');
+        }
+
+        function deselectTool() {
+            selectedTool = null;
+            isPainting = false;
+            updateEraserBtn();
+            renderPalette();
+            setStatusBanner('Đã bỏ chọn. Giờ bạn có thể phóng to và vuốt xem bản đồ.', 'bg-amber-500');
+        }
+
+        function updateEraserBtn() {
+            const btn = document.getElementById('eraserBtn');
+            if (!btn) return;
+            if (selectedTool && selectedTool.mode === 'eraser') {
+                btn.className = 'px-3 py-2 rounded-xl bg-rose-500 text-white border border-rose-600 font-bold text-xs md:text-sm shadow-md flex items-center gap-1.5 transition';
+            } else {
+                btn.className = 'px-3 py-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 text-rose-600 font-bold text-xs md:text-sm shadow-sm flex items-center gap-1.5 transition';
+            }
+        }
+
+        function toggleLabels() {
+            showLabels = !showLabels;
+            const gridEl = document.getElementById('cityGrid');
+            const textEl = document.getElementById('labelsStatusText');
+            const btn = document.getElementById('toggleLabelsBtn');
+            if (gridEl) {
+                if (showLabels) gridEl.classList.remove('hide-labels');
+                else gridEl.classList.add('hide-labels');
+            }
+            if (textEl) textEl.textContent = showLabels ? 'Labels: ON' : 'Labels: OFF';
+            if (btn) {
+                if (showLabels) {
+                    btn.className = 'px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs md:text-sm shadow-sm flex items-center gap-1.5 transition';
+                } else {
+                    btn.className = 'px-3 py-2 rounded-xl bg-slate-500 hover:bg-slate-600 text-white font-bold text-xs md:text-sm shadow-sm flex items-center gap-1.5 transition';
+                }
+            }
+            setStatusBanner(showLabels ? 'Đã bật nhãn tên tiếng Anh trên bản đồ.' : 'Đã ẩn nhãn tên tiếng Anh (chế độ kiểm tra từ vựng).', 'bg-indigo-500');
+        }
+
+        // 100% = vừa trọn bản đồ trên mọi màn hình
+        let zoom = 1;
+
+        function applyMapScale() {
+            const grid = document.getElementById('cityGrid');
+            const sizer = document.getElementById('mapSizer');
+            if (!grid || !sizer) return;
+            const wrapper = sizer.parentElement;
+            const style = getComputedStyle(wrapper);
+            const w = wrapper.offsetWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 10;
+            const h = wrapper.offsetHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 10;
+            const fit = Math.min(w / grid.offsetWidth, h / grid.offsetHeight);
+            if (fit <= 0) return;
+            grid.style.transform = 'scale(' + fit * zoom + ')';
+            sizer.style.width = Math.floor(grid.offsetWidth * fit * zoom) + 'px';
+            sizer.style.height = Math.floor(grid.offsetHeight * fit * zoom) + 'px';
+            document.getElementById('zoomLabel').textContent = Math.round(zoom * 100) + '%';
+        }
+
+        function changeZoom(delta) {
+            zoom = Math.min(3, Math.max(1, zoom + (delta > 0 ? 0.5 : -0.5)));
+            applyMapScale();
+        }
+
+        window.addEventListener('resize', function() { syncOrientation(); applyMapScale(); });
+
+        function openClearModal() {
+            const modal = document.getElementById('clearModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeClearModal() {
+            const modal = document.getElementById('clearModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function confirmClearMap() {
+            pushHistory();
+            initDefaultTerrain();
+            renderGrid();
+            closeClearModal();
+            setStatusBanner('Đã làm mới toàn bộ bản đồ!', 'bg-amber-500');
+        }
+
+        // Capture Screenshot of the City Map (FULL 16x10 map even on phone/iPad)
+        function captureCityScreenshot() {
+            const gridEl = document.getElementById('cityGrid');
+            const sizerEl = document.getElementById('mapSizer');
+            const wrapperEl = sizerEl ? sizerEl.parentElement : null;
+            const btn = document.getElementById('screenshotBtn');
+            const btnText = document.getElementById('screenshotBtnText');
+            if (!gridEl) return;
+
+            if (typeof html2canvas === 'undefined') {
+                setStatusBanner('Không tải được công cụ chụp màn hình. Hãy kiểm tra kết nối mạng!', 'bg-rose-500');
+                return;
+            }
+
+            if (btn) btn.disabled = true;
+            if (btnText) btnText.textContent = 'Saving...';
+            setStatusBanner('Đang chụp toàn bộ bản đồ thành phố...', 'bg-sky-500');
+
+            // Temporarily reset zoom transform and scroll for a crisp FULL capture
+            const prevTransform = gridEl.style.transform;
+            const prevTransition = gridEl.style.transition;
+            const prevScrollLeft = wrapperEl ? wrapperEl.scrollLeft : 0;
+            const prevScrollTop = wrapperEl ? wrapperEl.scrollTop : 0;
+
+            gridEl.style.transition = 'none';
+            gridEl.style.transform = 'scale(1)';
+            const prevSizer = sizerEl.style.cssText;
+            sizerEl.style.cssText = 'overflow: visible';
+            if (wrapperEl) {
+                wrapperEl.scrollLeft = 0;
+                wrapperEl.scrollTop = 0;
+            }
+
+            const fullWidth = gridEl.scrollWidth;
+            const fullHeight = gridEl.scrollHeight;
+
+            setTimeout(function() {
+                html2canvas(gridEl, {
+                    backgroundColor: '#e0f2fe',
+                    scale: 2,
+                    width: fullWidth,
+                    height: fullHeight,
+                    windowWidth: Math.max(document.documentElement.scrollWidth, fullWidth + 40),
+                    windowHeight: Math.max(document.documentElement.scrollHeight, fullHeight + 40),
+                    scrollX: 0,
+                    scrollY: 0,
+                    useCORS: true,
+                    logging: false
+                }).then(function(canvas) {
+                    gridEl.style.transform = prevTransform;
+                    gridEl.style.transition = prevTransition;
+                    sizerEl.style.cssText = prevSizer;
+                    if (wrapperEl) {
+                        wrapperEl.scrollLeft = prevScrollLeft;
+                        wrapperEl.scrollTop = prevScrollTop;
+                    }
+
+                    const link = document.createElement('a');
+                    const timestamp = new Date().toISOString().slice(0, 10);
+                    link.download = 'my-city-' + timestamp + '.png';
+                    link.href = canvas.toDataURL('image/png');
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    setStatusBanner('Đã lưu ảnh FULL bản đồ thành công! (my-city-' + timestamp + '.png)', 'bg-emerald-500');
+                    if (btn) btn.disabled = false;
+                    if (btnText) btnText.textContent = 'Save Screenshot';
+                }).catch(function() {
+                    gridEl.style.transform = prevTransform;
+                    gridEl.style.transition = prevTransition;
+                    sizerEl.style.cssText = prevSizer;
+                    if (wrapperEl) {
+                        wrapperEl.scrollLeft = prevScrollLeft;
+                        wrapperEl.scrollTop = prevScrollTop;
+                    }
+                    setStatusBanner('Có lỗi khi chụp màn hình. Bạn thử lại nhé!', 'bg-rose-500');
+                    if (btn) btn.disabled = false;
+                    if (btnText) btnText.textContent = 'Save Screenshot';
+                });
+            }, 60);
+        }
+
+        // Stop painting on mouseup / touchend anywhere
+        window.addEventListener('mouseup', function() {
+            isPainting = false;
+        });
+        window.addEventListener('touchend', function() {
+            isPainting = false;
+        });
+        window.addEventListener('touchcancel', function() {
+            isPainting = false;
+        });
+
+        // Start App
+        window.onload = function() {
+            loadEnglishVoices();
+            initDefaultTerrain();
+            renderGrid();
+            renderPalette();
+            applyMapScale();
+            if ('ResizeObserver' in window) {
+                new ResizeObserver(function() { requestAnimationFrame(applyMapScale); })
+                    .observe(document.querySelector('main'));
+            }
+        };
+    </script>
+</body>
+</html>
